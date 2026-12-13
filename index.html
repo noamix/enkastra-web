@@ -77,7 +77,7 @@
 
         <!-- Subheadline -->
         <p data-i18n="hero_subtitle" class="text-base sm:text-lg lg:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed mb-9">
-          Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs with MeshFix, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.
+          Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs broken meshes with its own repair engine, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.
         </p>
 
         <!-- Dual CTAs -->
@@ -184,20 +184,20 @@
           <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500">STL · 3MF · OBJ · PLY · .c3d</div>
         </div>
 
-        <!-- Bento 2: MeshFix Auto-Repair -->
+        <!-- Bento 2: Built-in Auto-Repair -->
         <div class="md:col-span-7 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center">MFX</div>
+              <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center">FIX</div>
               <div class="flex gap-1.5 font-mono text-[11px]">
                 <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen">✓ closed</span>
                 <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen">✓ manifold</span>
                 <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen">✓ clean</span>
               </div>
             </div>
-            <h3 data-i18n="bento_2_title" class="font-display font-bold text-xl text-white mb-2">Automatic MeshFix Repair Engine</h3>
+            <h3 data-i18n="bento_2_title" class="font-display font-bold text-xl text-white mb-2">Built-in Mesh Repair Engine</h3>
             <p data-i18n="bento_2_desc" class="text-sm text-zinc-400 leading-relaxed">
-              Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections so every cut succeeds cleanly.
+              Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections. If a mesh is too damaged, it rebuilds the surface from its volume, so every cut succeeds cleanly.
             </p>
           </div>
           <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500">Auto-repair before slicing · Zero failed booleans</div>
@@ -611,7 +611,7 @@
         nav_cta: 'Get Enkastra',
         hero_badge: 'v0.1.12 · Windows & Linux · 100% Offline',
         hero_title: 'Split any large 3D model to fit your printer. Clean cuts, perfect joints.',
-        hero_subtitle: 'Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs with MeshFix, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.',
+        hero_subtitle: 'Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs broken meshes with its own repair engine, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.',
         hero_cta_primary: 'Get Enkastra — One-Time License',
         hero_cta_secondary: 'See 6-Step Workflow',
         mockup_mode_grid: 'Auto-Grid',
@@ -631,8 +631,8 @@
         mockup_status_fit: 'All fit',
         bento_1_title: '100% Offline & Private',
         bento_1_desc: 'Runs locally on Windows & Linux. Zero cloud uploads, zero file size limits, and zero monthly subscriptions. Your 3D files stay strictly on your machine.',
-        bento_2_title: 'Automatic MeshFix Repair Engine',
-        bento_2_desc: 'Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections so every cut succeeds cleanly.',
+        bento_2_title: 'Built-in Mesh Repair Engine',
+        bento_2_desc: 'Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections. If a mesh is too damaged, it rebuilds the surface from its volume, so every cut succeeds cleanly.',
         bento_3_title: 'Smart Hollowing + Reinforced Joints',
         bento_3_desc: 'Save kilograms of filament or resin by hollowing large models with custom wall thickness. Enkastra automatically reinforces solid material right along every cut seam so connectors always have rock-solid grip.',
         bento_4_title: 'OrcaSlicer Sync & HTML Report',
@@ -706,7 +706,7 @@
         nav_cta: 'Obtener Enkastra',
         hero_badge: 'v0.1.12 · Windows y Linux · 100% Offline',
         hero_title: 'Cortá cualquier modelo 3D grande para que entre en tu impresora. Cortes limpios, encastres perfectos.',
-        hero_subtitle: 'Importá mallas grandes en STL, 3MF, OBJ o PLY. Enkastra repara automáticamente con MeshFix, corta en piezas imprimibles, genera conectores de precisión, graba el número en cada pieza y exporta listo para imprimir en un clic.',
+        hero_subtitle: 'Importá mallas grandes en STL, 3MF, OBJ o PLY. Enkastra repara automáticamente la malla con su motor propio, corta en piezas imprimibles, genera conectores de precisión, graba el número en cada pieza y exporta listo para imprimir en un clic.',
         hero_cta_primary: 'Obtener Enkastra — Pago Único',
         hero_cta_secondary: 'Ver Flujo en 6 Pasos',
         mockup_mode_grid: 'Grilla Auto',
@@ -726,8 +726,8 @@
         mockup_status_fit: 'Todas entran',
         bento_1_title: '100% Offline y Privado',
         bento_1_desc: 'Funciona localmente en Windows y Linux. Sin subir archivos a la nube, sin límites de peso y sin suscripciones mensuales. Tus modelos 3D nunca salen de tu PC.',
-        bento_2_title: 'Motor Automático MeshFix',
-        bento_2_desc: 'Las mallas rotas arruinan los cortes booleanos. Al abrir, Enkastra elimina triángulos degenerados, corrige normales invertidas, cierra bordes abiertos y elimina autointersecciones.',
+        bento_2_title: 'Motor de Reparación Propio',
+        bento_2_desc: 'Las mallas rotas arruinan los cortes booleanos. Al abrir, Enkastra elimina triángulos degenerados, corrige normales invertidas, cierra bordes abiertos y elimina autointersecciones. Si la malla está muy dañada, rehace la superficie a partir del volumen.',
         bento_3_title: 'Vaciado Inteligente + Refuerzo',
         bento_3_desc: 'Ahorrá kilos de filamento o resina vaciando modelos gigantes con el espesor que elijas. Enkastra rellena automáticamente junto a cada corte para que los conectores agarren firme.',
         bento_4_title: 'OrcaSlicer e Informe HTML',
@@ -796,17 +796,17 @@
     const workflowSteps = [
       {
         num: '01',
-        badge: 'MeshFix Auto-Repair',
+        badge: 'Auto-Repair',
         en: {
           title: 'Model & Scale',
-          short: 'Auto unit preview & MeshFix repair',
-          desc: 'Open STL, 3MF, OBJ, or PLY models. Enkastra previews logical units (mm, cm, m, inches), scales proportionally without distortion, and runs automatic MeshFix repair to guarantee a closed, manifold mesh.',
+          short: 'Auto unit preview & mesh repair',
+          desc: 'Open STL, 3MF, OBJ, or PLY models. Enkastra previews logical units (mm, cm, m, inches), scales proportionally without distortion, and runs its built-in mesh repair to guarantee a closed, manifold mesh.',
           bullets: ['Proportional X/Y/Z or % scaling', 'Removes degenerate & duplicate triangles', 'Green status badges: closed · manifold · clean']
         },
         es: {
           title: 'Modelo y escala',
-          short: 'Detección de unidades y reparación MeshFix',
-          desc: 'Abrí archivos STL, 3MF, OBJ o PLY. Enkastra muestra medidas lógicas (mm, cm, m, pulgadas), escala proporcionalmente sin deformar y repara automáticamente con MeshFix para asegurar un sólido cerrado.',
+          short: 'Detección de unidades y reparación de malla',
+          desc: 'Abrí archivos STL, 3MF, OBJ o PLY. Enkastra muestra medidas lógicas (mm, cm, m, pulgadas), escala proporcionalmente sin deformar y repara la malla automáticamente para asegurar un sólido cerrado.',
           bullets: ['Escala proporcional en X/Y/Z o porcentaje', 'Elimina triángulos degenerados y autointersecciones', 'Indicadores verdes: cerrada · manifold · limpia']
         }
       },
