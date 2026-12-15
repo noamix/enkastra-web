@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="256x256" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Enkastra" />
+  <meta property="og:url" content="https://enkastra.com/" />
+  <meta property="og:title" content="Enkastra — Split Any Large 3D Model to Fit Your Printer" />
+  <meta property="og:description" content="Splits any large 3D model into printable parts with precision connectors. Offline desktop app for Windows &amp; Linux." />
+  <meta property="og:image" content="https://enkastra.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Enkastra logo" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="Enkastra splits any large 3D model into printable parts with precision connectors. Offline desktop app for Windows &amp; Linux." />
   <title>Enkastra — Split Any Large 3D Model to Fit Your Printer</title>
   <link rel="stylesheet" href="styles.css" />
@@ -14,17 +27,10 @@
   <header class="sticky top-0 z-50 bg-carbon/80 backdrop-blur-xl hairline-b">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Logo: Official Flat 2D Split-Ring SVG in White Badge -->
+        <!-- Logo de Enkastra (definitivo, 15/12/2026): marca sobre recuadro blanco -->
         <a href="#" class="flex items-center gap-3 group focus:outline-none">
           <div class="bg-white rounded-[10px] p-1 shadow-md shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-8 h-8 sm:w-9 sm:h-9 block" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Enkastra Official Logo">
-              <g transform="rotate(30 50 50)">
-                <!-- Left Half: Deep Obsidian Navy (#141A2E) with Lower Interlocking Dovetail Tooth -->
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M 47.4 6.08 A 44 44 0 1 0 47.4 93.92 L 47.4 64.5 L 55.8 67.8 L 57.6 54.2 L 47.4 56.2 L 47.4 49.5 L 38.8 47.5 L 40.6 33.8 L 47.4 36.8 L 47.4 6.08 Z M 37.5 24.8 A 27 27 0 0 0 37.5 75.2 L 37.5 24.8 Z" fill="#141A2E" />
-                <!-- Right Half: Emerald Teal (#209D8B) with Upper Interlocking Dovetail Tooth -->
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M 52.6 6.08 A 44 44 0 1 1 52.6 93.92 L 52.6 69.5 L 61.2 66.2 L 59.4 52.5 L 52.6 54.5 L 52.6 47.8 L 42.4 45.8 L 44.2 32.2 L 52.6 35.5 L 52.6 6.08 Z M 62.5 24.8 A 27 27 0 0 1 62.5 75.2 L 62.5 24.8 Z" fill="#209D8B" />
-              </g>
-            </svg>
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg>
           </div>
           <div class="flex items-baseline gap-1.5">
             <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">Enkastra</span>
@@ -512,12 +518,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <div class="bg-white rounded-[10px] p-1 shadow-sm shrink-0">
-          <svg class="w-7 h-7 block" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Enkastra Official Logo">
-            <g transform="rotate(30 50 50)">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M 47.4 6.08 A 44 44 0 1 0 47.4 93.92 L 47.4 64.5 L 55.8 67.8 L 57.6 54.2 L 47.4 56.2 L 47.4 49.5 L 38.8 47.5 L 40.6 33.8 L 47.4 36.8 L 47.4 6.08 Z M 37.5 24.8 A 27 27 0 0 0 37.5 75.2 L 37.5 24.8 Z" fill="#141A2E" />
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M 52.6 6.08 A 44 44 0 1 1 52.6 93.92 L 52.6 69.5 L 61.2 66.2 L 59.4 52.5 L 52.6 54.5 L 52.6 47.8 L 42.4 45.8 L 44.2 32.2 L 52.6 35.5 L 52.6 6.08 Z M 62.5 24.8 A 27 27 0 0 1 62.5 75.2 L 62.5 24.8 Z" fill="#209D8B" />
-            </g>
-          </svg>
+          <svg class="w-7 h-7 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg>
         </div>
         <span class="font-display font-bold text-lg text-white">Enkastra</span>
       </div>
