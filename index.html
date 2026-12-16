@@ -450,7 +450,7 @@
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_noexpiry">One payment: the license never expires</span></li>
             </ul>
           </div>
-          <button onclick="openCheckout('Pro', '$59')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_24px_rgba(32,157,139,0.4)] transition-all">Buy License</button>
+          <button onclick="openCheckout('pro')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_24px_rgba(32,157,139,0.4)] transition-all">Buy License</button>
         </div>
 
         <!-- Taller $149 -->
@@ -469,7 +469,7 @@
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_noexpiry">One payment: the license never expires</span></li>
             </ul>
           </div>
-          <button onclick="openCheckout(i18n[currentLang].plan_taller_name, '$149')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-surfaceElev hover:bg-zinc-800 text-white hairline font-semibold text-sm transition-all">Buy License</button>
+          <button onclick="openCheckout('taller')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-surfaceElev hover:bg-zinc-800 text-white hairline font-semibold text-sm transition-all">Buy License</button>
         </div>
       </div>
     </div>
@@ -527,27 +527,25 @@
               </g>
             </svg>
           </div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-orangeEng" data-i18n="modal_eyebrow">Request a License</span>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-orangeEng" data-i18n="modal_eyebrow">Get Enkastra</span>
         </div>
         <h3 class="font-display font-bold text-2xl text-white mt-1">
           Enkastra <span id="modal-plan-name">Pro</span> — <span id="modal-plan-price" class="text-orangeEng">$59</span>
         </h3>
-        <p data-i18n="modal_desc" class="text-sm text-zinc-400 mt-1.5 mb-5">
-          Online checkout is coming soon. Pick your operating system and we will open an email to request your license — we reply with payment options and your installer.
-        </p>
+        <p id="modal-desc" class="text-sm text-zinc-400 mt-1.5 mb-5"></p>
 
         <form onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
           <div>
             <label data-i18n="modal_os_label" class="block text-xs font-semibold text-zinc-300 mb-2">Operating System</label>
             <div class="grid grid-cols-2 gap-2.5">
               <label class="cursor-pointer">
-                <input type="radio" name="os" value="Windows (.exe)" checked class="peer sr-only" />
+                <input type="radio" name="os" value="windows" checked onchange="pintarCompra()" class="peer sr-only" />
                 <div class="p-3 rounded-xl hairline bg-surface peer-checked:border-orangeEng peer-checked:bg-orangeEng/10 text-center text-xs font-mono font-semibold text-white transition-all">
                   Windows 10/11<br><span class="text-[10px] text-zinc-400" data-i18n="modal_exe">.exe (64-bit)</span>
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="os" value="Linux (.deb)" class="peer sr-only" />
+                <input type="radio" name="os" value="linux" onchange="pintarCompra()" class="peer sr-only" />
                 <div class="p-3 rounded-xl hairline bg-surface peer-checked:border-orangeEng peer-checked:bg-orangeEng/10 text-center text-xs font-mono font-semibold text-white transition-all">
                   Ubuntu / Debian<br><span class="text-[10px] text-zinc-400" data-i18n="modal_deb">.deb package</span>
                 </div>
@@ -555,16 +553,30 @@
             </div>
           </div>
 
-
-          <button type="submit" data-i18n="modal_submit" class="w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
-            Request by email
+          <a id="modal-store" href="#" target="_blank" rel="noopener" data-i18n="modal_store" class="block w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white text-center font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
+            Get it from Microsoft Store
+          </a>
+          <button type="button" id="modal-directa" onclick="verCompraDirecta()" data-i18n="modal_directa" class="block w-full text-center text-xs text-zinc-400 hover:text-white underline underline-offset-4 transition-colors">
+            Or buy a license directly
           </button>
+
+          <div id="modal-pago" class="space-y-4">
+            <div>
+              <label for="modal-nombre" data-i18n="modal_nombre_label" class="block text-xs font-semibold text-zinc-300 mb-2">Name for the license</label>
+              <input id="modal-nombre" type="text" maxlength="80" autocomplete="name" required class="w-full px-3.5 py-3 rounded-xl hairline bg-surface text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orangeEng" />
+            </div>
+            <button type="submit" id="modal-pagar" data-i18n="modal_pagar" class="w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
+              Continue to payment
+            </button>
+            <p id="modal-error" class="hidden text-xs text-red-400"></p>
+            <p data-i18n="modal_legal" class="text-[11px] leading-relaxed text-zinc-500">Payment is processed by Paddle, our reseller. Taxes are added at checkout.</p>
+          </div>
         </form>
       </div>
 
       <div id="checkout-success-view" class="hidden text-center py-4">
         <div class="w-12 h-12 rounded-full bg-validGreen/15 text-validGreen flex items-center justify-center mx-auto mb-4 text-xl font-bold">✓</div>
-        <h3 data-i18n="modal_success_title" class="font-display font-bold text-xl text-white mb-2">Email ready to send</h3>
+        <h3 data-i18n="modal_success_title" class="font-display font-bold text-xl text-white mb-2">Payment received</h3>
         <p id="modal-success-msg" class="text-sm text-zinc-400 mb-6"></p>
         <button onclick="closeCheckout()" data-i18n="modal_close" class="px-6 py-2.5 rounded-xl bg-orangeEng text-white text-sm font-semibold hover:bg-orangeGlow transition-colors">
           Done
@@ -684,12 +696,19 @@
         faq_title: 'Frequently asked questions',
         footer_lang: 'Cambiar a Español',
         footer_copy: '© 2026 Enkastra 3D. All rights reserved.',
-        modal_eyebrow: 'Request a License',
-        modal_desc: 'Online checkout is coming soon. Pick your operating system and we will open an email to request your license — we reply with payment options and your installer.',
+        modal_eyebrow: 'Get Enkastra',
+        modal_desc_store: 'On Windows the simplest way is Microsoft Store: it installs complete, with no license key to activate, and updates itself.',
+        modal_desc_pago: 'One-time payment. Your license key arrives by e-mail, at the address you pay with, together with the download link.',
+        modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail, at the address you pay with.',
         modal_os_label: 'Operating System',
-        modal_email_label: 'Email Address',
-        modal_submit: 'Request by email',
-        modal_success_title: 'Email ready to send',
+        modal_store: 'Get it from Microsoft Store',
+        modal_directa: 'Or buy a license directly (installer + license key)',
+        modal_nombre_label: 'Name for the license',
+        modal_pagar: 'Continue to payment',
+        modal_legal: 'Payment is processed by Paddle, our reseller. Taxes are added at checkout. 14-day refund.',
+        modal_error: 'The payment window could not be opened. Check your connection, or write to enkastra3d@gmail.com.',
+        modal_success_title: 'Payment received',
+        modal_success_msg: 'Thank you! Your license is sent by e-mail to the address you paid with. If it has not arrived within a day, write to enkastra3d@gmail.com.',
         modal_close: 'Done',
       },
       es: {
@@ -795,12 +814,19 @@
         faq_title: 'Preguntas frecuentes',
         footer_lang: 'Switch to English',
         footer_copy: '© 2026 Enkastra 3D. Todos los derechos reservados.',
-        modal_eyebrow: 'Pedí tu licencia',
-        modal_desc: 'El pago online llega pronto. Elegí tu sistema operativo y te abrimos un mail para pedir tu licencia: te respondemos con las formas de pago y el instalador.',
+        modal_eyebrow: 'Comprar Enkastra',
+        modal_desc_store: 'En Windows lo más simple es Microsoft Store: se instala completo, sin clave de licencia que activar, y se actualiza solo.',
+        modal_desc_pago: 'Pago único. La clave de licencia te llega por correo, a la dirección con la que pagás, junto con el enlace de descarga.',
+        modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo, a la dirección con la que pagás.',
         modal_os_label: 'Sistema operativo',
-        modal_email_label: 'Correo Electrónico',
-        modal_submit: 'Pedir por mail',
-        modal_success_title: 'Mail listo para enviar',
+        modal_store: 'Conseguilo en Microsoft Store',
+        modal_directa: 'O comprá una licencia directa (instalador + clave de licencia)',
+        modal_nombre_label: 'Nombre para la licencia',
+        modal_pagar: 'Ir al pago',
+        modal_legal: 'El pago lo procesa Paddle, nuestro revendedor. Los impuestos se suman al pagar. Devolución dentro de los 14 días.',
+        modal_error: 'No se pudo abrir la ventana de pago. Revisá tu conexión o escribinos a enkastra3d@gmail.com.',
+        modal_success_title: 'Pago recibido',
+        modal_success_msg: '¡Gracias! La licencia te llega por correo, a la dirección con la que pagaste. Si en un día no la recibiste, escribinos a enkastra3d@gmail.com.',
         modal_close: 'Listo',
       }
     };
@@ -1178,13 +1204,31 @@
     }
 
     // Checkout Modal
-    let selectedPlan = { name: 'Pro', price: '$59' };
-    function openCheckout(planName, planPrice) {
-      selectedPlan = { name: planName, price: planPrice };
-      document.getElementById('modal-plan-name').textContent = planName;
-      document.getElementById('modal-plan-price').textContent = planPrice;
+    // Datos públicos del cobro. La clave de Paddle es la del navegador (client-side token): va a la vista.
+    const PAGO = {
+      entorno: 'sandbox',
+      token: 'test_853b1caea11bedd74eb36a03864',
+      store: 'https://apps.microsoft.com/detail/9MXHJ44FL77H',
+      planes: {
+        pro: { precio: '$59', paddle: 'pri_01ma09g4awz66edzc4y9tbwfgq' },
+        taller: { precio: '$149', paddle: 'pri_01ma09h61hp2dncykhfdaegzjp' }
+      }
+    };
+    let planElegido = 'pro';
+    let compraDirecta = false;
+    let paddleListo = null;
+
+    function nombreDelPlan(plan) {
+      return plan === 'taller' ? i18n[currentLang].plan_taller_name : 'Pro';
+    }
+
+    function openCheckout(plan) {
+      planElegido = PAGO.planes[plan] ? plan : 'pro';
+      compraDirecta = false;
+      document.getElementById('modal-error').classList.add('hidden');
       document.getElementById('checkout-form-view').classList.remove('hidden');
       document.getElementById('checkout-success-view').classList.add('hidden');
+      pintarCompra();
       const modal = document.getElementById('checkout-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1196,20 +1240,73 @@
       modal.classList.remove('flex');
     }
 
+    function sistemaElegido() {
+      return document.querySelector('input[name="os"]:checked').value;
+    }
+
+    // Windows + Pro: Microsoft Store primero. Linux y Taller: pago directo.
+    function pintarCompra() {
+      const textos = i18n[currentLang];
+      const porStore = planElegido === 'pro' && sistemaElegido() === 'windows' && !compraDirecta;
+      document.getElementById('modal-plan-name').textContent = nombreDelPlan(planElegido);
+      document.getElementById('modal-plan-price').textContent = PAGO.planes[planElegido].precio;
+      document.getElementById('modal-desc').textContent =
+        planElegido === 'taller' ? textos.modal_desc_taller : (porStore ? textos.modal_desc_store : textos.modal_desc_pago);
+      document.getElementById('modal-store').href = PAGO.store;
+      document.getElementById('modal-store').classList.toggle('hidden', !porStore);
+      document.getElementById('modal-directa').classList.toggle('hidden', !porStore);
+      document.getElementById('modal-pago').classList.toggle('hidden', porStore);
+      document.getElementById('modal-nombre').required = !porStore;
+    }
+
+    function verCompraDirecta() {
+      compraDirecta = true;
+      pintarCompra();
+      document.getElementById('modal-nombre').focus();
+    }
+
+    // La ventana de pago de Paddle se carga recién cuando alguien va a pagar.
+    function cargarPaddle() {
+      if (paddleListo) return paddleListo;
+      paddleListo = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        s.onload = () => {
+          try {
+            if (PAGO.entorno === 'sandbox') Paddle.Environment.set('sandbox');
+            Paddle.Initialize({
+              token: PAGO.token,
+              eventCallback: (e) => { if (e && e.name === 'checkout.completed') compraHecha(); }
+            });
+            resolve();
+          } catch (err) { reject(err); }
+        };
+        s.onerror = () => { paddleListo = null; reject(new Error('paddle')); };
+        document.head.appendChild(s);
+      });
+      return paddleListo;
+    }
+
     function handleCheckoutSubmit(e) {
       e.preventDefault();
-      const os = document.querySelector('input[name="os"]:checked').value;
-      const subject = currentLang === 'en'
-        ? `Enkastra ${selectedPlan.name} license (${selectedPlan.price}) - ${os}`
-        : `Licencia Enkastra ${selectedPlan.name} (${selectedPlan.price}) - ${os}`;
-      const body = currentLang === 'en'
-        ? `Hi! I'd like to buy the Enkastra ${selectedPlan.name} license (${selectedPlan.price} USD) for ${os}.\n\nName:\nCountry:\n`
-        : `¡Hola! Quiero comprar la licencia Enkastra ${selectedPlan.name} (${selectedPlan.price} USD) para ${os}.\n\nNombre:\nPaís:\n`;
-      window.location.href = `mailto:enkastra3d@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const msgEl = document.getElementById('modal-success-msg');
-      msgEl.textContent = currentLang === 'en'
-        ? `Your email app should open with the request. If it doesn't, write to enkastra3d@gmail.com and mention the ${selectedPlan.name} plan for ${os}.`
-        : `Se debería abrir tu app de mail con el pedido. Si no se abre, escribinos a enkastra3d@gmail.com y contanos el plan ${selectedPlan.name} para ${os}.`;
+      const nombre = document.getElementById('modal-nombre').value.trim().slice(0, 80);
+      if (!nombre) return;
+      const aviso = document.getElementById('modal-error');
+      aviso.classList.add('hidden');
+      cargarPaddle().then(() => {
+        Paddle.Checkout.open({
+          items: [{ priceId: PAGO.planes[planElegido].paddle, quantity: 1 }],
+          customData: { nombre: nombre, sistema: sistemaElegido(), plan: planElegido, idioma: currentLang },
+          settings: { displayMode: 'overlay', theme: 'dark', locale: currentLang === 'es' ? 'es' : 'en' }
+        });
+      }).catch(() => {
+        aviso.textContent = i18n[currentLang].modal_error;
+        aviso.classList.remove('hidden');
+      });
+    }
+
+    function compraHecha() {
+      document.getElementById('modal-success-msg').textContent = i18n[currentLang].modal_success_msg;
       document.getElementById('checkout-form-view').classList.add('hidden');
       document.getElementById('checkout-success-view').classList.remove('hidden');
     }
@@ -1235,6 +1332,7 @@
       });
       const priv = document.getElementById('link-privacy');
       if (priv) priv.href = lang === 'es' ? '/privacidad/' : '/privacy/';
+      if (typeof pintarCompra === 'function' && document.getElementById('modal-desc')) pintarCompra();
       const term = document.getElementById('link-terms');
       if (term) term.href = lang === 'es' ? '/terminos/' : '/terms/';
       const reem = document.getElementById('link-refunds');
