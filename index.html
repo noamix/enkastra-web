@@ -561,6 +561,10 @@
               <label for="modal-nombre" data-i18n="modal_nombre_label" class="block text-xs font-semibold text-zinc-300 mb-2">Name for the license</label>
               <input id="modal-nombre" type="text" maxlength="80" autocomplete="name" required class="w-full px-3.5 py-3 rounded-xl hairline bg-surface text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orangeEng" />
             </div>
+            <div>
+              <label for="modal-correo" data-i18n="modal_correo_label" class="block text-xs font-semibold text-zinc-300 mb-2">E-mail to send the license to</label>
+              <input id="modal-correo" type="email" maxlength="120" autocomplete="email" required class="w-full px-3.5 py-3 rounded-xl hairline bg-surface text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orangeEng" />
+            </div>
             <button type="submit" id="modal-pagar" data-i18n="modal_pagar" class="w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
               Continue to payment
             </button>
@@ -695,17 +699,18 @@
         footer_copy: '© 2026 Enkastra 3D. All rights reserved.',
         modal_eyebrow: 'Get Enkastra',
         modal_desc_store: 'On Windows the simplest way is Microsoft Store: it installs complete, with no license key to activate, and updates itself.',
-        modal_desc_pago: 'One-time payment. Your license key arrives by e-mail, at the address you pay with, together with the download link.',
-        modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail, at the address you pay with.',
+        modal_desc_pago: 'One-time payment. Your license key arrives by e-mail, together with the download link.',
+        modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail.',
         modal_os_label: 'Operating System',
         modal_store: 'Get it from Microsoft Store',
         modal_aviso_windows: 'The Windows installer is not signed yet: Windows shows a warning when you open it. Click "More info" and then "Run anyway".',
         modal_nombre_label: 'Name for the license',
+        modal_correo_label: 'E-mail to send the license to',
         modal_pagar: 'Continue to payment',
         modal_legal: 'Payment is processed by Paddle, our reseller. Taxes are added at checkout. 14-day refund.',
         modal_error: 'The payment window could not be opened. Check your connection, or write to enkastra3d@gmail.com.',
         modal_success_title: 'Payment received',
-        modal_success_msg: 'Thank you! Your license is sent by e-mail to the address you paid with. If it has not arrived within a day, write to enkastra3d@gmail.com.',
+        modal_success_msg: 'Thank you! Your license is on its way to the e-mail you entered. If it has not arrived within an hour (check the spam folder), write to enkastra3d@gmail.com.',
         modal_close: 'Done',
       },
       es: {
@@ -813,17 +818,18 @@
         footer_copy: '© 2026 Enkastra 3D. Todos los derechos reservados.',
         modal_eyebrow: 'Comprar Enkastra',
         modal_desc_store: 'En Windows lo más simple es Microsoft Store: se instala completo, sin clave de licencia que activar, y se actualiza solo.',
-        modal_desc_pago: 'Pago único. La clave de licencia te llega por correo, a la dirección con la que pagás, junto con el enlace de descarga.',
-        modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo, a la dirección con la que pagás.',
+        modal_desc_pago: 'Pago único. La clave de licencia te llega por correo, junto con el enlace de descarga.',
+        modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo.',
         modal_os_label: 'Sistema operativo',
         modal_store: 'Conseguilo en Microsoft Store',
         modal_aviso_windows: 'El instalador de Windows todavía no está firmado: Windows muestra un aviso al abrirlo. Tocá "Más información" y después "Ejecutar de todas formas".',
         modal_nombre_label: 'Nombre para la licencia',
+        modal_correo_label: 'Correo al que mandamos la licencia',
         modal_pagar: 'Ir al pago',
         modal_legal: 'El pago lo procesa Paddle, nuestro revendedor. Los impuestos se suman al pagar. Devolución dentro de los 14 días.',
         modal_error: 'No se pudo abrir la ventana de pago. Revisá tu conexión o escribinos a enkastra3d@gmail.com.',
         modal_success_title: 'Pago recibido',
-        modal_success_msg: '¡Gracias! La licencia te llega por correo, a la dirección con la que pagaste. Si en un día no la recibiste, escribinos a enkastra3d@gmail.com.',
+        modal_success_msg: '¡Gracias! La licencia ya está en camino al correo que escribiste. Si en una hora no la recibiste (mirá también el correo no deseado), escribinos a enkastra3d@gmail.com.',
         modal_close: 'Listo',
       }
     };
@@ -1252,6 +1258,7 @@
       document.getElementById('modal-aviso-windows').classList.toggle('hidden', !(planElegido === 'taller' && sistemaElegido() === 'windows'));
       document.getElementById('modal-pago').classList.toggle('hidden', porStore);
       document.getElementById('modal-nombre').required = !porStore;
+      document.getElementById('modal-correo').required = !porStore;
     }
 
     // La ventana de pago de Paddle se carga recién cuando alguien va a pagar.
@@ -1279,14 +1286,16 @@
     function handleCheckoutSubmit(e) {
       e.preventDefault();
       const nombre = document.getElementById('modal-nombre').value.trim().slice(0, 80);
-      if (!nombre) return;
+      const correo = document.getElementById('modal-correo').value.trim().slice(0, 120);
+      if (!nombre || !/^[^@\s<>"',;:\\]+@[^@\s<>"',;:\\]+\.[^@\s<>"',;:\\]+$/.test(correo)) return;
       const aviso = document.getElementById('modal-error');
       aviso.classList.add('hidden');
       cargarPaddle().then(() => {
         Paddle.Checkout.open({
           items: [{ priceId: PAGO.planes[planElegido].paddle, quantity: 1 }],
-          customData: { nombre: nombre, sistema: sistemaElegido(), plan: planElegido, idioma: currentLang },
-          settings: { displayMode: 'overlay', theme: 'dark', locale: currentLang === 'es' ? 'es' : 'en' }
+          customer: { email: correo },
+          customData: { nombre: nombre, correo: correo, sistema: sistemaElegido(), plan: planElegido, idioma: currentLang },
+          settings: { displayMode: 'overlay', theme: 'dark', locale: currentLang === 'es' ? 'es' : 'en', allowLogout: false }
         });
       }).catch(() => {
         aviso.textContent = i18n[currentLang].modal_error;
