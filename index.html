@@ -556,10 +556,6 @@
           <a id="modal-store" href="#" target="_blank" rel="noopener" data-i18n="modal_store" class="block w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white text-center font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
             Get it from Microsoft Store
           </a>
-          <button type="button" id="modal-directa" onclick="verCompraDirecta()" data-i18n="modal_directa" class="block w-full text-center text-xs text-zinc-400 hover:text-white underline underline-offset-4 transition-colors">
-            Or buy a license directly
-          </button>
-
           <div id="modal-pago" class="space-y-4">
             <div>
               <label for="modal-nombre" data-i18n="modal_nombre_label" class="block text-xs font-semibold text-zinc-300 mb-2">Name for the license</label>
@@ -569,6 +565,7 @@
               Continue to payment
             </button>
             <p id="modal-error" class="hidden text-xs text-red-400"></p>
+            <p id="modal-aviso-windows" data-i18n="modal_aviso_windows" class="hidden text-[11px] leading-relaxed text-amber-300/90 hairline rounded-lg p-2.5">The Windows installer is not signed yet.</p>
             <p data-i18n="modal_legal" class="text-[11px] leading-relaxed text-zinc-500">Payment is processed by Paddle, our reseller. Taxes are added at checkout.</p>
           </div>
         </form>
@@ -702,7 +699,7 @@
         modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail, at the address you pay with.',
         modal_os_label: 'Operating System',
         modal_store: 'Get it from Microsoft Store',
-        modal_directa: 'Or buy a license directly (installer + license key)',
+        modal_aviso_windows: 'The Windows installer is not signed yet: Windows shows a warning when you open it. Click "More info" and then "Run anyway".',
         modal_nombre_label: 'Name for the license',
         modal_pagar: 'Continue to payment',
         modal_legal: 'Payment is processed by Paddle, our reseller. Taxes are added at checkout. 14-day refund.',
@@ -820,7 +817,7 @@
         modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo, a la dirección con la que pagás.',
         modal_os_label: 'Sistema operativo',
         modal_store: 'Conseguilo en Microsoft Store',
-        modal_directa: 'O comprá una licencia directa (instalador + clave de licencia)',
+        modal_aviso_windows: 'El instalador de Windows todavía no está firmado: Windows muestra un aviso al abrirlo. Tocá "Más información" y después "Ejecutar de todas formas".',
         modal_nombre_label: 'Nombre para la licencia',
         modal_pagar: 'Ir al pago',
         modal_legal: 'El pago lo procesa Paddle, nuestro revendedor. Los impuestos se suman al pagar. Devolución dentro de los 14 días.',
@@ -1215,7 +1212,6 @@
       }
     };
     let planElegido = 'pro';
-    let compraDirecta = false;
     let paddleListo = null;
 
     function nombreDelPlan(plan) {
@@ -1224,7 +1220,6 @@
 
     function openCheckout(plan) {
       planElegido = PAGO.planes[plan] ? plan : 'pro';
-      compraDirecta = false;
       document.getElementById('modal-error').classList.add('hidden');
       document.getElementById('checkout-form-view').classList.remove('hidden');
       document.getElementById('checkout-success-view').classList.add('hidden');
@@ -1244,25 +1239,19 @@
       return document.querySelector('input[name="os"]:checked').value;
     }
 
-    // Windows + Pro: Microsoft Store primero. Linux y Taller: pago directo.
+    // Windows + Pro: solo Microsoft Store (sin aviso de Windows). Linux y Taller: pago directo.
     function pintarCompra() {
       const textos = i18n[currentLang];
-      const porStore = planElegido === 'pro' && sistemaElegido() === 'windows' && !compraDirecta;
+      const porStore = planElegido === 'pro' && sistemaElegido() === 'windows';
       document.getElementById('modal-plan-name').textContent = nombreDelPlan(planElegido);
       document.getElementById('modal-plan-price').textContent = PAGO.planes[planElegido].precio;
       document.getElementById('modal-desc').textContent =
         planElegido === 'taller' ? textos.modal_desc_taller : (porStore ? textos.modal_desc_store : textos.modal_desc_pago);
       document.getElementById('modal-store').href = PAGO.store;
       document.getElementById('modal-store').classList.toggle('hidden', !porStore);
-      document.getElementById('modal-directa').classList.toggle('hidden', !porStore);
+      document.getElementById('modal-aviso-windows').classList.toggle('hidden', !(planElegido === 'taller' && sistemaElegido() === 'windows'));
       document.getElementById('modal-pago').classList.toggle('hidden', porStore);
       document.getElementById('modal-nombre').required = !porStore;
-    }
-
-    function verCompraDirecta() {
-      compraDirecta = true;
-      pintarCompra();
-      document.getElementById('modal-nombre').focus();
     }
 
     // La ventana de pago de Paddle se carga recién cuando alguien va a pagar.
