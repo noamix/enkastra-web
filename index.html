@@ -437,9 +437,11 @@
             <h3 class="font-display font-bold text-xl text-white">Pro</h3>
             <p data-i18n="plan_pro_sub" class="text-sm text-zinc-400 mt-1">For one person: hobby or selling your prints</p>
             <div class="mt-6 flex items-baseline gap-1.5">
-              <span class="font-display font-extrabold text-4xl text-white">$59</span>
+              <span id="antes-pro" class="hidden font-display font-bold text-xl text-zinc-500 line-through">$59</span>
+              <span id="precio-pro" class="font-display font-extrabold text-4xl text-white">$59</span>
               <span data-i18n="pricing_onetime" class="text-xs text-zinc-400 font-mono">USD one-time</span>
             </div>
+            <p id="rebaja-pro" data-i18n="rebaja_hasta" class="hidden mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
             <ul class="mt-7 space-y-3 text-sm text-zinc-200">
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_offline">App for Windows (.exe) &amp; Linux (.deb)</span></li>
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_connectors">Every connector type + clearance control</span></li>
@@ -460,9 +462,11 @@
             <h3 data-i18n="plan_taller_name" class="font-display font-bold text-xl text-white">Workshop</h3>
             <p data-i18n="plan_taller_sub" class="text-sm text-zinc-400 mt-1">For print farms, studios and teams</p>
             <div class="mt-6 flex items-baseline gap-1.5">
-              <span class="font-display font-extrabold text-4xl text-white">$149</span>
+              <span id="antes-taller" class="hidden font-display font-bold text-xl text-zinc-500 line-through">$149</span>
+              <span id="precio-taller" class="font-display font-extrabold text-4xl text-white">$149</span>
               <span data-i18n="pricing_onetime" class="text-xs text-zinc-500 font-mono">USD one-time</span>
             </div>
+            <p id="rebaja-taller" data-i18n="rebaja_hasta" class="hidden mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
             <ul class="mt-7 space-y-3 text-sm text-zinc-300">
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_everything_pro">Everything in Pro</span></li>
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_4licenses">4 licenses, each for up to 2 PCs (8 PCs in total)</span></li>
@@ -695,6 +699,7 @@
         plan_pro_sub: 'For one person: hobby or selling your prints',
         plan_popular: 'Recommended',
         pricing_onetime: 'USD one-time',
+        rebaja_hasta: 'Launch price until January 31',
         feat_offline: 'App for Windows (.exe) & Linux (.deb)',
         feat_connectors: 'Every connector type + clearance control',
         feat_slicing: 'Auto-Grid, Planar & Selective Zone slicing',
@@ -824,6 +829,7 @@
         plan_pro_sub: 'Para una persona: hobby o venta de impresiones',
         plan_popular: 'Recomendada',
         pricing_onetime: 'USD pago único',
+        rebaja_hasta: 'Precio de lanzamiento hasta el 31 de enero',
         feat_offline: 'Programa para Windows (.exe) y Linux (.deb)',
         feat_connectors: 'Todos los tipos de conector + control de holgura',
         feat_slicing: 'Grilla automática, cortes planares y "No cortar en una zona"',
@@ -1270,10 +1276,28 @@
       planes: {
         pro: { precio: '$59', paddle: 'pri_01ma02jnvnbwz4kka1hgaj5a7n' },
         taller: { precio: '$149', paddle: 'pri_01ma02kq006v5vvs62p3qmd8c2' }
+      },
+      // Rebaja de lanzamiento (pedido de Leo, 17/12/2026) hasta el 31/01/2027 a la medianoche de Argentina. Los códigos
+      // son descuentos de Paddle que vencen a la misma hora; pasada esa hora la página vuelve sola a los precios de lista.
+      rebaja: {
+        hasta: Date.UTC(2027, 1, 1, 2, 59),
+        pro: { precio: '$39', codigo: 'LANZAPRO' },
+        taller: { precio: '$99', codigo: 'LANZATALLER' }
       }
     };
     let planElegido = 'pro';
     let paddleListo = null;
+
+    function enRebaja() { return !!PAGO.rebaja && Date.now() < PAGO.rebaja.hasta; }
+    function precioDe(plan) { return enRebaja() ? PAGO.rebaja[plan].precio : PAGO.planes[plan].precio; }
+    function pintarPrecios() {
+      for (const plan of ['pro', 'taller']) {
+        document.getElementById('precio-' + plan).textContent = precioDe(plan);
+        document.getElementById('antes-' + plan).textContent = PAGO.planes[plan].precio;
+        document.getElementById('antes-' + plan).classList.toggle('hidden', !enRebaja());
+        document.getElementById('rebaja-' + plan).classList.toggle('hidden', !enRebaja());
+      }
+    }
 
     function nombreDelPlan(plan) {
       return plan === 'taller' ? i18n[currentLang].plan_taller_name : 'Pro';
@@ -1309,7 +1333,7 @@
       const pronto = !PAGO.storePublicada && proWindows;
       const sinPago = porStore || pronto;
       document.getElementById('modal-plan-name').textContent = nombreDelPlan(planElegido);
-      document.getElementById('modal-plan-price').textContent = PAGO.planes[planElegido].precio;
+      document.getElementById('modal-plan-price').textContent = precioDe(planElegido);
       document.getElementById('modal-desc').textContent =
         planElegido === 'taller' ? textos.modal_desc_taller
           : (porStore ? textos.modal_desc_store : (pronto ? textos.modal_desc_pronto : textos.modal_desc_pago));
@@ -1356,6 +1380,7 @@
       cargarPaddle().then(() => {
         Paddle.Checkout.open({
           items: [{ priceId: PAGO.planes[planElegido].paddle, quantity: 1 }],
+          ...(enRebaja() ? { discountCode: PAGO.rebaja[planElegido].codigo } : {}),
           customer: { email: correo },
           customData: { nombre: nombre, correo: correo, sistema: sistemaElegido(), plan: planElegido, idioma: currentLang },
           settings: { displayMode: 'overlay', theme: 'dark', locale: currentLang === 'es' ? 'es' : 'en', allowLogout: false }
@@ -1415,6 +1440,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage('en');
+      pintarPrecios();
     });
   </script>
 </body>
