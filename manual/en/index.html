@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="description" content="How to install Enkastra and split a large 3D model into pieces that fit your printer: the five steps, the connectors, the license and common problems." />
+  <link rel="canonical" href="https://enkastra.com/manual/en/" />
+  <link rel="alternate" hreflang="es" href="https://enkastra.com/manual/" />
+  <link rel="alternate" hreflang="en" href="https://enkastra.com/manual/en/" />
+  <title>User manual — Enkastra</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .legal { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4.5rem; font-size: 1rem; line-height: 1.7; color: #D4D4D8; }
+    .legal h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin: 0 0 .5rem; text-wrap: balance; }
+    .legal h1 + p { color: #A1A1AA; font-size: .875rem; margin: 0 0 2.25rem; }
+    .legal h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; color: #fff; margin: 2.75rem 0 .75rem; }
+    .legal h3 { font-size: 1.05rem; font-weight: 700; color: #FAFAFA; margin: 1.9rem 0 .5rem; }
+    .legal p { margin: 0 0 1rem; }
+    .legal ul, .legal ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    .legal ul { list-style: disc; }
+    .legal ol { list-style: decimal; }
+    .legal li { margin: 0 0 .45rem; }
+    .legal li::marker { color: #2DB5A3; }
+    .legal strong { color: #fff; font-weight: 600; }
+    .legal code { font-size: .875em; background: #18181B; border: 1px solid #27272A; border-radius: 6px; padding: .1em .4em; overflow-wrap: anywhere; }
+    .legal a, .barra a.texto { color: #2DB5A3; }
+    .legal a:hover, .barra a.texto:hover { color: #fff; }
+    .barra { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .barra nav { display: flex; gap: 1.25rem; font-size: .875rem; }
+    .pie { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: .75rem; color: #71717A; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+    .manual { max-width: 50rem; }
+    .barra, .pie { max-width: 50rem; }
+    .manual img { display: block; max-width: 100%; height: auto; margin: 1.25rem auto 1.5rem; border-radius: 10px; border: 1px solid hsla(0,0%,100%,.10); background: #121216; }
+    .manual .tabla { overflow-x: auto; margin: 0 0 1.25rem; }
+    .manual table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+    .manual th, .manual td { border: 1px solid #27272A; padding: .5rem .65rem; text-align: left; vertical-align: top; }
+    .manual th { background: #18181B; color: #fff; font-weight: 600; }
+    .manual h2 { scroll-margin-top: 1rem; padding-top: .25rem; border-top: 1px solid hsla(0,0%,100%,.08); padding-top: 2rem; }
+    .manual h3 { scroll-margin-top: 1rem; }
+    .indice { background: #121216; border: 1px solid hsla(0,0%,100%,.08); border-radius: 12px; padding: .9rem 1.1rem; margin: 0 0 2.5rem; }
+    .indice summary { cursor: pointer; color: #fff; font-weight: 600; }
+    .indice ol { margin: .75rem 0 0; columns: 2 16rem; column-gap: 2rem; }
+    .indice li { break-inside: avoid; margin: 0 0 .35rem; }
+    .indice a { color: #D4D4D8; text-decoration: none; }
+    .indice a:hover { color: #2DB5A3; }
+    .arriba { display: inline-block; margin-top: 2.5rem; font-size: .875rem; }
+  </style>
+</head>
+<body class="bg-carbon text-[#FAFAFA] font-sans antialiased">
+  <header class="hairline-b">
+    <div class="barra">
+      <a href="/" class="flex items-center gap-3" aria-label="Enkastra">
+        <div class="bg-white rounded-[10px] p-1 shadow-md shrink-0"><svg class="w-8 h-8 sm:w-9 sm:h-9 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg></div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-white">Enkastra</span>
+      </a>
+      <nav>
+        <a class="texto" href="/manual/" hreflang="es" lang="es">Español</a>
+        <a class="texto" href="/">Back to the site</a>
+      </nav>
+    </div>
+  </header>
+  <main class="legal manual">
+<h1 id="arriba">Enkastra user manual</h1>
+<details class="indice" open><summary>Contents</summary><ol><li><a href="#what-enkastra-does">What Enkastra does</a></li><li><a href="#installing-and-opening">Installing and opening</a></li><li><a href="#the-screen-at-a-glance">The screen at a glance</a></li><li><a href="#before-you-start-the-printer">Before you start: the printer</a></li><li><a href="#step-1-open-the-model-and-give-it-its-size">Step 1: open the model and give it its size</a></li><li><a href="#step-2-hollow-the-model-optional">Step 2: hollow the model (optional)</a></li><li><a href="#step-3-cut">Step 3: cut</a></li><li><a href="#step-4-connectors">Step 4: connectors</a></li><li><a href="#step-5-export">Step 5: export</a></li><li><a href="#free-version-and-license">Free version and license</a></li><li><a href="#undo-save-and-shortcuts">Undo, save and shortcuts</a></li><li><a href="#full-example-the-wolf-with-its-head-whole">Full example: the wolf with its head whole</a></li><li><a href="#another-example-a-figure-with-its-arms-whole">Another example: a figure with its arms whole</a></li><li><a href="#common-problems">Common problems</a></li><li><a href="#uninstalling">Uninstalling</a></li></ol></details>
+<p>Program version: 1.7.1. The screenshots were taken with a wolf model of 558 × 1,039 × 600 mm, a figure of 177 × 99 × 439 mm and a Creality Ender-3 V3 Plus.</p>
+<h2 id="what-enkastra-does">What Enkastra does</h2>
+<p>Enkastra takes a model that is bigger than your printer's bed and splits it into pieces that do fit. It adds connectors to every joint so the pieces lock together, engraves a number on each one and gives you one file per piece, ready to slice.</p>
+<p><strong>It also repairs the model.</strong> Many files come with defects, especially scanned ones and ones downloaded from the internet: holes, flipped faces, loose leftovers, triangles that cross each other. When you open the file, Enkastra checks it and, if needed, repairs it by itself: normally you do not have to run it through another program first. Your original file is not modified.</p>
+<p>Before you start, you tell the program which printer you have. After that, all the work follows five steps, which are numbered in the panel on the left:</p>
+<ol>
+<li><strong>Model and size</strong>: you open the file, the program checks it and repairs it if needed, you position it and give it its final size.</li>
+<li><strong>Hollowing</strong> (optional): you make it hollow to use less material.</li>
+<li><strong>Cuts</strong>: you split the model. The program can do it by itself, or you do it with a grid or plane by plane.</li>
+<li><strong>Connectors</strong>: you choose how the pieces are joined.</li>
+<li><strong>Export</strong>: the pieces are saved with their connectors.</li>
+</ol>
+<p>What you need: the model in STL, 3MF, OBJ, PLY or OFF. It is best to have Google Chrome, Chromium or Microsoft Edge, because with them the program opens in its own window; if none is installed, it opens in your usual browser. You do not need internet to use it: it is used only once, to activate the license (see <strong>Free version and license</strong>).</p>
+<h2 id="installing-and-opening">Installing and opening</h2>
+<h3 id="where-to-download-it">Where to download it</h3>
+<p>The installers are downloaded from <strong>enkastra.com</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>For which system</th>
+<th>Address</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64-bit Windows 10 and 11</td>
+<td><code>enkastra.com/descargar/windows</code></td>
+<td><code>Enkastra-Setup.exe</code></td>
+</tr>
+<tr>
+<td>Ubuntu 22.04 or newer, and other Linux systems of the Debian family</td>
+<td><code>enkastra.com/descargar/linux</code></td>
+<td><code>enkastra.deb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Those addresses always download the latest version. If you bought Enkastra on the Microsoft Store, you install it from the Store and do not need to download anything from here (see <strong>If you installed it from the Microsoft Store</strong>).</p>
+<h3 id="installing-on-windows">Installing on Windows</h3>
+<ol>
+<li><strong>Download</strong> <code>Enkastra-Setup.exe</code>. If Chrome blocks it and says “dangerous download”, see the Common problems section at the end.</li>
+<li><strong>Open it</strong> with a double click.</li>
+<li>Windows may show a blue notice saying it protected your PC. This happens because the installer has no digital signature. Click <strong>More info</strong> and then <strong>Run anyway</strong>.</li>
+<li>The installer comes up in English or Spanish, following the language of Windows, and it does not ask for administrator permissions: it installs only for your user.</li>
+<li>Choose whether you want a <strong>desktop shortcut</strong> and whether you want <code>.c3d</code> projects to open with Enkastra.</li>
+<li>Click <strong>Install</strong> and, at the end, <strong>Finish</strong>. If you leave the “Open Enkastra” box checked, the program starts by itself.</li>
+</ol>
+<p>Afterwards you will find it in the Start menu, as <strong>Enkastra</strong>. Windows already comes with Microsoft Edge, which the program uses to show its window, so you do not need to install anything else.</p>
+<h3 id="installing-on-ubuntu-linux">Installing on Ubuntu (Linux)</h3>
+<ol>
+<li><strong>Download</strong> <code>enkastra.deb</code>. It normally ends up in the Downloads folder.</li>
+<li><strong>Open a terminal</strong> in that folder: in the file manager, right-click an empty spot in the folder and choose “Open in Terminal”.</li>
+<li><strong>Type</strong> this command and press Enter: <code>sudo apt install ./enkastra.deb</code></li>
+<li>It asks for your password. Nothing shows on screen while you type it: that is normal.</li>
+<li><strong>Wait</strong> for it to finish. The installation needs internet, because it downloads the libraries the program uses, and it takes a few minutes.</li>
+</ol>
+<p>Afterwards you will find it in the applications menu, as <strong>Enkastra</strong>. It is best to have Google Chrome or Chromium installed, so that it opens in its own window.</p>
+<p>The dot and the slash of <code>./</code> in the command are required: they tell Ubuntu that the file is in the current folder.</p>
+<h3 id="updating-to-a-new-version">Updating to a new version</h3>
+<p>Install the new version over the previous one, with the same steps. You do not need to uninstall first: if the program was open, the installer closes it. Your projects and the pieces you exported are not touched.</p>
+<h3 id="choosing-the-language">Choosing the language</h3>
+<p>The program comes in English and Spanish. The first time, it opens in the language of your system, and the notice that appears when the program opens has a <strong>Program language</strong> row at the top to change it right there. After that, use the selector at the right end of the top bar (<strong>Español / English</strong>): the whole window changes at once, and the choice is remembered for next time.</p>
+<h3 id="on-opening">On opening</h3>
+<p>The program opens in its own window. The panel is on the left; on the right is the space where you will see the model in 3D.</p>
+<p><img src="img/00-inicio.webp" alt="The screen the first time the program opens: the notice asking you to choose the printer, the printer card with nothing chosen and the five steps in gray" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The first time, the program does not yet know which printer you have and asks you for it: the notice at the top says <strong>To get started, choose your printer</strong> (1) and the printer card appears open and highlighted in orange, with the text “Not chosen” (2). Pick it from the list or type the measurements of your bed (see <strong>Before you start: the printer</strong>). Until you do, you cannot open a model: if you try, the program reminds you. The five steps are gray (3) and become available when you open a model.</p>
+<p>You choose it only once: it is saved, and from then on the notice says <strong>To get started, open a model</strong>.</p>
+<h2 id="the-screen-at-a-glance">The screen at a glance</h2>
+<p>This is what the program looks like with a model open. The red numbers in the screenshot match this list:</p>
+<p><img src="img/01-pantalla.webp" alt="The Enkastra screen with a model open and its five areas numbered" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Top bar.</strong> The File, Edit, View and Help menus, and the most-used buttons: Open, Save, Undo, Spread pieces and Hide panel. At the right end is the language selector.</li>
+<li><strong>Printer.</strong> The chosen printer and its usable space. It is always in view.</li>
+<li><strong>The five steps.</strong> Each step opens and closes when you click its title. The closed ones show a summary of what they hold.</li>
+<li><strong>3D view.</strong> The model, with a box of red lines marking its overall size and rulers in millimeters. At the top there is a line reminding you how to move the view.</li>
+<li><strong>Status bar.</strong> The file name, its measurements, how many pieces there are and whether they fit on the bed. While it says “does not fit” in red, cutting is still needed.</li>
+</ol>
+<h3 id="how-the-steps-work">How the steps work</h3>
+<p>Only one step is open at a time, so that the panel fits on the screen without scrolling. You click the title of a step and it opens; the one that was open closes. You can go through them in any order and return to an earlier one whenever you like.</p>
+<p>With all of them closed you can see the state of the work at a glance:</p>
+<p><img src="img/01b-resumenes.webp" alt="The five steps closed, each with its summary: measurements, solid, 15 pieces that fit, 5 mm dowel and STL format" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the screenshot, step 3 (1) says “15 pieces · ✔ all fit”. When cutting is still needed, that same line says “✘ does not fit” in red.</p>
+<p>Inside some steps there are folded blocks, with a triangle and a name that says what they hold: for example <strong>Rotate by another angle</strong> or <strong>Fine settings: shape, count, depth, clearance and wall</strong>. They open with a click. They are options you do not need for an ordinary job.</p>
+<p>To move the view:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotate the view</td>
+<td>Drag with the left button</td>
+</tr>
+<tr>
+<td>Zoom in or out</td>
+<td>Mouse wheel</td>
+</tr>
+<tr>
+<td>Pan the view</td>
+<td>Drag with the right button</td>
+</tr>
+<tr>
+<td>Select a piece or a plane</td>
+<td>Click on it</td>
+</tr>
+<tr>
+<td>See everything again</td>
+<td>F key (Fit view)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the model is shown in colors.</strong> While the model is a single piece, the program paints it by height: blue at the bottom, where it rests on the bed, and red at the top, going through green and yellow. It lets you see at a glance which way is up, and whether the model came lying down or upside down. If what should be the base is not blue, rotate it before cutting (see <strong>Rotating the model</strong>, in step 1).</p>
+<p>Once there are cuts, each piece gets its own color, and the ones that do not fit on the bed are shown in red. With the <strong>C</strong> key (or <strong>View → Colors</strong>) you choose: by height, by piece or all gray.</p>
+<h2 id="before-you-start-the-printer">Before you start: the printer</h2>
+<p>The program needs to know the size of your bed to decide where to cut, and it does not assume one: the first time it asks you to choose it, before opening a model. The printer is at the very top of the panel and it is saved: you choose it once.</p>
+<p><img src="img/05-impresora.webp" alt="The printer with its details open: the button, the list of printers with the bed measurements and the status bar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li>Click <strong>Change</strong> (1). The details open (2) and the button now says <strong>Done</strong>. The first time, the details are already open.</li>
+<li>Open the <strong>Printer</strong> list and pick yours. Several Creality Ender and Bambu Lab printers are included, and if you have OrcaSlicer installed your Orca printers appear too.</li>
+<li>If yours is not there, type the measurements by hand in <strong>Bed X</strong>, <strong>Bed Y</strong> and <strong>Height Z</strong>.</li>
+<li>Leave an <strong>Edge margin</strong>. It comes set to 5 mm and keeps you from printing right at the edge of the bed.</li>
+<li>Click <strong>Done</strong> to close the details.</li>
+</ol>
+<p>Below the name you will see the <strong>Usable space</strong>, which is the bed minus the margin. In the example, a 300 × 300 × 330 mm bed leaves 290 × 290 × 325 mm. That is the maximum size each piece can have.</p>
+<p>With a model open, look at the status bar (3): if it says “1 does not fit”, the model is bigger than the bed and has to be cut.</p>
+<h2 id="step-1-open-the-model-and-give-it-its-size">Step 1: open the model and give it its size</h2>
+<h3 id="opening">Opening</h3>
+<p>Click <strong>Open model…</strong> in the panel or <strong>Open…</strong> in the top bar, or drag the file from your folder and drop it on the window.</p>
+<p>The first thing that appears is a question: which unit the file is made in. STL files hold numbers, but they do not store whether those are millimeters, centimeters or inches, so the program shows you, for each unit, how big the model would be and how many pieces would come out with your printer. Pick the one that gives the real size of the model and click <strong>OK</strong>. It is almost always millimeters.</p>
+<p>This question does not change the unit the measurements are shown in: the program always works in millimeters, like slicers do. If the file says 190 and you choose Centimeters, you are telling it that the model measures 190 cm, and you will see it as 1,900 mm.</p>
+<p><img src="img/02-unidad.webp" alt="The dialog asking for the unit of the file: with millimeters about 16 pieces come out, and the other options are marked in red with more than 10,000" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The dialog protects you from the wrong unit, which is the most common mistake:</p>
+<ul>
+<li>The options that give a giant model appear in red, with a warning of how many pieces would come out.</li>
+<li>The dialog suggests the last unit you used. If with that unit this model would come out giant, it marks a more reasonable one and tells you.</li>
+<li>If you choose a red option anyway, it asks before accepting.</li>
+</ul>
+<p>If you got it wrong, you can change the unit later with the <strong>Change</strong> button, next to “File unit”, in step 1.</p>
+<p><strong>If with the chosen unit the model fits whole on the bed</strong>, the dialog says so in a yellow box: there is nothing to cut. The program does not shrink the model: it uses the size the file says. If your model is bigger, choose another unit; and if you want to print it at another size, type it afterwards in <strong>Size</strong> (see <strong>Giving it its final size</strong>).</p>
+<h3 id="the-program-repairs-the-model">The program repairs the model</h3>
+<p><strong>In general you do not need to fix the file before opening it.</strong> Cutting well requires a closed model without errors, and many files are not like that. So every time you open a model, Enkastra checks it and, if it finds defects, repairs it by itself. You do not have to press any button: it does it while the waiting notice is showing.</p>
+<p>This is what it fixes:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Defect in the file</th>
+<th>What the program does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holes</td>
+<td>Closes them following the surrounding shape</td>
+</tr>
+<tr>
+<td>Faces that are flipped, duplicated or badly joined</td>
+<td>Fixes or removes them</td>
+</tr>
+<tr>
+<td>Loose leftovers that do not form a body</td>
+<td>Removes them</td>
+</tr>
+<tr>
+<td>Triangles that cross each other</td>
+<td>Rebuilds that area</td>
+</tr>
+</tbody>
+</table></div>
+<p>It is almost always enough to fix the damaged areas, and the rest of the model stays the same. If the file is badly broken, the program rebuilds the whole surface: in that case the finest details may be lost, and the repair details say so.</p>
+<p>The repair is done on the copy the program works with: your file is not modified. On an ordinary model it takes a few seconds; on one with millions of triangles, several minutes (see <strong>Very heavy models</strong>). It has been tested with real models (the wolf and the figure in this manual) and with hundreds of defects made on purpose on them.</p>
+<p><strong>How to know what it did.</strong> The result is on a line at the end of step 1: <strong>Mesh status: ✔ repaired, ready to cut</strong> (or “clean”, if the file was already fine). That is enough to carry on. Clicking that line opens the details:</p>
+<p><img src="img/03c-reparacion.webp" alt="The mesh status of the wolf, unfolded: the line in green, how the file came, what was repaired and how it ended up" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>The status line.</strong> It is green when the mesh is ready to cut.</li>
+<li><strong>Original file.</strong> How the file came. It is normal to see red labels here: many models come with open edges or crossing triangles.</li>
+<li><strong>Repair.</strong> What the program did to fix it, in words.</li>
+<li><strong>Mesh used for cutting.</strong> How it ended up. If the three labels are green (closed, manifold, no self-intersections), everything is fine.</li>
+</ol>
+<p>In the example wolf, the file came with 26 badly joined edges and 24 crossing triangles, and the mesh used for cutting ended up with all three labels in green.</p>
+<p>If the mesh still has problems, the line says so in red and the details open by themselves. It can happen with a badly damaged file: in that case it is best to fix it in a modeling program and open it again.</p>
+<p>On export, each piece is also checked again (see <strong>Step 5: export</strong>).</p>
+<h3 id="very-heavy-models">Very heavy models</h3>
+<p>A scanned or sculpted model can have millions of triangles. The program opens them, but it takes time and uses a lot of memory, so it warns you before starting.</p>
+<p><img src="img/02b-pesado.webp" alt="The notice that appears before opening a very heavy model, with the estimated time, the memory and the Cancel and Open anyway buttons" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>If the file has more than a million and a half triangles, the notice <strong>This model is very heavy</strong> appears (1), with the <strong>Cancel</strong> and <strong>Open anyway</strong> buttons (2). It tells you three things:</p>
+<ul>
+<li>How big the file is and roughly how many triangles it has.</li>
+<li>How long it may take to open and repair. It is a rough range: it depends on the PC and on how broken the mesh is.</li>
+<li>How much memory it will use, compared with what is free at that moment.</li>
+</ul>
+<p>Depending on the memory, the notice changes:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“It will use about so many GB of memory”</td>
+<td>There is plenty of memory. Click <strong>Open anyway</strong> and do not open other heavy programs while it works</td>
+</tr>
+<tr>
+<td>“Close other applications before continuing”</td>
+<td>There is not enough free memory. Close the browser, the slicer and whatever you are not using, and then click <strong>Open anyway</strong></td>
+</tr>
+<tr>
+<td>“Most likely it will not finish”</td>
+<td>The model needs more memory than the PC has. Click <strong>Cancel</strong> and reduce its triangles in a modeling program</td>
+</tr>
+</tbody>
+</table></div>
+<p>While it opens, the waiting notice shows the stage it is in (reading, checking the mesh, repairing, verifying), a bar that advances within each stage, the elapsed time and the <strong>Cancel</strong> button. As a reference: a skull of 8 million triangles, with a broken mesh, took about 9 minutes and used close to 6 GB of memory.</p>
+<p>If the program runs out of memory it closes by itself, and the repair is not resumed: when you open it again it starts over.</p>
+<h3 id="rotating-the-model">Rotating the model</h3>
+<p>Many files come lying down or with another axis pointing up. Before cutting, position it the way you want to see it on the bed. Dragging with the mouse rotates the view; these controls rotate the model:</p>
+<p><img src="img/03b-girar.webp" alt="The rotation controls in step 1, with the wolf rotated a quarter turn in X: it ended up standing on its tail" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Rotate 90°</strong> (in X, in Y, in Z): a quarter turn around that axis. It is enough for almost all models that come lying down.</li>
+<li><strong>Lay a face on the bed</strong>: click the button and then click the face of the model that has to face down. The Esc key cancels.</li>
+<li><strong>Rotate by another angle</strong>: it is a folded block. Opening it shows <strong>Free rotation</strong>: you choose the axis, type the degrees (they can be negative) and click <strong>Rotate</strong>.</li>
+</ol>
+<p>In the screenshot, the wolf was rotated 90° in X to show the effect: the Y and Z measurements swap and the height colors are painted again. If a rotation was not what you wanted, <strong>Undo</strong> takes it back.</p>
+<p>Rotating after cutting clears the cuts, just like changing the size, and can be undone with <strong>Undo</strong>. The project is saved with the model already rotated.</p>
+<h3 id="giving-it-its-final-size">Giving it its final size</h3>
+<p>If you want to print the model bigger or smaller than the file, change it now, before cutting:</p>
+<ol>
+<li>Type the measurement you want in <strong>Size X</strong>, <strong>Y</strong> or <strong>Z</strong>, or a percentage in <strong>Scale</strong>. The other measurements adjust by themselves, so the model is not distorted.</li>
+<li>Click <strong>Apply size</strong> (or press Enter).</li>
+<li>If you change your mind, <strong>Original size</strong> goes back to the size of the file.</li>
+</ol>
+<p><img src="img/03-tamano.webp" alt="Step 1 open in the panel: unit, size, scale, orientation and mesh status" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the screenshot: the file unit and the button to change it (1), the measurements (2), the buttons to apply the size or go back to the original (3) and the mesh status line (4).</p>
+<p>Changing the size after cutting clears the cuts, so it is best to decide it first.</p>
+<h2 id="step-2-hollow-the-model-optional">Step 2: hollow the model (optional)</h2>
+<p>A big solid model uses a lot of filament. This step makes it hollow, with a wall of the thickness you choose. If you are going to print it solid or with the slicer's infill, skip this step.</p>
+<ol>
+<li>Type the <strong>Wall thickness</strong> in millimeters. It comes set to 3.</li>
+<li>Click <strong>Hollow the model</strong> and wait: on big models it can take a while.</li>
+<li>To go back, click <strong>Keep solid</strong>.</li>
+</ol>
+<p><img src="img/04-vaciado.webp" alt="Step 2 open in the panel: wall thickness and the buttons to hollow or keep solid" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Leave the <strong>Reinforce the joints</strong> box checked: it fills in the hollow right next to each cut, so the connectors have material to hold on to.</p>
+<p>Two things to keep in mind:</p>
+<ul>
+<li>Hollowing is done on the whole model. If you had already cut, the program warns you that the cuts are cleared.</li>
+<li>Parts thinner than twice the thickness stay solid. If you print in resin, remember to add the drain holes in your slicer, because the program does not make them.</li>
+</ul>
+<h2 id="step-3-cut">Step 3: cut</h2>
+<p>There are three ways to cut, and they can be combined. You choose them with the three tabs of step 3:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it does</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>The program decides where to cut and cuts, with one click</td>
+<td>For most models. It is the one selected by default</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>Cuts with a grid of planes that you can move first</td>
+<td>To decide yourself how many parts come out and where the cuts go</td>
+</tr>
+<tr>
+<td><strong>Single cut</strong></td>
+<td>Cuts one piece with a plane you place by hand</td>
+<td>To decide where one cut goes, for example so as not to split a face</td>
+</tr>
+</tbody>
+</table></div>
+<p>Below the tabs there is always the <strong>Pieces</strong> list, with what has been cut so far.</p>
+<h3 id="cutting-automatically">Cutting automatically</h3>
+<p><img src="img/05b-automatico.webp" alt="The Automatic tab before cutting: the three tabs, the two ways to cut and the Cut button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>The tabs.</strong> Automatic is selected by default.</li>
+<li><strong>How to cut.</strong> There are two options:
+   - <strong>Quick</strong>: finds good places to cut and cuts whatever does not fit. It takes a few seconds.
+   - <strong>Fewest pieces</strong>: tries the model in several orientations, may rotate it, and merges neighboring pieces that fit together. It takes about a minute. It is explained in <strong>Fewer pieces</strong>, further down.</li>
+<li><strong>Cut.</strong> It cuts straight away, with no preview. If you do not like the result, <strong>Undo</strong> takes it back.</li>
+</ol>
+<p>Above the options, a line says whether cutting is needed: “✘ The model does not fit on the bed” or “✔ All pieces fit on the bed”.</p>
+<p><img src="img/05c-automatico-cortado.webp" alt="The wolf cut automatically and spread into 15 pieces: the message that they all fit, the list of pieces, the Bring together button and the status bar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the example, the quick cut left the wolf in 15 pieces in about 6 seconds. In the screenshot: the message that they all fit (1), the list of pieces (2), the button to bring them back together (3) and the status bar (4).</p>
+<p>Once everything fits, the <strong>Cut</strong> button of the Quick option is disabled, because there is nothing left to cut. The options are still there, under the title <strong>Cut again another way</strong>, in case you want to try for the fewest pieces.</p>
+<p><strong>If the model is too big.</strong> When more than 200 pieces are going to come out, the program asks before cutting. It almost always means the model ended up in the wrong unit: check the measurements in step 1.</p>
+<h3 id="cutting-with-grid">Cutting with Grid</h3>
+<p>When you go into Grid, an even grid already appears, with the smallest number of parts per axis that your bed requires. The light-blue planes are the cuts and the light-blue boxes are the pieces that would come out. What you see is a <strong>preview</strong>: the model is not cut until you click the green button.</p>
+<p><img src="img/06-modular-pareja.webp" alt="The Grid tab with the even grid: what to cut, parts per axis, list of planes, preview and cut button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>What to cut.</strong> “The ones that do not fit” cuts all the pieces that are still bigger than the bed. “Only the selected one” cuts only the piece you clicked.</li>
+<li><strong>Parts per axis.</strong> Into how many parts the model is divided across its width (X), length (Y) and height (Z). Change a number and the grid rebuilds itself.</li>
+<li><strong>List of planes.</strong> Each line is a cut: the axis and the position in millimeters. You can type another value, remove a plane with the ✕ or add one with “+ X plane”, “+ Y plane” or “+ Z plane”.</li>
+<li><strong>Preview.</strong> How many pieces there would be and how many fit on the bed.</li>
+<li><strong>Cut with this grid.</strong> This is where the cut actually happens.</li>
+</ol>
+<p>If the grid gives more than 200 parts, the program does not work out the preview and tells you to check the size of the model or lower the parts per axis.</p>
+<h3 id="automatic-grid">Automatic grid</h3>
+<p>The <strong>Automatic grid</strong> button looks for where to put the planes so that fewer pieces come out. It is the same calculation as the Quick cut in the Automatic tab, with one difference: here the planes stay visible and you can move them before cutting. In the example, the even grid gave 19 pieces and the automatic one gives 15.</p>
+<p><img src="img/07-modular-auto.webp" alt="The automatic grid: the preview says there would be 15 pieces and that all 15 fit" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The automatic grid leaves the <strong>Do not keep cutting what already fits</strong> box checked. With that box, a plane does not go through pieces that are already small enough for the bed, which is why fewer pieces come out.</p>
+<h3 id="moving-and-tilting-a-plane">Moving and tilting a plane</h3>
+<p>Click a plane, on the model or in the list. It is highlighted and an arrow appears:</p>
+<ul>
+<li><strong>To move it</strong>, drag the arrow or type the value in the list.</li>
+<li><strong>To tilt it</strong>, use the two sliders in the box that appears below the list. Each one tilts it toward one of the other two axes, up to 60°. That way you mix straight and slanted cuts in the same grid.</li>
+<li><strong>Straighten this plane</strong> sets it straight again.</li>
+</ul>
+<p><img src="img/08-modular-inclinado.webp" alt="A Y plane selected and tilted 15 degrees: the highlighted line in the list and the tilt box" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>A tilted plane is marked with the ∠ symbol in the list. After tilting, look at the preview: a slanted plane can leave a piece that does not fit.</p>
+<h3 id="after-cutting">After cutting</h3>
+<p>The <strong>Pieces</strong> list shows each piece with its color, its number, whether it fits and its measurements. Click <strong>Spread pieces (E)</strong> to see the pieces apart; the same button then says <strong>Bring together (R)</strong> to put them back. The status bar has to say “all fit”.</p>
+<p><img src="img/09-modular-cortado.webp" alt="The wolf cut with the grid into 15 pieces and spread apart: the list of pieces, the Bring together button and the status bar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>If a piece appears with the “⚠ small bit” warning, it is a very small leftover. The <strong>Merge small bits into their neighbors</strong> button attaches it to the piece next to it, as long as the result still fits on the bed.</p>
+<h3 id="fewer-pieces">Fewer pieces</h3>
+<p>A grid cuts evenly, and that sometimes leaves more pieces than necessary. There are two tools to bring the number down.</p>
+<p><strong>Fewest pieces</strong> (in the Automatic tab) does everything in one go:</p>
+<ol>
+<li>It tries the model in several orientations: standing, lying on each side, rotated in 15° steps and aligned with the tightest box that contains it.</li>
+<li>It keeps the orientation that gives the fewest pieces and, if needed, rotates the model.</li>
+<li>It cuts it with the automatic grid.</li>
+<li>It merges neighboring pieces that fit together on the bed.</li>
+</ol>
+<p>It takes about a minute. If you had already made cuts, it asks before starting, because it clears them and cuts again from scratch.</p>
+<p><img src="img/09b-menos-piezas.webp" alt="The wolf cut into 10 pieces with the Fewest pieces option: the chosen option, the list of pieces and the status bar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the screenshot: the chosen option (1), the 10 pieces that resulted (2) and the status bar, which says they all fit (3).</p>
+<p><strong>Fewer pieces: merge neighbors</strong> (below the list of pieces) does only the last step, on the cuts you already made: it checks which pieces touch and merges them in pairs as long as the result still fits on the bed. It is useful when you cut your own way and want fewer pieces without changing the cuts or the orientation.</p>
+<p>What it gave on two models, with a usable bed of 290 × 290 × 325 mm:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Even grid</th>
+<th>Automatic quick</th>
+<th>Merge neighbors</th>
+<th>Fewest pieces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wolf, 558 × 1,039 × 600 mm</td>
+<td>19</td>
+<td>15</td>
+<td>12 (from the even grid)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Hollow skull, 709 × 809 × 1,048 mm</td>
+<td>34</td>
+<td>27</td>
+<td>26</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep in mind:</p>
+<ul>
+<li>The resulting pieces are bigger and less regular in shape: they take longer to print and may need more supports. That is why these are separate options and not done automatically.</li>
+<li>Only pieces that touch over an area of 1 cm² or more are merged, so as not to build pieces joined by a thread.</li>
+<li>The connectors are worked out afterwards, on the joints that remain: it is a good idea to review the joints when you finish.</li>
+<li><strong>Undo</strong> goes back one step at a time. After “Fewest pieces” there are up to three: merge, cut and rotate.</li>
+<li>It is the best the program knows how to find, not a proven minimum: trying other cuts by hand you can sometimes get one piece fewer.</li>
+</ul>
+<h3 id="cutting-with-single-cut">Cutting with Single cut</h3>
+<p>The Single cut tab cuts one piece at a time, with a plane you place yourself. First click the piece you want to cut: a light-blue plane appears through it and the two parts are painted in different colors.</p>
+<p><img src="img/10-planar.webp" alt="The Single cut tab with a tilted plane behind the head: axis, position, tilt, preview and cut button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Axis.</strong> Which way the plane faces: X cuts across the width, Y across the length and Z across the height.</li>
+<li><strong>Position.</strong> Where the plane goes. Move the slider or type the value.</li>
+<li><strong>Tilt 1 and 2.</strong> They rotate the plane, to make a slanted cut.</li>
+<li><strong>Preview.</strong> It says, for each of the two parts, whether it fits on the bed or by how much it is too big.</li>
+<li><strong>Cut this piece.</strong> This is where the cut actually happens.</li>
+</ol>
+<p>You can also move the plane with the mouse, by dragging the handle that appears on the model. The <strong>3D handle</strong> selector switches between Move and Rotate.</p>
+<p>Each axis remembers where you left it, so you can try X, switch to Z and come back without losing the position.</p>
+<h3 id="keeping-an-area-whole">Keeping an area whole</h3>
+<p>It is useful when there is a part you do not want to split, like a head or a face, which is the first thing people look at.</p>
+<ol>
+<li>Click <strong>Keep an area whole…</strong>. The button turns blue and the cursor changes to a cross.</li>
+<li>Click on the model, on the part you want to keep whole.</li>
+<li>The program looks for the cut, tilted if needed, that keeps whole the biggest area that fits on the bed around that point.</li>
+<li>Check the preview and click <strong>Cut this piece</strong>.</li>
+</ol>
+<p><img src="img/11-zona-clic.webp" alt="Keep an area whole: the button switched on and the point on the head where you click" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/12-zona-resultado.webp" alt="The cut the program suggests: the head part fits on the bed, and area 2, which is tiny, was unchecked" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>If the suggested plane also crosses some very small area, like a spike or a tuft of fur, uncheck it in the list (see <strong>Not cutting in an area</strong>): that way no small bit is left.</p>
+<p>If you are not happy with the result, click the button again and click another point. The Esc key cancels.</p>
+<h3 id="move-to-the-neck">Move to the neck</h3>
+<p>A cut shows less if it goes where the model narrows. Place the plane near a narrowing and click <strong>Move to the neck</strong>: the program moves it to the point where the cross-section is smallest. If there is no narrowing nearby, it tells you and leaves the plane where it was.</p>
+<h3 id="not-cutting-in-an-area">Not cutting in an area</h3>
+<p>Sometimes a plane goes through more than one place in the piece. The typical case is a standing figure with its arms hanging down: the cut at the waist also goes through the hands, and leaves them as two loose chunks.</p>
+<p>When the plane crosses the piece in several separate areas, the program paints them yellow, numbers them and lists them below the preview. To stop the plane from cutting in one of them:</p>
+<ol>
+<li><strong>Uncheck</strong> that area in the list, or <strong>click</strong> it on the model.</li>
+<li>The area turns gray and says “not cut”. What is on one side and the other of the plane, in that area, stays joined.</li>
+<li>Check the list of parts in the preview and click <strong>Cut this piece</strong>.</li>
+</ol>
+<p><img src="img/12b-zonas-sin-cortar.webp" alt="A cut at the waist of the figure that crosses three areas: the torso one is cut and the two hands, in gray, are not" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the example, the plane cuts the waist (area 1) and does not cut the hands (areas 2 and 3): two pieces result, and the top one keeps its arms whole, with their hands. The arms are then separated with other cuts, as the figure example shows further down.</p>
+<p>Three details:</p>
+<ul>
+<li>If you move the plane a little, the areas you unchecked are kept. If you change axis or piece, they are all checked again.</li>
+<li>In the 3D view, the part on the other side of a gray area is still painted with the color of that side. What counts is the list of parts.</li>
+<li>If you uncheck all the areas, the plane cuts nothing.</li>
+</ul>
+<h3 id="cutting-with-several-planes-at-once">Cutting with several planes at once</h3>
+<p>With <strong>Keep this plane and add another</strong>, the current plane stays in place, in purple, and you can place another one on a different axis. Up to three can be kept. When you click “Cut this piece”, the piece is cut with all of them together and each crossing of planes produces its own parts.</p>
+<h2 id="step-4-connectors">Step 4: connectors</h2>
+<p>Connectors make each piece lock into place when you assemble. You choose them here, but they are added only on export. To see beforehand where each one goes, use <strong>Review the joints</strong>: it marks them in the 3D view, and from there you can move them by hand.</p>
+<h3 id="choosing-the-type">Choosing the type</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is like</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dowel</strong></td>
+<td>Both pieces get a hole and the dowel is printed separately</td>
+<td>The simplest, and the one selected by default</td>
+</tr>
+<tr>
+<td><strong>Peg</strong></td>
+<td>One piece carries the peg and the other the hole</td>
+<td>No loose parts to lose</td>
+</tr>
+<tr>
+<td><strong>Dovetail</strong></td>
+<td>Dovetails: one piece slides into the other</td>
+<td>Joints that lock sideways and are assembled by sliding</td>
+</tr>
+<tr>
+<td><strong>Plug</strong></td>
+<td>One piece carries a plug shaped like the cut face and the other the socket, with a rim around it</td>
+<td>Pieces that center themselves and cannot rotate, with the seam hidden behind the rim</td>
+</tr>
+<tr>
+<td><strong>Magnets</strong></td>
+<td>Both pieces get facing pockets for disc magnets, which you buy separately</td>
+<td>Pieces that are assembled and taken apart without tools: lids, models stored disassembled</td>
+</tr>
+<tr>
+<td><strong>Filament pin</strong></td>
+<td>Both pieces get a 2 mm hole and a short piece of 1.75 mm filament goes inside</td>
+<td>Thin walls (boxes, shells, lids), where a dowel does not fit</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>Plain faces</td>
+<td>If you are going to glue them flush</td>
+</tr>
+</tbody>
+</table></div>
+<p>Below the buttons, a line says in a few words what the chosen type is like, and a drawing shows an example of the joint: two pieces seen from the side, slightly apart, with their connector. It is an example, not your model; to see where the connectors go on your model, use <strong>Review the joints</strong>.</p>
+<p><img src="img/13-conectores.webp" alt="Step 4 open in the panel: connector type, size, the fine settings unfolded and the button to review the joints" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Type.</strong> The seven buttons in the table.</li>
+<li><strong>Size.</strong> The diameter of the connector. It comes set to 5 mm.</li>
+<li><strong>Fine settings.</strong> It is a folded block; in the screenshot it is open. It holds the <strong>Shape</strong> of the connector (circle, D, triangle, square and others), the <strong>Count per joint</strong>, the <strong>Depth per side</strong> (how far the connector goes into each piece; it comes set to 10 mm), the <strong>Clearance</strong> (the play between the connector and its hole; it comes set to 0.3 mm) and the <strong>Minimum wall</strong>, which is the material that has to remain around each connector. The default values work for most printers: if your pieces go in too tight, raise the clearance to 0.4.</li>
+<li><strong>Review the joints before exporting.</strong> It is explained further down. Below it is <strong>Export a clearance test piece</strong>, to test the connector on your printer before printing everything.</li>
+</ol>
+<p>With <strong>Engrave each piece's number</strong>, each piece comes out with its number marked on a joint face, where it cannot be seen once assembled. With the Peg type the <strong>Tapered peg</strong> box also appears, which makes it go in more easily.</p>
+<h3 id="the-dovetail">The dovetail</h3>
+<p>With <strong>Dovetail</strong>, on vertical cuts one piece carries dovetail tails and the other the slots they go into. Horizontal or steeply tilted cuts get dowels, because there the pieces are stacked.</p>
+<p><img src="img/14-encastre.webp" alt="The Dovetail type chosen: the line that describes it and the How the dovetail works block, unfolded" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>In the screenshot: the chosen type (1), the line that describes it (2) and the <strong>How the dovetail works</strong> block (3), which is folded until you click it.</p>
+<p>The measurements of the tail come from the same fields (Size, and Depth in the fine settings): the neck measures 1.6 times the Size, and the tail goes into the other piece 0.6 times the Depth (between 4 and 12 mm). A joint less than about 20 mm wide has no room for a tail and is left to be glued.</p>
+<p><img src="img/15-pieza-encastre.webp" alt="A piece exported with a dovetail: the tails stick out of the cut face and end a little before the top edge" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>How to assemble it.</strong> The slots are open at the bottom and closed at the top, with a cap of about 3 mm. Set down the piece with the tails first and lower the slotted one onto it until it stops. The cap is there so that at the top, on the surface of the model, you see a straight seam and not the outline of the tails.</p>
+<p>There is one case where the slot is open at the top too: when on the same line there is another, taller tail, which has to pass through there as the piece is lowered. It happens on hollow models, where a cut goes through several walls. In those places the profile of the tail shows on the surface. At the bottom the slots are always open.</p>
+<p><strong>How to see it before exporting.</strong> Click <strong>Review the joints before exporting</strong> and spread the pieces (E key). Each tail is drawn in amber, with its real shape and length, on the piece that carries it. On the other piece, the strip of the slot it goes into is marked. That way you see how many tails each joint has, where they fall and how far they reach, without exporting anything.</p>
+<p><img src="img/14b-encastre-revision.webp" alt="The review with dovetails, with the pieces spread: each tail in amber on its piece and the strip of the slot on the other" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Before printing a big model with dovetails, test the clearance with two small pieces.</p>
+<h3 id="the-plug">The plug</h3>
+<p>With <strong>Plug</strong>, each joint goes together like a lid and its box. One piece carries a <strong>plug</strong> with the same shape as the cut face, slightly smaller, and the other carries the <strong>socket</strong>, with a rim around it. When you bring them together, the plug goes into the socket: the pieces center themselves and cannot rotate or slide.</p>
+<p><img src="img/15b-encaje-panel.webp" alt="The Plug type chosen in step 4, with the How the plug works block unfolded" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The measurements come from the fine settings:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it controls in the plug</th>
+<th>With the default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth per side (10)</td>
+<td>The height of the plug</td>
+<td>10 mm</td>
+</tr>
+<tr>
+<td>Minimum wall (2)</td>
+<td>The wall left around the socket, along its whole depth: twice that value. If you want it thicker, raise this field</td>
+<td>4 mm</td>
+</tr>
+<tr>
+<td>Clearance (0.3)</td>
+<td>The play between the plug and the socket</td>
+<td>0.3 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>The socket goes in the bigger piece and the plug in the smaller one: on a figure, the torso gets the sockets, and the arms and legs get the plugs. The program trims the plug where the other piece does not have enough material, so the socket never breaks through to the outside. If there is no room for a plug in a joint, dowels are used there, and the review says so.</p>
+<p><img src="img/15c-encaje-tapon.webp" alt="An arm of the figure with its plug, which sticks out of the cut face" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/15d-encaje-hueco.webp" alt="The torso of the figure turned over: at the top the socket of the waist, with its rim, and on the side the socket an arm goes into" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>How to see it before exporting.</strong> Click <strong>Review the joints before exporting</strong> and spread the pieces (E key). Each plug appears in amber, with its real shape, on the piece that carries it, and on the other piece the outline of the socket it goes into is marked.</p>
+<p><img src="img/15b2-encaje-revision.webp" alt="The review with plugs, with the pieces spread: the plugs in amber on the arms and legs, and the outline of each socket on the torso" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>For printing, keep two things in mind:</p>
+<ul>
+<li>The piece that carries the plug cannot rest on that face. The program exports it resting on another one.</li>
+<li>The piece that carries the socket can rest on that face, but the bottom of the socket hangs in the air. Turn on supports in the slicer, or print it with the socket facing up.</li>
+</ul>
+<p>No piece with a plug joint has been printed and tested yet, so it is best to make a small test first to adjust the clearance.</p>
+<h3 id="the-magnets">The magnets</h3>
+<p>With <strong>Magnets</strong>, each joint gets facing pockets in the two pieces, where neodymium disc magnets are glued. The pieces hold by themselves and can be separated as many times as you like.</p>
+<p><img src="img/15e-imanes-panel.webp" alt="The Magnets type chosen in step 4: the magnet size and the How the magnets work block, unfolded" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>With Magnets, the Size field is replaced by two:</p>
+<ul>
+<li><strong>Magnet.</strong> The most common stock sizes: 5 × 2, 6 × 2, 6 × 3, 8 × 2, 8 × 3, 10 × 2 and 10 × 3 mm (diameter × thickness). It comes set to 8 × 3.</li>
+<li><strong>Diameter × thickness.</strong> If your magnets are another size, type it here; the list then says “Custom”. Measure them with calipers: two magnets sold as the same can differ by a few tenths.</li>
+</ul>
+<p>In the fine settings, <strong>Count per joint</strong>, <strong>Clearance</strong> (it is added to the diameter of the pocket; it comes set to 0.3 mm) and the <strong>Minimum wall</strong> around each pocket still apply. Shape and depth are not used: the magnet sets them.</p>
+<p><strong>Where they go.</strong> The program places them by itself, like the dowels: where both pieces have plenty of material behind the face, well inside the joint (not right at the edge or at the tips) and apart from each other. A piece can have cuts on several faces: what goes in through one face does not cross, inside the piece, with what goes in through the neighboring face, and the minimum wall is left between them. There are <strong>at least two per joint</strong>, because with only one the piece can rotate on it. If not even one fits in a joint, it is left to be glued and the review says which magnet size would fit. To see where each one goes before exporting, click <strong>Review the joints</strong>: they are marked with a gray disc on the cut face of one of the pieces (on the other they go opposite). If you want them somewhere else, you can move them by hand (see <strong>Moving connectors by hand</strong>, further down).</p>
+<p><img src="img/15f-imanes-revision.webp" alt="The review with 8 × 3 magnets: the pieces spread, with a gray disc where each magnet goes" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>The depth.</strong> Each pocket is 0.2 mm deeper than the magnet, so that it does not stick out of the face even if its thickness or the glue layer varies a little. When the face rests on the bed, the ceiling of the pocket is printed in mid-air and sags a little: there the program adds another 0.2 mm.</p>
+<p><strong>The test piece.</strong> On export you also get <code>prueba_imanes.stl</code>: a plate with five pockets for your magnet, from tightest to loosest, with the play engraved next to each one (+0.0 to +0.4). Print it before the model, with the same filament and settings. If the magnet goes in the way you want in the pocket with another number, put that number in <strong>Clearance</strong> and export again.</p>
+<p><strong>How to glue them without getting the polarity wrong.</strong> It is the most common mistake: if a magnet ends up flipped, the pieces repel each other.</p>
+<ol>
+<li>Glue the magnets of one of the two pieces, with contact adhesive or cyanoacrylate.</li>
+<li>For each pocket of the other piece, place a loose magnet on the one you already glued, facing it: it sticks by itself, the right way round.</li>
+<li>Put a drop of glue in the pocket of the other piece and bring the two pieces together. The loose magnet stays glued there, correctly oriented. Wait for it to dry before separating them.</li>
+</ol>
+<p>Magnets hold but do not fully align: on pieces that carry weight or must not slide, add glue to the joint or choose the plug. No piece with magnets has been printed and tested with this program yet.</p>
+<h3 id="the-filament-pin-and-thin-walls">The filament pin and thin walls</h3>
+<p>On a thin-walled model (a box, a shell, a lid 4 to 8 mm thick), the cut face is a narrow strip and a dowel has nowhere to go: even if you make it smaller, the <strong>Minimum wall</strong> (2 mm by default) has to remain on each side of every hole. The review warns you like this: “it is 5.0 mm wide and 6.3 are needed; with Minimum wall 1 mm a 2.5 mm connector would fit”.</p>
+<p>For those models there is the <strong>Filament pin</strong> type. Both pieces get facing 2 mm holes and a short piece of <strong>1.75 mm filament</strong>, cut from the spool, goes inside. There are no dowels to print, and a filament pin is stronger than a printed 2 mm dowel.</p>
+<ul>
+<li>You do not choose size or shape: it is always the filament. The program leaves 1 mm of wall around each hole, so it fits in 4 mm walls.</li>
+<li>There are at least two per joint, so the piece does not rotate.</li>
+<li><strong>Depth per side</strong> (10 mm by default) is how far the pin goes into each piece.</li>
+<li>On export, the result and the report say how many pieces to cut and how long. Use straight filament; if it goes in tight, run a 2 mm drill bit through the hole.</li>
+</ul>
+<p><strong>If the wall is less than 4 mm</strong>, no connector fits, not even the pin, and the program says so. Connectors cannot solve that: glue those joints, or join them some other way that works for you, for example a strip glued inside across the joint.</p>
+<h3 id="moving-connectors-by-hand">Moving connectors by hand</h3>
+<p>The program places the dowels, pegs and magnets by itself. If you want one somewhere else (closer to the edge, away from an area you are going to sand, or one more on a big joint), after <strong>Review the joints</strong> click <strong>Move magnets by hand</strong> (or <strong>Move connectors by hand</strong>, with dowels or pegs). The pieces spread apart and each joint shows in green the <strong>area where a connector fits</strong>: there it does not poke out, it has material behind it in both pieces, it leaves the minimum wall around it and it does not cross the connectors of the other faces of those pieces.</p>
+<p><img src="img/15g-imanes-a-mano.webp" alt="Move magnets by hand: the green area of the joint, with its border, and a gray disc for each magnet" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ul>
+<li><strong>Move:</strong> grab a disc and drag it across the cut face. While you move it, it turns red where it does not fit. If you drop it there, it goes back to its place.</li>
+<li><strong>Add:</strong> click in the green area. If it would touch another one, it is not added and you are told.</li>
+<li><strong>Remove:</strong> right-click the disc. If you remove all of them from a joint, that joint is left to be glued.</li>
+<li><strong>Back to automatic placement:</strong> removes everything you changed by hand, on all joints.</li>
+<li><strong>Done</strong> (or the Esc key) ends the editing.</li>
+</ul>
+<p>After each change the review updates by itself. If you leave a connector near those of the neighboring face, those move by themselves so as not to cross yours; if you had placed those by hand too, they do not move: the one that collides is shown in red and is not added. What you changed by hand is used on export and is saved with the project (<code>.c3d</code>), not on the PC: when you open another model, or change the size or rotate the model, automatic placement comes back. If you later move or delete a cut, the joints that changed lose what was placed by hand and the program tells you. If you change the size of the connector, the ones that no longer fit where they were are shown in red and are not added until you move them.</p>
+<h3 id="testing-the-clearance-before-printing">Testing the clearance before printing</h3>
+<p>Every printer and every filament leaves holes slightly smaller or bigger. A connector that fits snugly on one printer may not go in, or may rattle, on another. That is why, every time you open the program, a notice asks you to test the clearance before printing a whole model (at the top it also has the language row, see <strong>Choosing the language</strong>). Once you have it adjusted, check <strong>Do not show this notice again when the program opens</strong> and it will not come back; you can see it whenever you like in <strong>Help → Test the clearance on your printer…</strong>.</p>
+<p><img src="img/24-aviso-holgura.webp" alt="The notice that appears when the program opens: before printing a model, test the clearance on your printer" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The test is done with a small piece the program builds. In step 4, with the connector type and size you are going to use, click <strong>Export a clearance test piece</strong>. You do not need to have a model cut. It is saved in the output folder as <code>prueba_holgura_</code> plus the name of the type, and it holds the same joint your model will have, repeated with several clearances, each with its number engraved:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What the test piece holds</th>
+<th>How to test it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dowel</td>
+<td>A plate with five holes (0.25 to 0.45 mm of clearance, in steps of 0.05) and two loose dowels</td>
+<td>The dowel in each hole</td>
+</tr>
+<tr>
+<td>Peg</td>
+<td>The plate of holes and a base with its peg (tapered, if you chose it that way)</td>
+<td>The peg in each hole</td>
+</tr>
+<tr>
+<td>Filament pin</td>
+<td>The plate with five holes for the filament</td>
+<td>A short piece of 1.75 mm filament in each hole</td>
+</tr>
+<tr>
+<td>Plug</td>
+<td>A plate with five square sockets and a base with its plug</td>
+<td>The plug in each socket</td>
+</tr>
+<tr>
+<td>Dovetail</td>
+<td>A block with five slots (0.25 to 0.45 mm) and a piece with its tail</td>
+<td>The tail in each slot, sliding from top to bottom</td>
+</tr>
+<tr>
+<td>Magnets</td>
+<td>The plate with five pockets (see <strong>The magnets</strong>)</td>
+<td>Your magnet in each pocket</td>
+</tr>
+</tbody>
+</table></div>
+<p>Print it with the same filament and settings you are going to use for the model. Keep the clearance that goes in firmly but without forcing, type that number in <strong>Clearance</strong> (fine settings of step 4) and only then export the model. If you change filament or printer, it is worth repeating.</p>
+<p>If not even the loosest goes in, or even the tightest rattles, your printer is outside that range: type a higher or lower value in <strong>Clearance</strong> (for example 0.5 or 0.2) and test it with a small piece before printing everything.</p>
+<h3 id="reviewing-the-joints-before-exporting">Reviewing the joints before exporting</h3>
+<p>This button does the same calculation as the export, but without saving anything. It tells you:</p>
+<ul>
+<li>How many joints there are and how many get a connector.</li>
+<li>In which ones the chosen connector does not fit and why: the joint is narrow (and then, which connector size would fit), there is not enough material behind the face, or the available room is already taken by the connectors of the neighboring faces of that piece.</li>
+<li>Whether any piece no longer fits on the bed because of the pegs or tails added to it.</li>
+<li>Where each dowel, peg, pin or magnet goes: a disc on the cut face of one of the two pieces, amber or gray if they are magnets. With plugs, the plug drawn in amber, with its real shape, on the piece that carries it, and the outline of the socket on the other. With dovetails, each tail drawn in amber on the piece that carries it, and the strip of its slot on the other. Spread the pieces (E key) to see them better.</li>
+</ul>
+<p>It also warns you if any cut leaves a <strong>thin sliver</strong>: a wide area of a piece with less material than the Minimum wall, which may print badly or break. It happens when a plane barely enters a part of the model, like the arm that comes out with a strip of the torso in the figure example. Slivers are marked with an orange dot, and the fix is to move that cut a little.</p>
+<p>Joints with a problem are marked with a red dot on the model. When you click the name of one (for example “P7–P2”), the pieces spread apart and that piece is selected.</p>
+<p><img src="img/16-revision.webp" alt="The review with a 40 mm dowel, which is too big: seven joints without a connector, with the reason for each one and the red dots on the model" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>To make room for a connector that does not fit there are three ways: move the cut in that area a little, use a smaller or shallower connector, or leave that joint glued only. Tiny joints, under 2 cm², are always left to be glued.</p>
+<h2 id="step-5-export">Step 5: export</h2>
+<p>When the status bar says “all fit”, you can export.</p>
+<ol>
+<li>Choose the <strong>Format</strong>. STL works with any slicer; there are also 3MF, OBJ and PLY.</li>
+<li>If you like, change the <strong>Folder</strong> where it is saved. By default it is a folder called Enkastra inside your home folder.</li>
+<li>Click <strong>Export the pieces</strong> and wait. (In the free version, models of up to 4 pieces are exported: see <strong>Free version and license</strong>.) In this step the connectors are added, the number is engraved and each file is checked, so on a big model it takes a minute or two.</li>
+</ol>
+<p>When it finishes, the result appears below the button:</p>
+<p><img src="img/17-exportar.webp" alt="The result of exporting: all pieces passed the checks, the warnings, the table per piece and the three buttons" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ul>
+<li>At the top, in green, <strong>All pieces passed the checks</strong>. If any has a problem, it is shown in red.</li>
+<li>The folder where it was saved and the three buttons: <strong>Open folder</strong>, <strong>Open in OrcaSlicer</strong> and <strong>View report</strong>.</li>
+<li>In yellow, the <strong>warnings</strong>: for example, a joint where a smaller connector was used because the chosen one did not fit, or a cut that leaves a thin sliver. A warning does not stop you from printing: it says what is worth looking at.</li>
+<li>A table with one row per piece: its measurements, how many connectors it has, whether the mesh is fine and whether it fits on the bed.</li>
+<li>How many dowels you have to print, with a few spare. With magnets, how many you have to buy and the name of the test piece.</li>
+</ul>
+<p>After exporting, the summary of step 5 says “✔ Exported”. If you change any cut, it shows only the format again: you have to export again.</p>
+<p>You can also export from the <strong>File</strong> menu, which opens step 5 and shows the result there.</p>
+<h3 id="what-is-left-in-the-folder">What is left in the folder</h3>
+<p>Each export creates a new folder, with the name of the model and the date. Inside there are:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>piezas</code> folder</td>
+<td>One file per piece: P01, P02, P03…</td>
+</tr>
+<tr>
+<td><code>tarugos.stl</code></td>
+<td>All the dowels together, ready to print lying down (not produced with Filament pin or Magnets)</td>
+</tr>
+<tr>
+<td><code>prueba_imanes.stl</code></td>
+<td>With magnets: the plate to test the clearance before printing everything</td>
+</tr>
+<tr>
+<td><code>ensamblado.3mf</code></td>
+<td>The assembled model with all the pieces in place, to look at</td>
+</tr>
+<tr>
+<td><code>informe.html</code></td>
+<td>The cutting report, which opens in the browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file names are the same in both languages. The report itself is written in the language the program was in when you exported.</p>
+<h3 id="the-three-buttons-of-the-result">The three buttons of the result</h3>
+<ul>
+<li><strong>Open folder</strong> shows the files.</li>
+<li><strong>Open in OrcaSlicer</strong> opens the pieces directly in Orca, if you have it installed.</li>
+<li><strong>View report</strong> opens the cutting report.</li>
+</ul>
+<h3 id="the-report">The report</h3>
+<p>It is the sheet to keep beside you while you print and assemble. For each piece it gives the file, the measurements, which face is best to rest it on and which other pieces it joins. Further down it lists the warnings, the dowels and all the joints. With magnets, instead of the dowels it has the <strong>Magnets</strong> section: how many to buy (with spares), the depth of the pockets, how to glue them without getting the polarity wrong and how to use the test piece.</p>
+<p><img src="img/18-informe.webp" alt="The cutting report open in the browser" width="1100" height="840" loading="lazy" decoding="async" /></p>
+<h2 id="free-version-and-license">Free version and license</h2>
+<p>Enkastra can be used without paying. The <strong>free version</strong> has every feature (open, repair, hollow, cut, choose connectors, review the joints, save the project) and exports models of <strong>up to 4 pieces</strong>. With a <strong>license</strong> there is no limit on pieces.</p>
+<p>While no license is activated, the top bar shows on the right the label <strong>Free version · up to 4 pieces</strong>. Clicking it opens the license screen, which is also in <strong>Help → License…</strong>.</p>
+<p>If the model ended up cut into more than 4 pieces, steps 3 and 5 say so, and clicking <strong>Export the pieces</strong> opens the license screen instead of exporting. Everything else keeps working: you can keep cutting and reviewing.</p>
+<p><img src="img/25-licencia-gratis.webp" alt="Step 5 in the free version, with a model of 15 pieces: the label in the top bar and the notice above the export button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<h3 id="if-you-installed-it-from-the-microsoft-store">If you installed it from the Microsoft Store</h3>
+<p>The copy of Enkastra that is bought and installed from the Microsoft Store is already complete: it has no limit on pieces, there is no license to paste and the Help menu does not show <strong>License…</strong>. The purchase is handled by Microsoft with your account, and that copy does not connect to the internet at any time. The rest of this section applies to the program installed with the Windows installer (<code>Setup.exe</code>) or with the Ubuntu package.</p>
+<h3 id="trying-the-whole-program-with-the-free-version">Trying the whole program with the free version</h3>
+<p>A big model almost never comes out in 4 pieces, and a small one fits whole and has nothing to cut. So that you can still try everything, up to exporting and printing, the free version can <strong>change the size of the model</strong>: it takes it to the biggest size that comes out in 4 pieces or fewer with your printer.</p>
+<ul>
+<li><strong>If the model has more than 4 pieces</strong>, the limit notice (in steps 3 and 5, and on the license screen) has the <strong>Shrink it to come out in 4 pieces</strong> button.</li>
+<li><strong>If the model fits whole on the bed</strong>, step 3 asks whether you want to try the cuts and has the <strong>Enlarge it to come out in 4 pieces</strong> button.</li>
+</ul>
+<p><img src="img/28-licencia-achicar.webp" alt="Step 3 in the free version, with a model of 15 pieces: the limit notice and the button to shrink it" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The program always asks first. Then it changes the size (without distorting or rotating the model) and cuts it. For example, the 558 × 1,039 × 600 mm wolf ends up at 56 % (310 × 577 × 333 mm) and comes out in 3 pieces, in a few seconds. From there you export as usual.</p>
+<p>While the model is at that size, steps 3 and 5 say so: <strong>Trial size</strong>, with the percentage and the measurements. <strong>Undo</strong> goes back one step at a time, to the size it had. With a license none of this is needed: you export at whatever size you want.</p>
+<h3 id="activating-a-license">Activating a license</h3>
+<p>The license is a long text that starts with <code>ENK1-</code>. We send it to you by email when you buy.</p>
+<ol>
+<li>Open <strong>Help → License…</strong> (or click the free version label).</li>
+<li><strong>Paste</strong> the whole license in the box, from <code>ENK1-</code> to the end.</li>
+<li>Click <strong>Activate on this PC</strong>. Internet is needed, only at this moment.</li>
+</ol>
+<p><img src="img/26-licencia-pegar.webp" alt="The license screen with the license pasted and the Activate on this PC button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>If the license is fine, the screen then says whose name it is in and the free version label disappears. From then on the program does not need internet again.</p>
+<p><img src="img/27-licencia-activa.webp" alt="The license screen once activated: whose name it is in and the Release this PC button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>On activation, the program sends the Enkastra service the license, a code for this PC and the program version. The code is a digest that does not allow anyone to know which PC it is or what is on it. Nothing else is sent: your models never leave your PC.</p>
+<h3 id="on-how-many-pcs-it-can-be-used">On how many PCs it can be used</h3>
+<p>Each license can be activated on <strong>up to 2 PCs</strong>. To move it to another one, open <strong>Help → License…</strong> on one of those that already have it and click <strong>Release this PC</strong>: that one goes back to the free version and the slot is free to activate it on the other. Internet is also needed to release.</p>
+<p>If you no longer have the PC where it was activated (it broke, you wiped it), write to enkastra3d@gmail.com and it is released from our side.</p>
+<h3 id="activating-on-a-pc-without-internet">Activating on a PC without internet</h3>
+<ol>
+<li>On that PC, open <strong>Help → License…</strong> and unfold <strong>This PC has no internet</strong>.</li>
+<li>Copy the <strong>code of this PC</strong> with the <strong>Copy</strong> button and send it, together with your license, to enkastra3d@gmail.com.</li>
+<li>We reply with a <strong>permit</strong>, a text that starts with <code>ENKP1-</code>. Paste the license at the top and the permit in its box, and click <strong>Activate with the permit</strong>.</li>
+</ol>
+<p>The permit works only for that PC.</p>
+<h2 id="undo-save-and-shortcuts">Undo, save and shortcuts</h2>
+<h3 id="if-you-made-a-mistake">If you made a mistake</h3>
+<p>Nothing you do in the program touches your original file, so you can experiment freely. In the <strong>Edit</strong> menu there are three ways to go back:</p>
+<p><img src="img/19-menu-editar.webp" alt="The Edit menu open, with Undo, Clear cuts and Back to the original" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Undo</strong> (Ctrl+Z)</td>
+<td>Goes back one step: the last cut, model rotation, change of size, of unit, or hollowing. If you hover the mouse over the button, it says what it will undo</td>
+</tr>
+<tr>
+<td><strong>Clear cuts</strong></td>
+<td>Removes all the cuts and leaves the model whole, with the size and hollowing it had</td>
+</tr>
+<tr>
+<td><strong>Back to the original</strong></td>
+<td>Leaves the model as when it was just opened</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="canceling-an-operation">Canceling an operation</h3>
+<p>When the program is working, it shows a notice with what it is doing and the elapsed time. After 3 seconds the <strong>Cancel</strong> button appears:</p>
+<p><img src="img/23-cancelar.webp" alt="The waiting notice while the program tries orientations, with the Cancel button" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>Cancel</strong> stops the operation and leaves the model as it was before it started, without closing the program. It works, among other things, for opening a model, cutting, hollowing and exporting; a canceled export does not leave a half-filled folder. It does not stop instantly: it stops at the next step of the work, which is usually a matter of seconds.</p>
+<p>If 20 seconds after clicking Cancel the operation is still going, or if it has been running for more than 2 minutes, <strong>Close the program</strong> also appears. It is the last resort: it closes Enkastra and you lose whatever you had not saved.</p>
+<h3 id="saving-your-work">Saving your work</h3>
+<p><strong>Save</strong> (Ctrl+S) saves a project, a file with the <code>.c3d</code> extension that holds the model and all the cuts. Another day you open it with <strong>Open…</strong> and carry on where you left off.</p>
+<p>Saving the project is not the same as exporting: the project is for continuing to work, and the export is what goes to the slicer.</p>
+<h3 id="keyboard-shortcuts">Keyboard shortcuts</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+O</td>
+<td>Open a model or a project</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>Save the project</td>
+</tr>
+<tr>
+<td>Ctrl+Z</td>
+<td>Undo</td>
+</tr>
+<tr>
+<td>E / R</td>
+<td>Spread / bring together the pieces</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Fit the whole model in view</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Change the colors (by height, by piece, gray)</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Hide or show the panel</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Full screen</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Release the selected piece or plane, or cancel “Lay a face on the bed” and “Keep an area whole”</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="full-example-the-wolf-with-its-head-whole">Full example: the wolf with its head whole</h2>
+<p>This example brings everything together. The wolf measures 558 × 1,039 × 600 mm and the usable bed is 290 × 290 × 325 mm. The idea is for the head, which is the first thing people look at, to come out in a single piece, and for the rest to be cut automatically.</p>
+<ol>
+<li>Choose the printer, <strong>open</strong> the file and accept millimeters.</li>
+<li>In step 3, <strong>Single cut</strong> tab, click the wolf, click <strong>Keep an area whole…</strong> and click the forehead.</li>
+<li>The program suggests a tilted cut behind the head. The preview says the head part fits: 289 × 290 × 319 mm. On this model the plane also grazes a spike of fur, which appears as a second area of 0.1 cm²: <strong>uncheck area 2</strong>, so that no loose bit is left. Click <strong>Cut this piece</strong>.</li>
+<li>Switch to the <strong>Grid</strong> tab, with “The ones that do not fit” selected. The head already fits, so it is not touched: only the body is cut.</li>
+<li>Click <strong>Automatic grid</strong> and then <strong>Cut with this grid</strong>. Using the <strong>Automatic</strong> tab with the Quick option gives the same result: Grid is used here to see the planes before cutting.</li>
+<li>Result: 14 pieces, all fit, and the head is a single one.</li>
+<li>In step 4, click <strong>Review the joints before exporting</strong>: of 31 joints, 26 get a connector and 5 are tiny ones, which are glue only.</li>
+<li>In step 5, click <strong>Export the pieces</strong>. They all pass the checks. Two warnings are left to look at: a joint with a smaller connector than requested and two cuts that leave a thin sliver.</li>
+</ol>
+<p><img src="img/20-resto-grilla.webp" alt="With the head already separated, the automatic grid cuts only the body" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/21-cabeza-entera.webp" alt="The result: 14 pieces, all fit, and the head in a single one" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>The same method works for any model that has a part you do not want to split: first you separate that area with Single cut and then you let the automatic cut or the grid take care of the rest.</p>
+<h2 id="another-example-a-figure-with-its-arms-whole">Another example: a figure with its arms whole</h2>
+<p>This figure measures 177 × 99 × 439 mm (the file is in centimeters: in the unit dialog, it is the option that gives that size). Its arms hang down, with the hands lower than the waist. The idea is to get each arm out whole, with its hand, and to split the body at the waist.</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>If you start by cutting an arm with an X plane on the whole model, and the plane barely enters the body, the arm comes out with a strip from the side of the torso attached. The plane also goes through the foot on that side and leaves a loose chunk and a small bit.</p>
+<p><img src="img/21b-muneco-problema.webp" alt="The arm cut with an X plane on the whole model: it comes out with a strip of the torso, a chunk of the foot and a small bit" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>It happens because a plane cuts everything it finds in the selected piece: the arm, the edge of the torso and the foot.</p>
+<h3 id="how-to-do-it-right">How to do it right</h3>
+<ol>
+<li>Step 3, <strong>Single cut</strong> tab, click the figure, <strong>Axis Z</strong>, and take the plane to the waist (here, Position 185).</li>
+<li>The plane crosses three areas: the waist and the two hands. <strong>Uncheck areas 2 and 3</strong>, which are the hands, and click <strong>Cut this piece</strong>. Two pieces result: the legs, and the torso with the arms and hands whole.</li>
+<li>Click the top piece, <strong>Axis X</strong>, and take the plane right between the arm and the torso (here, Position 34). The preview has to show only two parts, and the arm part must not include anything from the torso. If it does, move the plane outward a little.</li>
+<li><strong>Cut this piece</strong>, and repeat on the other side (here, Position 143).</li>
+</ol>
+<p><img src="img/21c-muneco-brazo.webp" alt="The X plane placed between the arm and the torso, on the top piece: the preview shows only two parts" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Since the legs are already another piece, the arm plane does not touch them. The result is four pieces that fit on the bed, with no strips or small bits: the legs, the torso with the head and the two arms whole.</p>
+<p><img src="img/21d-muneco-final.webp" alt="The figure cut into four separate pieces: legs, torso with head and the two arms whole" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>If small areas appear besides the shoulder one when you place the arm plane, uncheck them just like the hands.</p>
+<h2 id="common-problems">Common problems</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome blocks the download of the Windows installer and says “dangerous download”</td>
+<td>The installer has no digital signature and Chrome is wary of new programs. In <code>chrome://downloads</code> you can keep the file. If in doubt, check it first at virustotal.com</td>
+</tr>
+<tr>
+<td>Windows shows a blue notice when installing</td>
+<td>It is for the same reason. Click “More info” and “Run anyway”</td>
+</tr>
+<tr>
+<td>The program seems stuck</td>
+<td>The notice shows the stage it is in, a bar that advances and the elapsed time. Models with many triangles take longer: one of 8 million can take about 10 minutes. After 3 seconds the <strong>Cancel</strong> button appears, which stops the operation and leaves the model as it was</td>
+</tr>
+<tr>
+<td>The model measures meters and the program says hundreds or thousands of pieces will come out</td>
+<td>It ended up in the wrong unit. In step 1, click <strong>Change</strong> next to “File unit” and choose the one that gives a sensible size</td>
+</tr>
+<tr>
+<td>I cannot find a control that used to be in view</td>
+<td>The steps open when you click their title, and some options are in folded blocks with a name: “Rotate by another angle” in step 1 and “Fine settings” in step 4. The printer is changed with the <strong>Change</strong> button, at the top of the panel</td>
+</tr>
+<tr>
+<td>Before opening, the notice “This model is very heavy” appears</td>
+<td>The file has more than a million and a half triangles. The notice says how long it may take and how much memory it will use. If it asks you to close other applications, close them before clicking “Open anyway” (the browser and the slicer use the most memory)</td>
+</tr>
+<tr>
+<td>The notice says that most likely it will not finish</td>
+<td>The model needs more memory than the PC has. Reduce its triangles in a modeling program and open it again</td>
+</tr>
+<tr>
+<td>The program closed by itself while opening a heavy model</td>
+<td>It ran out of memory. Close the other applications and open it again; if it happens again, reduce the model's triangles. The repair is not resumed: it starts over</td>
+</tr>
+<tr>
+<td>My model has holes or errors, or the slicer says it “is not manifold”</td>
+<td>Open it anyway: Enkastra repairs those defects when it opens the file. How it ended up is on the <strong>Mesh status</strong> line, at the end of step 1 (see <strong>The program repairs the model</strong>)</td>
+</tr>
+<tr>
+<td>I opened a model and there is nothing to cut: the <strong>Cut</strong> button is disabled</td>
+<td>The model fits whole on the bed, so it does not need cutting. If you want it bigger, type the size in <strong>Size</strong> (step 1) and click <strong>Apply size</strong>; if it is in the wrong unit, click <strong>Change</strong> next to “File unit”</td>
+</tr>
+<tr>
+<td>The model appears lying down or upside down</td>
+<td>Rotate it before cutting, with the controls in step 1 (see <strong>Rotating the model</strong>). The base has to look blue</td>
+</tr>
+<tr>
+<td>The model is shown in colors, like a rainbow</td>
+<td>It is the color by height: blue at the bottom and red at the top. With the C key you switch to gray or to one color per piece</td>
+</tr>
+<tr>
+<td>I want to open a model and the program says “First choose your printer”</td>
+<td>You have not chosen a printer on this PC yet. Choose it in the orange card, at the top of the panel, or type the measurements of your bed. You do it only once</td>
+</tr>
+<tr>
+<td>A piece says it is so many millimeters “too big”</td>
+<td>It still does not fit on the bed. Go back to step 3 and cut it: with Automatic, with Grid and “The ones that do not fit”, or with Single cut by clicking that piece</td>
+</tr>
+<tr>
+<td>A piece says “⚠ small bit”</td>
+<td>It is a very small leftover. Try “Merge small bits into their neighbors” or move the cut a little</td>
+</tr>
+<tr>
+<td>The review marks joints in red</td>
+<td>The connector does not fit there. Use a smaller one, move the cut or leave that joint to be glued</td>
+</tr>
+<tr>
+<td>The connectors go in too tight or too loose</td>
+<td>Print the clearance test piece (step 4), see which number fits and put it in Clearance, in the fine settings. It depends on each printer and each filament. See <strong>Testing the clearance before printing</strong></td>
+</tr>
+<tr>
+<td>The review says the joints are 5 or 6 mm wide and the connector does not fit</td>
+<td>The model has thin walls. Choose the <strong>Filament pin</strong> type, or lower Size and Minimum wall as the warning says. See <strong>The filament pin and thin walls</strong></td>
+</tr>
+<tr>
+<td>I want a connector somewhere else</td>
+<td>Review the joints and click <strong>Move connectors by hand</strong> (with magnets, <strong>Move magnets by hand</strong>). See <strong>Moving connectors by hand</strong></td>
+</tr>
+<tr>
+<td>Pieces with magnets repel each other instead of sticking</td>
+<td>A magnet ended up flipped. Unglue it, turn it over and glue it again following the three steps in <strong>The magnets</strong></td>
+</tr>
+<tr>
+<td>A notice says a new version has been installed</td>
+<td>Close the program and open it again</td>
+</tr>
+<tr>
+<td>I click Export and the license screen opens</td>
+<td>The model has more than 4 pieces and you are on the free version. Activate a license, or click <strong>Shrink it to come out in 4 pieces</strong> to try it smaller. See <strong>Free version and license</strong></td>
+</tr>
+<tr>
+<td>On activation it says the license signature is not valid</td>
+<td>The license was copied badly. Copy it again in full, from <code>ENK1-</code> to the end, with no extra spaces or line breaks</td>
+</tr>
+<tr>
+<td>On activation it says the license is already activated on 2 PCs</td>
+<td>That is the maximum. Open Enkastra on one of those PCs and click <strong>Release this PC</strong> (Help → License…); then activate it on the new one. If you no longer have that PC, write to us</td>
+</tr>
+<tr>
+<td>On activation it says it could not connect to the activation service</td>
+<td>Check that there is internet and try again. If that PC has no internet, see <strong>Activating on a PC without internet</strong></td>
+</tr>
+<tr>
+<td>A text shows up in Spanish while the program is in English</td>
+<td>Tell us which one and where: write to enkastra3d@gmail.com. In the meantime, the language selector in the top bar switches the whole window to Spanish and back</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you need to ask for help, send the log file: every step is recorded there with its time. The log is written in Spanish.</p>
+<ul>
+<li><strong>Windows:</strong> <code>%LOCALAPPDATA%\Enkastra\registro.log</code>. Copy that path into the File Explorer address bar and press Enter.</li>
+<li><strong>Ubuntu:</strong> <code>~/.cache/enkastra/registro.log</code>. If the program closed by itself and you already opened it again, what happened is in <code>registro-anterior.log</code>, in the same folder: send that one.</li>
+</ul>
+<h2 id="uninstalling">Uninstalling</h2>
+<p>From the program: <strong>Help</strong> menu → <strong>Uninstall Enkastra…</strong>, and confirm.</p>
+<p><img src="img/22-menu-ayuda.webp" alt="The Help menu open, with the Uninstall Enkastra option" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>You can also do it from the system:</p>
+<ul>
+<li><strong>Windows:</strong> Settings → Apps → Enkastra → Uninstall.</li>
+<li><strong>Ubuntu:</strong> in a terminal, <code>sudo apt remove enkastra</code></li>
+</ul>
+<p>The folders with the pieces you exported are not deleted.</p>
+<a class="arriba" href="#arriba">↑ Back to top</a>
+  </main>
+  <footer class="hairline-b" style="border-bottom:0">
+    <div class="pie font-mono">
+      <a href="/manual/en/" class="hover:text-white transition-colors">Manual</a>
+      <a href="/terms/" class="hover:text-white transition-colors">Terms</a>
+      <a href="/refunds/" class="hover:text-white transition-colors">Refunds</a>
+      <a href="/privacy/" class="hover:text-white transition-colors">Privacy</a>
+      <a href="mailto:enkastra3d@gmail.com" class="hover:text-white transition-colors">enkastra3d@gmail.com</a>
+      <span>© 2026 Enkastra 3D. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -502,6 +502,7 @@
         <button onclick="setLanguage(currentLang === 'en' ? 'es' : 'en')" class="px-3 py-1 rounded-lg bg-surfaceElev hairline text-zinc-300 hover:text-white transition-colors">
           <span data-i18n="footer_lang">Switch to Español</span>
         </button>
+        <a id="link-manual" href="/manual/en/" data-i18n="footer_manual" class="hover:text-white transition-colors">Manual</a>
         <a id="link-terms" href="/terms/" data-i18n="footer_terms" class="hover:text-white transition-colors">Terms</a>
         <a id="link-refunds" href="/refunds/" data-i18n="footer_refunds" class="hover:text-white transition-colors">Refunds</a>
         <a id="link-privacy" href="/privacy/" data-i18n="footer_privacy" class="hover:text-white transition-colors">Privacy</a>
@@ -674,6 +675,7 @@
         feat_nolimit: 'Export with no limit on the number of parts',
         feat_noexpiry: 'One payment: the license never expires',
         feat_4licenses: '4 licenses, each for up to 2 PCs (8 PCs in total)',
+        footer_manual: 'User manual',
         footer_terms: 'Terms',
         footer_refunds: 'Refunds',
         footer_privacy: 'Privacy',
@@ -785,6 +787,7 @@
         feat_nolimit: 'Exporta sin límite de piezas',
         feat_noexpiry: 'Un solo pago: la licencia no vence',
         feat_4licenses: '4 licencias, cada una para hasta 2 PC (8 PC en total)',
+        footer_manual: 'Manual de uso',
         footer_terms: 'Términos',
         footer_refunds: 'Reembolsos',
         footer_privacy: 'Privacidad',
@@ -1235,6 +1238,8 @@
       });
       const priv = document.getElementById('link-privacy');
       if (priv) priv.href = lang === 'es' ? '/privacidad/' : '/privacy/';
+      const manual = document.getElementById('link-manual');
+      if (manual) manual.href = lang === 'es' ? '/manual/' : '/manual/en/';
       const term = document.getElementById('link-terms');
       if (term) term.href = lang === 'es' ? '/terminos/' : '/terms/';
       const reem = document.getElementById('link-refunds');

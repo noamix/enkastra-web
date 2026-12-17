@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="description" content="Cómo instalar Enkastra y cortar un modelo 3D grande en piezas que entran en tu impresora: los cinco pasos, los conectores, la licencia y los problemas comunes." />
+  <link rel="canonical" href="https://enkastra.com/manual/" />
+  <link rel="alternate" hreflang="es" href="https://enkastra.com/manual/" />
+  <link rel="alternate" hreflang="en" href="https://enkastra.com/manual/en/" />
+  <title>Manual de uso — Enkastra</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .legal { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4.5rem; font-size: 1rem; line-height: 1.7; color: #D4D4D8; }
+    .legal h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin: 0 0 .5rem; text-wrap: balance; }
+    .legal h1 + p { color: #A1A1AA; font-size: .875rem; margin: 0 0 2.25rem; }
+    .legal h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; color: #fff; margin: 2.75rem 0 .75rem; }
+    .legal h3 { font-size: 1.05rem; font-weight: 700; color: #FAFAFA; margin: 1.9rem 0 .5rem; }
+    .legal p { margin: 0 0 1rem; }
+    .legal ul, .legal ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    .legal ul { list-style: disc; }
+    .legal ol { list-style: decimal; }
+    .legal li { margin: 0 0 .45rem; }
+    .legal li::marker { color: #2DB5A3; }
+    .legal strong { color: #fff; font-weight: 600; }
+    .legal code { font-size: .875em; background: #18181B; border: 1px solid #27272A; border-radius: 6px; padding: .1em .4em; overflow-wrap: anywhere; }
+    .legal a, .barra a.texto { color: #2DB5A3; }
+    .legal a:hover, .barra a.texto:hover { color: #fff; }
+    .barra { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .barra nav { display: flex; gap: 1.25rem; font-size: .875rem; }
+    .pie { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: .75rem; color: #71717A; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+    .manual { max-width: 50rem; }
+    .barra, .pie { max-width: 50rem; }
+    .manual img { display: block; max-width: 100%; height: auto; margin: 1.25rem auto 1.5rem; border-radius: 10px; border: 1px solid hsla(0,0%,100%,.10); background: #121216; }
+    .manual .tabla { overflow-x: auto; margin: 0 0 1.25rem; }
+    .manual table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+    .manual th, .manual td { border: 1px solid #27272A; padding: .5rem .65rem; text-align: left; vertical-align: top; }
+    .manual th { background: #18181B; color: #fff; font-weight: 600; }
+    .manual h2 { scroll-margin-top: 1rem; padding-top: .25rem; border-top: 1px solid hsla(0,0%,100%,.08); padding-top: 2rem; }
+    .manual h3 { scroll-margin-top: 1rem; }
+    .indice { background: #121216; border: 1px solid hsla(0,0%,100%,.08); border-radius: 12px; padding: .9rem 1.1rem; margin: 0 0 2.5rem; }
+    .indice summary { cursor: pointer; color: #fff; font-weight: 600; }
+    .indice ol { margin: .75rem 0 0; columns: 2 16rem; column-gap: 2rem; }
+    .indice li { break-inside: avoid; margin: 0 0 .35rem; }
+    .indice a { color: #D4D4D8; text-decoration: none; }
+    .indice a:hover { color: #2DB5A3; }
+    .arriba { display: inline-block; margin-top: 2.5rem; font-size: .875rem; }
+  </style>
+</head>
+<body class="bg-carbon text-[#FAFAFA] font-sans antialiased">
+  <header class="hairline-b">
+    <div class="barra">
+      <a href="/" class="flex items-center gap-3" aria-label="Enkastra">
+        <div class="bg-white rounded-[10px] p-1 shadow-md shrink-0"><svg class="w-8 h-8 sm:w-9 sm:h-9 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg></div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-white">Enkastra</span>
+      </a>
+      <nav>
+        <a class="texto" href="/manual/en/" hreflang="en" lang="en">English</a>
+        <a class="texto" href="/">Volver al sitio</a>
+      </nav>
+    </div>
+  </header>
+  <main class="legal manual">
+<h1 id="arriba">Manual de uso de Enkastra</h1>
+<details class="indice" open><summary>Contenido</summary><ol><li><a href="#que-hace-enkastra">Qué hace Enkastra</a></li><li><a href="#instalar-y-abrir">Instalar y abrir</a></li><li><a href="#la-pantalla-de-un-vistazo">La pantalla de un vistazo</a></li><li><a href="#antes-de-empezar-la-impresora">Antes de empezar: la impresora</a></li><li><a href="#paso-1-abrir-el-modelo-y-darle-tamano">Paso 1: abrir el modelo y darle tamaño</a></li><li><a href="#paso-2-vaciar-el-modelo-opcional">Paso 2: vaciar el modelo (opcional)</a></li><li><a href="#paso-3-cortar">Paso 3: cortar</a></li><li><a href="#paso-4-conectores">Paso 4: conectores</a></li><li><a href="#paso-5-exportar">Paso 5: exportar</a></li><li><a href="#version-gratis-y-licencia">Versión gratis y licencia</a></li><li><a href="#deshacer-guardar-y-atajos">Deshacer, guardar y atajos</a></li><li><a href="#ejemplo-completo-el-lobo-con-la-cabeza-entera">Ejemplo completo: el lobo con la cabeza entera</a></li><li><a href="#otro-ejemplo-un-muneco-con-los-brazos-enteros">Otro ejemplo: un muñeco con los brazos enteros</a></li><li><a href="#problemas-comunes">Problemas comunes</a></li><li><a href="#desinstalar">Desinstalar</a></li></ol></details>
+<p>Versión del programa: 1.7.1. Las capturas están hechas con un modelo de un lobo de 558 × 1.039 × 600 mm, un muñeco de 177 × 99 × 439 mm y una Creality Ender-3 V3 Plus.</p>
+<h2 id="que-hace-enkastra">Qué hace Enkastra</h2>
+<p>Enkastra toma un modelo que es más grande que la cama de tu impresora y lo parte en piezas que sí entran. A cada unión le agrega conectores para que las piezas calcen entre sí, graba un número en cada una y te entrega un archivo por pieza, listo para laminar.</p>
+<p><strong>Además, repara el modelo.</strong> Muchos archivos vienen con defectos, sobre todo los escaneados y los que se bajan de internet: agujeros, caras dadas vuelta, restos sueltos, triángulos que se cruzan. Al abrir el archivo, Enkastra lo revisa y, si hace falta, lo repara solo: lo normal es que no tengas que pasarlo antes por otro programa. Tu archivo original no se modifica.</p>
+<p>Antes de empezar le decís al programa qué impresora tenés. Después, todo el trabajo sigue cinco pasos, que están numerados en el panel de la izquierda:</p>
+<ol>
+<li><strong>Modelo y tamaño</strong>: abrís el archivo, el programa lo revisa y lo repara si hace falta, lo acomodás y le das la medida final.</li>
+<li><strong>Vaciado</strong> (opcional): lo dejás hueco para gastar menos material.</li>
+<li><strong>Cortes</strong>: partís el modelo. El programa lo puede hacer solo, o lo hacés vos con una grilla o plano por plano.</li>
+<li><strong>Conectores</strong>: elegís cómo se unen las piezas.</li>
+<li><strong>Exportar</strong>: se guardan las piezas con sus conectores.</li>
+</ol>
+<p>Lo que necesitás: el modelo en STL, 3MF, OBJ, PLY u OFF. Conviene tener Google Chrome, Chromium o Microsoft Edge, porque con ellos el programa se abre en una ventana propia; si no hay ninguno, se abre en tu navegador de siempre. No hace falta internet para usarlo: solo se usa una vez, para activar la licencia (ver <strong>Versión gratis y licencia</strong>).</p>
+<h2 id="instalar-y-abrir">Instalar y abrir</h2>
+<h3 id="de-donde-se-baja">De dónde se baja</h3>
+<p>Los instaladores se bajan de <strong>enkastra.com</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Para qué sistema</th>
+<th>Dirección</th>
+<th>Archivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10 y 11 de 64 bits</td>
+<td><code>enkastra.com/descargar/windows</code></td>
+<td><code>Enkastra-Setup.exe</code></td>
+</tr>
+<tr>
+<td>Ubuntu 22.04 o más nuevo, y otros Linux de la familia Debian</td>
+<td><code>enkastra.com/descargar/linux</code></td>
+<td><code>enkastra.deb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Esas direcciones bajan siempre la última versión. Si compraste Enkastra en Microsoft Store, se instala desde la Store y no hace falta bajar nada de acá (ver <strong>Si lo instalaste desde Microsoft Store</strong>).</p>
+<h3 id="instalar-en-windows">Instalar en Windows</h3>
+<ol>
+<li><strong>Bajá</strong> <code>Enkastra-Setup.exe</code>. Si Chrome lo bloquea y dice “descarga peligrosa”, mirá la sección Problemas comunes, al final.</li>
+<li><strong>Abrilo</strong> con doble clic.</li>
+<li>Windows puede mostrar un aviso azul que dice que protegió tu PC. Pasa porque el instalador no tiene firma digital. Tocá <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</li>
+<li>El instalador sale en español o en inglés, según el idioma de Windows, y no pide permisos de administrador: se instala solo para tu usuario.</li>
+<li>Elegí si querés un <strong>acceso directo en el escritorio</strong> y si querés que los proyectos <code>.c3d</code> se abran con Enkastra.</li>
+<li>Tocá <strong>Instalar</strong> y, al final, <strong>Finalizar</strong>. Si dejás marcada la casilla “Abrir Enkastra”, el programa arranca solo.</li>
+</ol>
+<p>Después lo encontrás en el menú Inicio, como <strong>Enkastra</strong>. Windows ya trae Microsoft Edge, que el programa usa para mostrar su ventana, así que no hace falta instalar nada más.</p>
+<h3 id="instalar-en-ubuntu-linux">Instalar en Ubuntu (Linux)</h3>
+<ol>
+<li><strong>Bajá</strong> <code>enkastra.deb</code>. Normalmente queda en la carpeta Descargas.</li>
+<li><strong>Abrí una terminal</strong> en esa carpeta: en el explorador de archivos, clic derecho en un lugar vacío de la carpeta y “Abrir en una terminal”.</li>
+<li><strong>Escribí</strong> este comando y tocá Enter: <code>sudo apt install ./enkastra.deb</code></li>
+<li>Te pide tu contraseña. Mientras la escribís no se ve nada en pantalla: es normal.</li>
+<li><strong>Esperá</strong> a que termine. La instalación necesita internet, porque descarga las bibliotecas que usa el programa, y tarda unos minutos.</li>
+</ol>
+<p>Después lo encontrás en el menú de aplicaciones, como <strong>Enkastra</strong>. Conviene tener Google Chrome o Chromium instalado, para que se abra en una ventana propia.</p>
+<p>El punto y la barra de <code>./</code> en el comando son necesarios: le dicen a Ubuntu que el archivo está en la carpeta actual.</p>
+<h3 id="actualizar-a-una-version-nueva">Actualizar a una versión nueva</h3>
+<p>Se instala la versión nueva encima de la anterior, con los mismos pasos. No hace falta desinstalar antes: si el programa estaba abierto, el instalador lo cierra. Tus proyectos y las piezas que exportaste no se tocan.</p>
+<h3 id="elegir-el-idioma">Elegir el idioma</h3>
+<p>El programa viene en español y en inglés. La primera vez se abre en el idioma de tu sistema, y el aviso que aparece al abrir el programa trae arriba el renglón <strong>Idioma del programa</strong> para cambiarlo ahí mismo. Después se cambia con el selector que está a la derecha de la barra de arriba (<strong>Español / English</strong>): cambia toda la ventana en el momento y queda guardado para la próxima vez. El informe de corte sale en el idioma que tenía el programa al exportar.</p>
+<h3 id="al-abrir">Al abrir</h3>
+<p>El programa se abre en una ventana propia. A la izquierda está el panel; a la derecha, el espacio donde vas a ver el modelo en 3D.</p>
+<p><img src="img/00-inicio.webp" alt="La pantalla la primera vez que se abre el programa: el cartel que pide elegir la impresora, la tarjeta de la impresora sin elegir y los cinco pasos en gris" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>La primera vez, el programa todavía no sabe qué impresora tenés y te la pide: el cartel de arriba dice <strong>Para empezar, elegí tu impresora</strong> (1) y la tarjeta de la impresora aparece abierta y marcada en naranja, con el texto “Sin elegir” (2). Elegila de la lista o escribí las medidas de tu cama (ver <strong>Antes de empezar: la impresora</strong>). Hasta que no lo hagas no se puede abrir un modelo: si lo intentás, el programa te lo recuerda. Los cinco pasos están en gris (3) y se habilitan al abrir un modelo.</p>
+<p>Se elige una sola vez: queda guardada, y las veces siguientes el cartel pasa a decir <strong>Para empezar, abrí un modelo</strong>.</p>
+<h2 id="la-pantalla-de-un-vistazo">La pantalla de un vistazo</h2>
+<p>Así se ve el programa con un modelo abierto. Los números rojos de la captura corresponden a esta lista:</p>
+<p><img src="img/01-pantalla.webp" alt="La pantalla de Enkastra con un modelo abierto y sus cinco zonas numeradas" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Barra de arriba.</strong> Los menús Archivo, Editar, Ver y Ayuda, y los botones de uso frecuente: Abrir, Guardar, Deshacer, Separar piezas y Ocultar panel. A la derecha está el selector de idioma.</li>
+<li><strong>Impresora.</strong> La impresora elegida y su espacio útil. Siempre está a la vista.</li>
+<li><strong>Los cinco pasos.</strong> Cada paso se abre y se cierra tocando su título. Los cerrados muestran un resumen de lo que tienen.</li>
+<li><strong>Vista 3D.</strong> El modelo, con una caja de líneas rojas que marca su tamaño total y reglas en milímetros. Arriba hay un renglón que recuerda cómo mover la vista.</li>
+<li><strong>Barra de estado.</strong> El nombre del archivo, sus medidas, cuántas piezas hay y si entran en la cama. Mientras diga “no entra” en rojo, falta cortar.</li>
+</ol>
+<h3 id="como-funcionan-los-pasos">Cómo funcionan los pasos</h3>
+<p>Hay un solo paso abierto por vez, para que el panel entre en la pantalla sin usar la rueda. Tocás el título de un paso y se abre; el que estaba abierto se cierra. Los podés recorrer en cualquier orden y volver a uno anterior cuando quieras.</p>
+<p>Con todos cerrados se ve el estado del trabajo de un vistazo:</p>
+<p><img src="img/01b-resumenes.webp" alt="Los cinco pasos cerrados, cada uno con su resumen: medidas, macizo, 15 piezas que entran, tarugo de 5 mm y formato STL" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En la captura, el paso 3 (1) dice “15 piezas · ✔ todas entran”. Cuando falta cortar, ese mismo renglón dice “✘ no entra” en rojo.</p>
+<p>Dentro de algunos pasos hay bloques plegados, con un triángulo y un nombre que dice qué traen: por ejemplo <strong>Girar otro ángulo</strong> o <strong>Ajustes finos: forma, cantidad, profundidad, holgura y pared</strong>. Se abren con un clic. Son opciones que no hacen falta en un trabajo común.</p>
+<p>Para mover la vista:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué querés hacer</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Girar la vista</td>
+<td>Arrastrar con el botón izquierdo</td>
+</tr>
+<tr>
+<td>Acercar o alejar</td>
+<td>Rueda del mouse</td>
+</tr>
+<tr>
+<td>Correr la vista</td>
+<td>Arrastrar con el botón derecho</td>
+</tr>
+<tr>
+<td>Elegir una pieza o un plano</td>
+<td>Un clic encima</td>
+</tr>
+<tr>
+<td>Volver a ver todo</td>
+<td>Tecla F (Encuadrar)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué el modelo se ve de colores.</strong> Mientras el modelo es una sola pieza, el programa lo pinta según la altura: azul abajo, donde apoya en la cama, y rojo arriba, pasando por verde y amarillo. Sirve para saber de un vistazo dónde está el arriba y el abajo, y si el modelo vino acostado o dado vuelta. Si lo que debería ser la base no quedó azul, giralo antes de cortar (ver <strong>Girar el modelo</strong>, en el paso 1).</p>
+<p>Cuando ya hay cortes, cada pieza pasa a tener su propio color, y las que no entran en la cama se ven en rojo. Con la tecla <strong>C</strong> (o <strong>Ver → Colores</strong>) elegís vos: por altura, por pieza o todo gris.</p>
+<h2 id="antes-de-empezar-la-impresora">Antes de empezar: la impresora</h2>
+<p>El programa necesita saber el tamaño de tu cama para decidir dónde cortar, y no supone ninguna: la primera vez te pide que la elijas, antes de abrir un modelo. La impresora está arriba de todo en el panel y queda guardada: se elige una vez.</p>
+<p><img src="img/05-impresora.webp" alt="La impresora con su detalle abierto: el botón, la lista de impresoras con las medidas de la cama y la barra de estado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li>Tocá <strong>Cambiar</strong> (1). Se abre el detalle (2) y el botón pasa a decir <strong>Listo</strong>. La primera vez el detalle ya está abierto.</li>
+<li>Abrí la lista <strong>Impresora</strong> y elegí la tuya. Vienen cargadas varias Creality Ender y Bambu Lab, y si tenés OrcaSlicer instalado aparecen también tus impresoras de Orca.</li>
+<li>Si la tuya no está, escribí las medidas a mano en <strong>Cama X</strong>, <strong>Cama Y</strong> y <strong>Altura Z</strong>.</li>
+<li>Dejá un <strong>Margen de borde</strong>. Viene en 5 mm y sirve para no imprimir pegado al borde de la cama.</li>
+<li>Tocá <strong>Listo</strong> para cerrar el detalle.</li>
+</ol>
+<p>Debajo del nombre queda escrito el <strong>Espacio útil</strong>, que es la cama menos el margen. En el ejemplo, una cama de 300 × 300 × 330 mm deja 290 × 290 × 325 mm. Ese es el tamaño máximo que puede tener cada pieza.</p>
+<p>Con un modelo abierto, mirá la barra de estado (3): si dice “1 no entra”, el modelo es más grande que la cama y hay que cortarlo.</p>
+<h2 id="paso-1-abrir-el-modelo-y-darle-tamano">Paso 1: abrir el modelo y darle tamaño</h2>
+<h3 id="abrir">Abrir</h3>
+<p>Tocá <strong>Abrir modelo…</strong> en el panel o <strong>Abrir…</strong> en la barra de arriba, o arrastrá el archivo desde tu carpeta y soltalo sobre la ventana.</p>
+<p>Lo primero que aparece es una pregunta: en qué unidad está hecho el archivo. Los archivos STL traen números, pero no guardan si son milímetros, centímetros o pulgadas, así que el programa te muestra, para cada unidad, cuánto mediría el modelo y cuántas piezas saldrían con tu impresora. Elegí la que dé el tamaño real del modelo y tocá <strong>Aceptar</strong>. Casi siempre es milímetros.</p>
+<p>Esta pregunta no cambia la unidad en que se muestran las medidas: el programa trabaja siempre en milímetros, igual que los laminadores. Si el archivo dice 190 y elegís Centímetros, le estás diciendo que el modelo mide 190 cm, y lo vas a ver como 1.900 mm.</p>
+<p><img src="img/02-unidad.webp" alt="El cuadro que pregunta la unidad del archivo: con milímetros salen unas 16 piezas, y las demás opciones están marcadas en rojo con más de 10.000" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>El cuadro te cuida de la unidad equivocada, que es el error más común:</p>
+<ul>
+<li>Las opciones que dan un modelo gigante aparecen en rojo, con el aviso de cuántas piezas saldrían.</li>
+<li>El cuadro propone la última unidad que usaste. Si con esa unidad este modelo saldría gigante, marca otra más razonable y te lo dice.</li>
+<li>Si igual elegís una opción en rojo, pregunta antes de aceptar.</li>
+</ul>
+<p>Si te equivocaste, la unidad se cambia después con el botón <strong>Cambiar</strong>, al lado de “Unidad del archivo”, en el paso 1.</p>
+<p><strong>Si con la unidad elegida el modelo entra entero en la cama</strong>, el cuadro lo avisa en un recuadro amarillo: no hay nada que cortar. El programa no achica el modelo: usa el tamaño que dice el archivo. Si tu modelo es más grande, elegí otra unidad; y si lo querés imprimir de otra medida, escribila después en <strong>Tamaño</strong> (ver <strong>Darle el tamaño final</strong>).</p>
+<h3 id="el-programa-repara-el-modelo">El programa repara el modelo</h3>
+<p><strong>En general no hace falta arreglar el archivo antes de abrirlo.</strong> Para cortar bien hace falta un modelo cerrado y sin errores, y muchos archivos no lo son. Por eso, cada vez que abrís un modelo, Enkastra lo revisa y, si encuentra defectos, lo repara solo. No hay que tocar ningún botón: lo hace mientras se ve el cartel de espera.</p>
+<p>Esto es lo que arregla:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Defecto del archivo</th>
+<th>Qué hace el programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agujeros</td>
+<td>Los tapa siguiendo la forma de alrededor</td>
+</tr>
+<tr>
+<td>Caras dadas vuelta, repetidas o mal unidas</td>
+<td>Las acomoda o las quita</td>
+</tr>
+<tr>
+<td>Restos sueltos que no llegan a formar un cuerpo</td>
+<td>Los quita</td>
+</tr>
+<tr>
+<td>Triángulos que se cruzan entre sí</td>
+<td>Rehace esa zona</td>
+</tr>
+</tbody>
+</table></div>
+<p>Casi siempre alcanza con arreglar las zonas dañadas, y el resto del modelo queda igual. Si el archivo está muy roto, el programa rehace toda la superficie: en ese caso se pueden perder los detalles más finos, y el detalle de la reparación lo dice.</p>
+<p>La reparación se hace sobre la copia con la que trabaja el programa: tu archivo no se modifica. En un modelo común tarda unos segundos; en uno de millones de triángulos, varios minutos (ver <strong>Modelos muy pesados</strong>). Está probada con modelos reales (el lobo y el muñeco de este manual) y con cientos de daños hechos a propósito sobre ellos.</p>
+<p><strong>Cómo saber qué hizo.</strong> El resultado queda en un renglón al final del paso 1: <strong>Estado de la malla: ✔ reparada, lista para cortar</strong> (o “limpia”, si el archivo ya venía bien). Con eso alcanza para seguir. Tocando ese renglón se abre el detalle:</p>
+<p><img src="img/03c-reparacion.webp" alt="El estado de la malla del lobo, desplegado: el renglón en verde, cómo vino el archivo, qué se reparó y cómo quedó" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>El renglón del estado.</strong> Queda en verde cuando la malla está lista para cortar.</li>
+<li><strong>Archivo original.</strong> Cómo vino el archivo. Es normal que acá haya etiquetas en rojo: muchos modelos traen aristas abiertas o triángulos que se cruzan.</li>
+<li><strong>Reparación.</strong> Qué hizo el programa para arreglarlo, en palabras.</li>
+<li><strong>Malla con la que se corta.</strong> Cómo quedó. Si las tres etiquetas están en verde (cerrada, manifold, sin autointersecciones), está todo bien.</li>
+</ol>
+<p>En el lobo del ejemplo, el archivo traía 26 aristas mal unidas y 24 triángulos cruzados, y la malla con la que se corta quedó con las tres etiquetas en verde.</p>
+<p>Si la malla quedó con problemas, el renglón lo dice en rojo y el detalle se abre solo. Puede pasar con un archivo muy dañado: en ese caso conviene arreglarlo en un programa de modelado y volver a abrirlo.</p>
+<p>Al exportar, además, cada pieza se vuelve a controlar (ver <strong>Paso 5: exportar</strong>).</p>
+<h3 id="modelos-muy-pesados">Modelos muy pesados</h3>
+<p>Un modelo escaneado o esculpido puede traer millones de triángulos. El programa los abre, pero tarda y usa mucha memoria, así que avisa antes de empezar.</p>
+<p><img src="img/02b-pesado.webp" alt="El cartel que aparece antes de abrir un modelo muy pesado, con el tiempo estimado, la memoria y los botones Cancelar y Abrir igual" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Si el archivo trae más de un millón y medio de triángulos, aparece el cartel <strong>Este modelo es muy pesado</strong> (1), con los botones <strong>Cancelar</strong> y <strong>Abrir igual</strong> (2). Dice tres cosas:</p>
+<ul>
+<li>Cuánto pesa el archivo y cuántos triángulos trae, más o menos.</li>
+<li>Cuánto puede tardar en abrirse y repararse. Es un rango orientativo: depende de la PC y de qué tan rota esté la malla.</li>
+<li>Cuánta memoria va a usar, comparada con la que hay libre en ese momento.</li>
+</ul>
+<p>Según la memoria, el cartel cambia:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lo que dice</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Va a usar cerca de tantos GB”</td>
+<td>Hay memoria de sobra. Tocá <strong>Abrir igual</strong> y no abras otros programas pesados mientras trabaja</td>
+</tr>
+<tr>
+<td>“Cerrá otras aplicaciones antes de seguir”</td>
+<td>La memoria libre no alcanza. Cerrá el navegador, el laminador y lo que no uses, y después tocá <strong>Abrir igual</strong></td>
+</tr>
+<tr>
+<td>“Lo más probable es que no termine”</td>
+<td>El modelo pide más memoria de la que tiene la PC. Tocá <strong>Cancelar</strong> y reducile los triángulos en un programa de modelado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mientras abre, el cartel de espera muestra el paso en el que está (leyendo, revisando la malla, reparando, verificando), una barra que avanza dentro de cada paso, el tiempo que lleva y el botón <strong>Cancelar</strong>. Como referencia: un cráneo de 8 millones de triángulos, con la malla rota, tardó unos 9 minutos y usó cerca de 6 GB de memoria.</p>
+<p>Si el programa se queda sin memoria se cierra solo, y la reparación no se retoma: al abrirlo de nuevo empieza otra vez.</p>
+<h3 id="girar-el-modelo">Girar el modelo</h3>
+<p>Muchos archivos vienen acostados o con otro eje hacia arriba. Antes de cortar, acomodalo como lo querés ver sobre la cama. Arrastrar con el mouse gira la vista; estos controles giran el modelo:</p>
+<p><img src="img/03b-girar.webp" alt="Los controles de giro en el paso 1, con el lobo girado un cuarto de vuelta en X: quedó parado sobre la cola" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Girar 90°</strong> (en X, en Y, en Z): un cuarto de vuelta alrededor de ese eje. Alcanza para casi todos los modelos que vienen acostados.</li>
+<li><strong>Apoyar una cara en la cama</strong>: tocá el botón y después hacé clic en la cara del modelo que tiene que quedar hacia abajo. La tecla Esc cancela.</li>
+<li><strong>Girar otro ángulo</strong>: es un bloque plegado. Al abrirlo aparece el <strong>Giro libre</strong>: elegís el eje, escribís los grados (pueden ser negativos) y tocás <strong>Girar</strong>.</li>
+</ol>
+<p>En la captura, el lobo se giró 90° en X para mostrar el efecto: las medidas Y y Z se intercambian y los colores por altura se vuelven a pintar. Si un giro no era el que querías, <strong>Deshacer</strong> lo vuelve atrás.</p>
+<p>Girar después de cortar borra los cortes, igual que cambiar el tamaño, y se puede deshacer con <strong>Deshacer</strong>. El proyecto se guarda con el modelo ya girado.</p>
+<h3 id="darle-el-tamano-final">Darle el tamaño final</h3>
+<p>Si querés imprimir el modelo más grande o más chico que el archivo, cambialo ahora, antes de cortar:</p>
+<ol>
+<li>Escribí la medida que querés en <strong>Tamaño X</strong>, <strong>Y</strong> o <strong>Z</strong>, o un porcentaje en <strong>Escala</strong>. Las otras medidas se ajustan solas, para que el modelo no se deforme.</li>
+<li>Tocá <strong>Aplicar tamaño</strong> (o la tecla Enter).</li>
+<li>Si te arrepentís, <strong>Tamaño original</strong> vuelve a la medida del archivo.</li>
+</ol>
+<p><img src="img/03-tamano.webp" alt="El paso 1 abierto en el panel: unidad, tamaño, escala, orientación y estado de la malla" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En la captura: la unidad del archivo y el botón para cambiarla (1), las medidas (2), los botones para aplicar el tamaño o volver al original (3) y el renglón del estado de la malla (4).</p>
+<p>Cambiar el tamaño después de cortar borra los cortes, por eso conviene decidirlo primero.</p>
+<h2 id="paso-2-vaciar-el-modelo-opcional">Paso 2: vaciar el modelo (opcional)</h2>
+<p>Un modelo grande macizo gasta mucho filamento. Este paso lo deja hueco, con una pared del espesor que elijas. Si lo vas a imprimir macizo o con el relleno del laminador, salteá este paso.</p>
+<ol>
+<li>Escribí el <strong>Espesor de pared</strong> en milímetros. Viene en 3.</li>
+<li>Tocá <strong>Vaciar el modelo</strong> y esperá: en modelos grandes puede tardar.</li>
+<li>Para volver atrás, tocá <strong>Dejar macizo</strong>.</li>
+</ol>
+<p><img src="img/04-vaciado.webp" alt="El paso 2 abierto en el panel: espesor de pared y los botones para vaciar o dejar macizo" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Dejá marcada la casilla <strong>Reforzar las uniones</strong>: rellena el hueco justo al lado de cada corte, para que los conectores tengan material donde agarrarse.</p>
+<p>Dos cosas a tener en cuenta:</p>
+<ul>
+<li>El vaciado se hace sobre el modelo entero. Si ya habías cortado, el programa te avisa que los cortes se borran.</li>
+<li>Las partes más finas que el doble del espesor quedan macizas. Si imprimís en resina, acordate de agregar los agujeros de drenaje en tu laminador, porque el programa no los hace.</li>
+</ul>
+<h2 id="paso-3-cortar">Paso 3: cortar</h2>
+<p>Hay tres formas de cortar, y se pueden combinar. Se eligen con las tres pestañas del paso 3:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Qué hace</th>
+<th>Cuándo conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automático</strong></td>
+<td>El programa decide dónde cortar y corta, con un clic</td>
+<td>Para la mayoría de los modelos. Es la que viene elegida</td>
+</tr>
+<tr>
+<td><strong>Grilla</strong></td>
+<td>Corta con una grilla de planos que podés mover antes</td>
+<td>Para decidir vos cuántas partes salen y por dónde pasan los cortes</td>
+</tr>
+<tr>
+<td><strong>Un corte</strong></td>
+<td>Corta una pieza con un plano que ubicás a mano</td>
+<td>Para decidir por dónde pasa un corte, por ejemplo para no partir una cara</td>
+</tr>
+</tbody>
+</table></div>
+<p>Debajo de las pestañas está siempre la lista <strong>Piezas</strong>, con lo que hay cortado hasta ese momento.</p>
+<h3 id="cortar-en-automatico">Cortar en automático</h3>
+<p><img src="img/05b-automatico.webp" alt="La pestaña Automático antes de cortar: las tres pestañas, las dos formas de cortar y el botón Cortar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Las pestañas.</strong> Automático viene elegida.</li>
+<li><strong>Cómo cortar.</strong> Hay dos opciones:
+   - <strong>Rápido</strong>: busca dónde conviene cortar y corta lo que no entra. Tarda unos segundos.
+   - <strong>La menor cantidad de piezas</strong>: prueba el modelo en varias orientaciones, puede girarlo, y junta las piezas vecinas que entran juntas. Tarda cerca de un minuto. Se explica en <strong>Menos piezas</strong>, más abajo.</li>
+<li><strong>Cortar.</strong> Corta directamente, sin vista previa. Si el resultado no te gusta, <strong>Deshacer</strong> lo vuelve atrás.</li>
+</ol>
+<p>Arriba de las opciones, un renglón dice si hace falta cortar: “✘ El modelo no entra en la cama” o “✔ Todas las piezas entran en la cama”.</p>
+<p><img src="img/05c-automatico-cortado.webp" alt="El lobo cortado en automático y separado en 15 piezas: el mensaje de que todas entran, la lista de piezas, el botón Juntar piezas y la barra de estado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En el ejemplo, el corte rápido dejó el lobo en 15 piezas en unos 6 segundos. En la captura: el mensaje de que todas entran (1), la lista de piezas (2), el botón para volver a juntarlas (3) y la barra de estado (4).</p>
+<p>Cuando ya entra todo, el botón <strong>Cortar</strong> de la opción Rápido queda apagado, porque no hay nada más que cortar. Las opciones siguen ahí, bajo el título <strong>Volver a cortar de otra forma</strong>, por si querés probar con la menor cantidad de piezas.</p>
+<p><strong>Si el modelo es demasiado grande.</strong> Cuando van a salir más de 200 piezas, el programa pregunta antes de cortar. Casi siempre significa que el modelo quedó en una unidad equivocada: revisá las medidas en el paso 1.</p>
+<h3 id="cortar-con-grilla">Cortar con Grilla</h3>
+<p>Al entrar a Grilla ya aparece una grilla pareja, con la menor cantidad de partes por eje que hace falta para tu cama. Los planos celestes son los cortes y las cajas celestes son las piezas que saldrían. Lo que ves es una <strong>vista previa</strong>: el modelo no se corta hasta que tocás el botón verde.</p>
+<p><img src="img/06-modular-pareja.webp" alt="La pestaña Grilla con la grilla pareja: qué cortar, partes por eje, lista de planos, vista previa y botón de cortar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Qué cortar.</strong> “Las que no entran” corta todas las piezas que todavía son más grandes que la cama. “Solo la elegida” corta únicamente la pieza en la que hiciste clic.</li>
+<li><strong>Partes por eje.</strong> En cuántas partes se divide el modelo a lo ancho (X), a lo largo (Y) y a lo alto (Z). Cambiá un número y la grilla se rearma sola.</li>
+<li><strong>Lista de planos.</strong> Cada renglón es un corte: el eje y la posición en milímetros. Podés escribir otra medida, quitar un plano con la ✕ o sumar uno con “+ plano X”, “+ plano Y” o “+ plano Z”.</li>
+<li><strong>Vista previa.</strong> Cuántas piezas quedarían y cuántas entran en la cama.</li>
+<li><strong>Cortar con esta grilla.</strong> Recién acá se corta.</li>
+</ol>
+<p>Si la grilla da más de 200 partes, el programa no calcula la vista previa y te avisa que revises el tamaño del modelo o bajes las partes por eje.</p>
+<h3 id="grilla-automatica">Grilla automática</h3>
+<p>El botón <strong>Grilla automática</strong> busca dónde poner los planos para que salgan menos piezas. Es el mismo cálculo que hace el corte Rápido de la pestaña Automático, con una diferencia: acá los planos quedan a la vista y los podés mover antes de cortar. En el ejemplo, la grilla pareja daba 19 piezas y la automática da 15.</p>
+<p><img src="img/07-modular-auto.webp" alt="La grilla automática: la vista previa dice que quedarían 15 piezas y que las 15 entran" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>La grilla automática deja marcada la casilla <strong>No seguir cortando lo que ya entra</strong>. Con esa casilla, un plano no atraviesa las piezas que ya tienen un tamaño que entra en la cama, y por eso salen menos piezas.</p>
+<h3 id="mover-e-inclinar-un-plano">Mover e inclinar un plano</h3>
+<p>Hacé clic en un plano, en el modelo o en la lista. Queda resaltado y aparece una flecha:</p>
+<ul>
+<li><strong>Para moverlo</strong>, arrastrá la flecha o escribí la medida en la lista.</li>
+<li><strong>Para inclinarlo</strong>, usá las dos barras del cuadro que aparece debajo de la lista. Cada una lo inclina hacia uno de los otros dos ejes, hasta 60°. Así mezclás cortes rectos y oblicuos en la misma grilla.</li>
+<li><strong>Enderezar este plano</strong> lo vuelve a dejar derecho.</li>
+</ul>
+<p><img src="img/08-modular-inclinado.webp" alt="Un plano Y elegido e inclinado 15 grados: el renglón marcado en la lista y el cuadro de inclinación" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Un plano inclinado queda marcado con el símbolo ∠ en la lista. Después de inclinar, mirá la vista previa: un plano oblicuo puede dejar alguna pieza que no entra.</p>
+<h3 id="despues-de-cortar">Después de cortar</h3>
+<p>La lista <strong>Piezas</strong> muestra cada pieza con su color, su número, si entra y sus medidas. Tocá <strong>Separar piezas (E)</strong> para ver las piezas apartadas; el mismo botón pasa a decir <strong>Juntar piezas (R)</strong> para volver a armarlas. La barra de estado tiene que decir “todas entran”.</p>
+<p><img src="img/09-modular-cortado.webp" alt="El lobo cortado con la grilla en 15 piezas y separadas: la lista de piezas, el botón Juntar piezas y la barra de estado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Si alguna pieza aparece con el aviso “⚠ pedacito”, es un resto muy chico. El botón <strong>Unir pedacitos a sus vecinas</strong> lo pega a la pieza de al lado, siempre que el conjunto siga entrando en la cama.</p>
+<h3 id="menos-piezas">Menos piezas</h3>
+<p>Una grilla corta parejo, y eso a veces deja más piezas de las necesarias. Hay dos herramientas para bajar la cantidad.</p>
+<p><strong>La menor cantidad de piezas</strong> (en la pestaña Automático) hace todo de una vez:</p>
+<ol>
+<li>Prueba el modelo en varias orientaciones: parado, acostado sobre cada lado, girado de a 15° y alineado con la caja más ajustada que lo contiene.</li>
+<li>Se queda con la orientación que da menos piezas y, si hace falta, gira el modelo.</li>
+<li>Lo corta con la grilla automática.</li>
+<li>Junta las piezas vecinas que entran juntas en la cama.</li>
+</ol>
+<p>Tarda alrededor de un minuto. Si ya habías hecho cortes, pregunta antes de empezar, porque los borra y vuelve a cortar desde cero.</p>
+<p><img src="img/09b-menos-piezas.webp" alt="El lobo cortado en 10 piezas con la opción La menor cantidad de piezas: la opción elegida, la lista de piezas y la barra de estado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En la captura: la opción elegida (1), las 10 piezas que quedaron (2) y la barra de estado, que dice que todas entran (3).</p>
+<p><strong>Menos piezas: juntar vecinas</strong> (debajo de la lista de piezas) hace solo el último paso, sobre los cortes que ya hiciste: revisa qué piezas se tocan y las va juntando de a pares mientras el conjunto siga entrando en la cama. Sirve cuando cortaste a tu manera y querés menos piezas sin cambiar los cortes ni la orientación.</p>
+<p>Lo que dio en dos modelos, con una cama útil de 290 × 290 × 325 mm:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Grilla pareja</th>
+<th>Automático rápido</th>
+<th>Juntar vecinas</th>
+<th>La menor cantidad de piezas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lobo de 558 × 1.039 × 600 mm</td>
+<td>19</td>
+<td>15</td>
+<td>12 (desde la pareja)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Cráneo hueco de 709 × 809 × 1.048 mm</td>
+<td>34</td>
+<td>27</td>
+<td>26</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para tener en cuenta:</p>
+<ul>
+<li>Las piezas que quedan son más grandes y con formas menos parejas: tardan más en imprimirse y pueden pedir más soportes. Por eso son opciones aparte y no se hace solo.</li>
+<li>Solo se juntan piezas que se tocan en una superficie de 1 cm² o más, para no armar piezas unidas por un hilo.</li>
+<li>Los conectores se calculan después, sobre las uniones que quedan: conviene revisar las uniones al terminar.</li>
+<li><strong>Deshacer</strong> vuelve atrás de a un paso. Después de “La menor cantidad de piezas” son hasta tres: juntar, cortar y girar.</li>
+<li>Es lo mejor que el programa sabe encontrar, no un mínimo demostrado: probando a mano otros cortes a veces se consigue alguna pieza menos.</li>
+</ul>
+<h3 id="cortar-con-un-corte">Cortar con Un corte</h3>
+<p>La pestaña Un corte corta de a una pieza, con un plano que ubicás vos. Primero hacé clic en la pieza que querés cortar: aparece un plano celeste que la atraviesa y las dos partes se pintan de distinto color.</p>
+<p><img src="img/10-planar.webp" alt="La pestaña Un corte con un plano inclinado detrás de la cabeza: eje, posición, inclinación, vista previa y botón de cortar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Eje.</strong> Hacia dónde mira el plano: X corta a lo ancho, Y a lo largo y Z a lo alto.</li>
+<li><strong>Posición.</strong> Por dónde pasa el plano. Mové la barra o escribí la medida.</li>
+<li><strong>Inclinación 1 y 2.</strong> Giran el plano, para hacer un corte oblicuo.</li>
+<li><strong>Vista previa.</strong> Dice, para cada una de las dos partes, si entra en la cama o por cuánto se pasa.</li>
+<li><strong>Cortar esta pieza.</strong> Recién acá se corta.</li>
+</ol>
+<p>También podés mover el plano con el mouse, arrastrando la manija que aparece sobre el modelo. El selector <strong>Manija 3D</strong> cambia entre Mover y Girar.</p>
+<p>Cada eje recuerda dónde lo dejaste, así que podés probar con X, pasar a Z y volver sin perder la posición.</p>
+<h3 id="dejar-una-zona-entera">Dejar una zona entera</h3>
+<p>Sirve cuando hay una parte que no querés partir, como una cabeza o una cara, que es lo primero que se mira.</p>
+<ol>
+<li>Tocá <strong>Dejar una zona entera…</strong>. El botón queda azul y el cursor cambia a una cruz.</li>
+<li>Hacé clic sobre el modelo, en la parte que querés conservar entera.</li>
+<li>El programa busca el corte, inclinado si hace falta, que deja entera la zona más grande que entra en la cama alrededor de ese punto.</li>
+<li>Revisá la vista previa y tocá <strong>Cortar esta pieza</strong>.</li>
+</ol>
+<p><img src="img/11-zona-clic.webp" alt="Dejar una zona entera: el botón activado y el punto de la cabeza donde se hace clic" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/12-zona-resultado.webp" alt="El corte que propone el programa: la parte de la cabeza entra en la cama, y la zona 2, minúscula, quedó destildada" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Si el plano propuesto cruza además alguna zona muy chica, como una púa o un mechón, destildala en la lista (ver <strong>No cortar en una zona</strong>): así no queda un pedacito.</p>
+<p>Si el resultado no te convence, tocá el botón otra vez y hacé clic en otro punto. La tecla Esc cancela.</p>
+<h3 id="llevar-al-cuello">Llevar al cuello</h3>
+<p>Un corte se nota menos si pasa por donde el modelo se afina. Ubicá el plano cerca de un estrechamiento y tocá <strong>Llevar al cuello</strong>: el programa lo corre hasta el punto donde la sección es más chica. Si no hay ningún estrechamiento cerca, te lo avisa y deja el plano donde estaba.</p>
+<h3 id="no-cortar-en-una-zona">No cortar en una zona</h3>
+<p>A veces un plano pasa por más de un lugar de la pieza. El caso típico es una figura parada con los brazos colgando: el corte de la cintura también atraviesa las manos, y las deja como dos pedazos sueltos.</p>
+<p>Cuando el plano cruza la pieza en varias zonas separadas, el programa las pinta en amarillo, las numera y las lista debajo de la vista previa. Para que el plano no corte en una de ellas:</p>
+<ol>
+<li><strong>Destildá</strong> esa zona en la lista, o hacele <strong>clic</strong> en el modelo.</li>
+<li>La zona pasa a gris y dice “no se corta”. Lo que hay de un lado y del otro del plano, en esa zona, sigue unido.</li>
+<li>Revisá la lista de partes de la vista previa y tocá <strong>Cortar esta pieza</strong>.</li>
+</ol>
+<p><img src="img/12b-zonas-sin-cortar.webp" alt="Un corte en la cintura del muñeco que cruza tres zonas: la del torso se corta y las dos manos, en gris, no" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En el ejemplo, el plano corta la cintura (zona 1) y no corta las manos (zonas 2 y 3): quedan dos piezas, y la de arriba conserva los brazos enteros, con sus manos. Después los brazos se separan con otros cortes, como muestra el ejemplo del muñeco, más abajo.</p>
+<p>Tres detalles:</p>
+<ul>
+<li>Si movés un poco el plano, las zonas que destildaste se conservan. Si cambiás de eje o de pieza, vuelven a estar todas tildadas.</li>
+<li>En la vista 3D, la parte que queda del otro lado de una zona gris sigue pintada con el color de ese lado. Lo que vale es la lista de partes.</li>
+<li>Si destildás todas las zonas, el plano no corta nada.</li>
+</ul>
+<h3 id="cortar-con-varios-planos-a-la-vez">Cortar con varios planos a la vez</h3>
+<p>Con <strong>Fijar este plano y agregar otro</strong>, el plano actual queda puesto, en violeta, y podés ubicar otro en un eje distinto. Se pueden fijar hasta tres. Al tocar “Cortar esta pieza”, la pieza se corta con todos juntos y cada cruce de planos genera sus propias partes.</p>
+<h2 id="paso-4-conectores">Paso 4: conectores</h2>
+<p>Los conectores hacen que cada pieza calce en su lugar al armar. Se eligen acá, pero se agregan recién al exportar. Para ver antes dónde va cada uno, usá <strong>Revisar las uniones</strong>: los marca en la vista 3D, y desde ahí se pueden mover a mano.</p>
+<h3 id="elegir-el-tipo">Elegir el tipo</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Cómo es</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tarugo</strong></td>
+<td>Las dos piezas llevan un agujero y el tarugo se imprime aparte</td>
+<td>El más simple y el que viene elegido</td>
+</tr>
+<tr>
+<td><strong>Espiga</strong></td>
+<td>Una pieza lleva el macho y la otra el agujero</td>
+<td>No hay piezas sueltas que perder</td>
+</tr>
+<tr>
+<td><strong>Encastre</strong></td>
+<td>Colas de milano: una pieza desliza dentro de la otra</td>
+<td>Uniones que traban de costado y se arman deslizando</td>
+</tr>
+<tr>
+<td><strong>Encaje</strong></td>
+<td>Una pieza lleva un tapón con la forma de la cara de corte y la otra el hueco, con un borde alrededor</td>
+<td>Piezas que se centran solas y no pueden girar, con la junta escondida detrás del borde</td>
+</tr>
+<tr>
+<td><strong>Imanes</strong></td>
+<td>Las dos piezas llevan alojamientos enfrentados para imanes de disco, que comprás aparte</td>
+<td>Piezas que se arman y se desarman sin herramientas: tapas, maquetas que se guardan desarmadas</td>
+</tr>
+<tr>
+<td><strong>Perno</strong></td>
+<td>Las dos piezas llevan un agujero de 2 mm y adentro va un pedacito de filamento de 1,75 mm</td>
+<td>Paredes finas (cajas, carcasas, tapas), donde un tarugo no entra</td>
+</tr>
+<tr>
+<td><strong>Ninguno</strong></td>
+<td>Caras lisas</td>
+<td>Si vas a pegar a tope</td>
+</tr>
+</tbody>
+</table></div>
+<p>Debajo de los botones, un renglón dice en pocas palabras cómo es el tipo elegido, y un dibujo muestra un ejemplo de la unión: dos piezas vistas de costado, un poco separadas, con su conector. Es un ejemplo, no tu modelo; para ver dónde van los conectores en tu modelo está <strong>Revisar las uniones</strong>.</p>
+<p><img src="img/13-conectores.webp" alt="El paso 4 abierto en el panel: tipo de conector, tamaño, los ajustes finos desplegados y el botón para revisar las uniones" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>Tipo.</strong> Los siete botones de la tabla.</li>
+<li><strong>Tamaño.</strong> El diámetro del conector. Viene en 5 mm.</li>
+<li><strong>Ajustes finos.</strong> Es un bloque plegado; en la captura está abierto. Trae la <strong>Forma</strong> del conector (círculo, D, triángulo, cuadrado y otras), la <strong>Cantidad por unión</strong>, la <strong>Profundidad por lado</strong> (cuánto entra el conector en cada pieza; viene en 10 mm), la <strong>Holgura</strong> (el juego entre el conector y su agujero; viene en 0,3 mm) y la <strong>Pared mínima</strong>, que es el material que tiene que quedar alrededor de cada conector. Los valores de fábrica sirven para la mayoría de las impresoras: si tus piezas entran muy justas, subí la holgura a 0,4.</li>
+<li><strong>Revisar las uniones antes de exportar.</strong> Se explica más abajo. Debajo está <strong>Exportar una pieza de prueba de holgura</strong>, para probar el conector en tu impresora antes de imprimir todo.</li>
+</ol>
+<p>Con <strong>Grabar el número de cada pieza</strong>, cada pieza sale con su número marcado en una cara de unión, donde no se ve una vez armado. Con el tipo Espiga aparece además la casilla <strong>Espiga cónica</strong>, que hace que entre más fácil.</p>
+<h3 id="el-encastre">El encastre</h3>
+<p>Con <strong>Encastre</strong>, en los cortes verticales una pieza lleva colas de milano y la otra las ranuras donde entran. Los cortes horizontales o muy inclinados llevan tarugos, porque ahí las piezas se apilan.</p>
+<p><img src="img/14-encastre.webp" alt="El tipo Encastre elegido: el renglón que lo describe y el bloque Cómo funciona el encastre, desplegado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>En la captura: el tipo elegido (1), el renglón que lo describe (2) y el bloque <strong>Cómo funciona el encastre</strong> (3), que está plegado hasta que lo tocás.</p>
+<p>Las medidas de la cola salen de los mismos campos (Tamaño, y Profundidad en los ajustes finos): el cuello mide 1,6 veces el Tamaño, y la cola se mete en la otra pieza 0,6 veces la Profundidad (entre 4 y 12 mm). Una unión de menos de unos 20 mm de ancho no tiene lugar para una cola y queda para pegar.</p>
+<p><img src="img/15-pieza-encastre.webp" alt="Una pieza exportada con encastre: las colas de milano sobresalen de la cara de corte y terminan un poco antes del borde de arriba" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>Cómo se arma.</strong> Las ranuras están abiertas por abajo y cerradas por arriba, con una tapa de unos 3 mm. Apoyá primero la pieza de las colas y bajá sobre ella la de las ranuras, hasta que haga tope. La tapa está para que arriba, en la superficie del modelo, se vea una costura recta y no el dibujo de las colas.</p>
+<p>Hay un caso en el que la ranura queda abierta también por arriba: cuando en la misma línea hay otra cola más alta, que al bajar la pieza tiene que pasar por ahí. Pasa en modelos huecos, donde un corte atraviesa varias paredes. En esos lugares el perfil de la cola se ve en la superficie. Por abajo las ranuras siempre quedan abiertas.</p>
+<p><strong>Cómo verlo antes de exportar.</strong> Tocá <strong>Revisar las uniones antes de exportar</strong> y separá las piezas (tecla E). Cada cola aparece dibujada en ámbar, con su forma y su largo reales, sobre la pieza que la lleva. En la otra pieza queda marcada la franja de la ranura donde entra. Así ves cuántas colas lleva cada unión, dónde caen y hasta dónde llegan, sin exportar nada.</p>
+<p><img src="img/14b-encastre-revision.webp" alt="La revisión con encastre, con las piezas separadas: cada cola en ámbar sobre su pieza y la franja de la ranura en la otra" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Antes de imprimir un modelo grande con encastre, probá la holgura con dos piezas chicas.</p>
+<h3 id="el-encaje">El encaje</h3>
+<p>Con <strong>Encaje</strong>, cada unión se arma como una tapa y su caja. Una pieza lleva un <strong>tapón</strong> con la misma forma que la cara de corte, un poco más chica, y la otra lleva el <strong>hueco</strong>, con un borde alrededor. Al juntarlas, el tapón entra en el hueco: las piezas se centran solas y no pueden girar ni correrse.</p>
+<p><img src="img/15b-encaje-panel.webp" alt="El tipo Encaje elegido en el paso 4, con el bloque Cómo funciona el encaje desplegado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Las medidas salen de los ajustes finos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué controla en el encaje</th>
+<th>Con el valor de fábrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profundidad por lado (10)</td>
+<td>El alto del tapón</td>
+<td>10 mm</td>
+</tr>
+<tr>
+<td>Pared mínima (2)</td>
+<td>La pared que queda alrededor del hueco, en toda su profundidad: el doble de ese valor. Si la querés más gruesa, subí este campo</td>
+<td>4 mm</td>
+</tr>
+<tr>
+<td>Holgura (0,3)</td>
+<td>El juego entre el tapón y el hueco</td>
+<td>0,3 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>El hueco va en la pieza más grande y el tapón en la más chica: en un muñeco, el torso lleva los huecos, y los brazos y las piernas llevan los tapones. El programa recorta el tapón donde la otra pieza no tiene material suficiente, para que el hueco nunca asome por afuera. Si en una unión no hay lugar para un tapón, ahí van tarugos, y la revisión lo avisa.</p>
+<p><img src="img/15c-encaje-tapon.webp" alt="Un brazo del muñeco con su tapón, que sobresale de la cara de corte" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/15d-encaje-hueco.webp" alt="El torso del muñeco dado vuelta: arriba el hueco de la cintura, con su borde, y al costado el hueco donde entra un brazo" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>Cómo verlo antes de exportar.</strong> Tocá <strong>Revisar las uniones antes de exportar</strong> y separá las piezas (tecla E). Cada tapón aparece en ámbar, con su forma real, sobre la pieza que lo lleva, y en la otra pieza queda marcado el contorno del hueco donde entra.</p>
+<p><img src="img/15b2-encaje-revision.webp" alt="La revisión con encaje, con las piezas separadas: los tapones en ámbar sobre los brazos y las piernas, y el contorno de cada hueco en el torso" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Para imprimir hay que tener en cuenta dos cosas:</p>
+<ul>
+<li>La pieza que lleva el tapón no puede apoyarse sobre esa cara. El programa la exporta apoyada en otra.</li>
+<li>La pieza que lleva el hueco sí puede apoyarse sobre esa cara, pero el fondo del hueco queda en el aire. Activá los soportes en el laminador, o imprimila con el hueco hacia arriba.</li>
+</ul>
+<p>Todavía no hay ninguna pieza con encaje impresa y probada, así que conviene hacer primero una prueba chica para ajustar la holgura.</p>
+<h3 id="los-imanes">Los imanes</h3>
+<p>Con <strong>Imanes</strong>, cada unión lleva alojamientos enfrentados en las dos piezas, donde se pegan imanes de disco de neodimio. Las piezas se sostienen solas y se pueden separar cuantas veces quieras.</p>
+<p><img src="img/15e-imanes-panel.webp" alt="El tipo Imanes elegido en el paso 4: la medida del imán y el bloque Cómo funcionan los imanes, desplegado" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Con Imanes, el campo Tamaño se reemplaza por dos:</p>
+<ul>
+<li><strong>Imán.</strong> Las medidas de fábrica más comunes: 5 × 2, 6 × 2, 6 × 3, 8 × 2, 8 × 3, 10 × 2 y 10 × 3 mm (diámetro × espesor). Viene en 8 × 3.</li>
+<li><strong>Diámetro × espesor.</strong> Si tus imanes son de otra medida, escribila acá; la lista pasa a decir “A medida”. Medilos con calibre: dos imanes que se venden como iguales pueden variar unas décimas.</li>
+</ul>
+<p>En los ajustes finos siguen valiendo la <strong>Cantidad por unión</strong>, la <strong>Holgura</strong> (se suma al diámetro del alojamiento; viene en 0,3 mm) y la <strong>Pared mínima</strong> alrededor de cada alojamiento. La forma y la profundidad no se usan: las pone el imán.</p>
+<p><strong>Dónde van.</strong> El programa los ubica solo, igual que los tarugos: donde las dos piezas tienen material de sobra detrás de la cara, bien adentro de la unión (no pegados al borde ni en las puntas) y separados entre sí. Una pieza puede tener cortes en varias caras: lo que entra por una cara no se cruza adentro de la pieza con lo que entra por la cara de al lado, y entre uno y otro queda la pared mínima. Van <strong>dos por unión como mínimo</strong>, porque con uno solo la pieza puede girar sobre él. Si en una unión no entra ni uno, queda para pegar y la revisión dice qué medida de imán entraría. Para ver dónde va cada uno antes de exportar, tocá <strong>Revisar las uniones</strong>: se marcan con un disco gris sobre la cara de corte de una de las piezas (en la otra van enfrente). Si los querés en otro lado, se mueven a mano (ver <strong>Mover conectores a mano</strong>, más abajo).</p>
+<p><img src="img/15f-imanes-revision.webp" alt="La revisión con imanes de 8 × 3: las piezas separadas, con un disco gris donde va cada imán" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>La hondura.</strong> Cada alojamiento es 0,2 mm más hondo que el imán, para que no sobresalga de la cara aunque varíe un poco su espesor o la capa de pegamento. Cuando la cara queda apoyada en la cama, el techo del alojamiento se imprime en el aire y baja un poco: ahí el programa suma otros 0,2 mm.</p>
+<p><strong>La pieza de prueba.</strong> Al exportar sale también <code>prueba_imanes.stl</code>: una placa con cinco alojamientos para tu imán, de más justo a más flojo, con el juego grabado al lado de cada uno (+0,0 a +0,4). Imprimila antes que el modelo, con el mismo filamento y la misma configuración. Si el imán entra como querés en el alojamiento de otro número, poné ese número en <strong>Holgura</strong> y volvé a exportar.</p>
+<p><strong>Cómo se pegan sin errar la polaridad.</strong> Es el error más común: si un imán queda dado vuelta, las piezas se repelen.</p>
+<ol>
+<li>Pegá los imanes de una de las dos piezas, con pegamento de contacto o cianoacrilato.</li>
+<li>Para cada alojamiento de la otra pieza, apoyá un imán suelto sobre el que ya pegaste, enfrente: se pega solo, del lado que corresponde.</li>
+<li>Poné una gota de pegamento en el alojamiento de la otra pieza y juntá las dos piezas. El imán suelto queda pegado ahí, bien orientado. Esperá a que seque antes de separarlas.</li>
+</ol>
+<p>Los imanes sostienen pero no alinean del todo: en piezas que cargan peso o que no tienen que correrse, sumá pegamento en la unión o elegí el encaje. Todavía no hay ninguna pieza con imanes impresa y probada con este programa.</p>
+<h3 id="el-perno-de-filamento-y-las-paredes-finas">El perno de filamento y las paredes finas</h3>
+<p>En un modelo de paredes finas (una caja, una carcasa, una tapa de 4 a 8 mm de espesor), la cara de corte es una tira angosta y un tarugo no tiene dónde entrar: aunque lo achiques, alrededor de cada agujero tiene que quedar la <strong>Pared mínima</strong> (2 mm de fábrica) de cada lado. La revisión lo avisa así: “tiene 5,0 mm de ancho y hacen falta 6,3; con Pared mínima 1 mm entraría un conector de 2,5 mm”.</p>
+<p>Para esos modelos está el tipo <strong>Perno</strong>. Las dos piezas llevan agujeros enfrentados de 2 mm y adentro va un pedacito de <strong>filamento de 1,75 mm</strong>, cortado del rollo. No hay tarugos para imprimir, y un perno de filamento aguanta más que un tarugo impreso de 2 mm.</p>
+<ul>
+<li>No se elige tamaño ni forma: es siempre el filamento. Alrededor de cada agujero el programa deja 1 mm de pared, así que entra en paredes de 4 mm.</li>
+<li>Van dos por unión como mínimo, para que la pieza no gire.</li>
+<li><strong>Profundidad por lado</strong> (10 mm de fábrica) es cuánto entra el perno en cada pieza.</li>
+<li>Al exportar, el resultado y el informe dicen cuántos pedacitos cortar y de qué largo. Usá filamento derecho; si entra duro, pasale una mecha de 2 mm al agujero.</li>
+</ul>
+<p><strong>Si la pared tiene menos de 4 mm</strong>, no entra ningún conector, ni siquiera el perno, y el programa lo dice. Eso no se resuelve con conectores: esas uniones van con pegamento, o unidas de otra forma que te sirva, por ejemplo una tira pegada por dentro que cruce la unión.</p>
+<h3 id="mover-conectores-a-mano">Mover conectores a mano</h3>
+<p>El programa ubica solo los tarugos, las espigas y los imanes. Si querés alguno en otro lugar (más cerca del borde, lejos de una zona que vas a lijar, o uno más en una unión grande), después de <strong>Revisar las uniones</strong> tocá <strong>Mover imanes a mano</strong> (o <strong>Mover conectores a mano</strong>, con tarugos o espigas). Las piezas se separan y cada unión muestra en verde la <strong>zona donde entra un conector</strong>: ahí no asoma por afuera, tiene material detrás en las dos piezas, deja la pared mínima alrededor y no se cruza con los conectores de las otras caras de esas piezas.</p>
+<p><img src="img/15g-imanes-a-mano.webp" alt="Mover imanes a mano: la zona verde de la unión, con su borde, y un disco gris por cada imán" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ul>
+<li><strong>Mover:</strong> agarrá un disco y arrastralo por la cara de corte. Mientras lo movés se pone rojo donde no entra. Si lo soltás ahí, vuelve a su lugar.</li>
+<li><strong>Agregar:</strong> hacé clic en la zona verde. Si queda pegado a otro, no se agrega y te avisa.</li>
+<li><strong>Sacar:</strong> clic derecho sobre el disco. Si le sacás todos a una unión, esa unión queda para pegar.</li>
+<li><strong>Volver a la ubicación automática:</strong> saca todo lo que cambiaste a mano, en todas las uniones.</li>
+<li><strong>Listo</strong> (o la tecla Esc) termina la edición.</li>
+</ul>
+<p>Después de cada cambio la revisión se actualiza sola. Si dejás un conector cerca de los de la cara de al lado, esos se corren solos para no cruzarse con el tuyo; si a esos también los habías puesto a mano, no se corren: el que choca queda en rojo y no se agrega. Lo que cambiaste a mano se usa al exportar y se guarda con el proyecto (<code>.c3d</code>), no en la PC: al abrir otro modelo, o al cambiar el tamaño o girar el modelo, vuelve la ubicación automática. Si después corrés o borrás un corte, las uniones que cambiaron pierden lo puesto a mano y el programa lo avisa. Si cambiás el tamaño del conector, los que ya no entren donde estaban quedan en rojo y no se agregan hasta que los muevas.</p>
+<h3 id="probar-la-holgura-antes-de-imprimir">Probar la holgura antes de imprimir</h3>
+<p>Cada impresora y cada filamento dejan los agujeros un poco más chicos o más grandes. Un conector que en una impresora entra justo, en otra no entra o queda bailando. Por eso, cada vez que abrís el programa aparece un aviso que te pide probar la holgura antes de imprimir un modelo entero (arriba trae también el renglón del idioma, ver <strong>Elegir el idioma</strong>). Cuando ya la tengas ajustada, tildá <strong>No mostrar más este aviso al abrir el programa</strong> y no vuelve a salir; se puede ver cuando quieras en <strong>Ayuda → Probar la holgura en tu impresora</strong>.</p>
+<p><img src="img/24-aviso-holgura.webp" alt="El aviso que aparece al abrir el programa: antes de imprimir un modelo, probá la holgura en tu impresora" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>La prueba se hace con una pieza chica que arma el programa. En el paso 4, con el tipo y el tamaño de conector que vas a usar, tocá <strong>Exportar una pieza de prueba de holgura</strong>. No hace falta tener un modelo cortado. Se guarda en la carpeta de salida como <code>prueba_holgura_</code> y el nombre del tipo, y trae la misma unión que va a llevar tu modelo repetida con varias holguras, cada una con su número grabado:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué trae la pieza de prueba</th>
+<th>Cómo se prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarugo</td>
+<td>Una placa con cinco agujeros (de 0,25 a 0,45 mm de holgura, de a 0,05) y dos tarugos sueltos</td>
+<td>El tarugo en cada agujero</td>
+</tr>
+<tr>
+<td>Espiga</td>
+<td>La placa de agujeros y una base con su espiga (cónica, si la elegiste así)</td>
+<td>La espiga en cada agujero</td>
+</tr>
+<tr>
+<td>Perno</td>
+<td>La placa con cinco agujeros para el filamento</td>
+<td>Un pedacito de filamento de 1,75 mm en cada agujero</td>
+</tr>
+<tr>
+<td>Encaje</td>
+<td>Una placa con cinco huecos cuadrados y una base con su tapón</td>
+<td>El tapón en cada hueco</td>
+</tr>
+<tr>
+<td>Encastre</td>
+<td>Un bloque con cinco ranuras (de 0,25 a 0,45 mm) y una pieza con su cola</td>
+<td>La cola en cada ranura, deslizando de arriba hacia abajo</td>
+</tr>
+<tr>
+<td>Imanes</td>
+<td>La placa de cinco alojamientos (ver <strong>Los imanes</strong>)</td>
+<td>Tu imán en cada alojamiento</td>
+</tr>
+</tbody>
+</table></div>
+<p>Imprimila con el mismo filamento y la misma configuración que vas a usar para el modelo. Quedate con la holgura que entra firme pero sin forzar, escribí ese número en <strong>Holgura</strong> (ajustes finos del paso 4) y recién ahí exportá el modelo. Si cambiás de filamento o de impresora, conviene repetirla.</p>
+<p>Si ni la más floja entra, o hasta la más justa queda bailando, tu impresora está fuera de ese rango: escribí en <strong>Holgura</strong> un valor más alto o más bajo (por ejemplo 0,5 o 0,2) y probalo con una pieza chica antes de imprimir todo.</p>
+<h3 id="revisar-las-uniones-antes-de-exportar">Revisar las uniones antes de exportar</h3>
+<p>Este botón hace el mismo cálculo que la exportación, pero sin guardar nada. Te dice:</p>
+<ul>
+<li>Cuántas uniones hay y cuántas quedan con conector.</li>
+<li>En cuáles no entra el conector elegido y por qué: la unión es angosta (y entonces, qué tamaño de conector entraría), no hay material suficiente detrás de la cara, o el lugar que hay ya lo ocupan los conectores de las caras de al lado de esa pieza.</li>
+<li>Si alguna pieza deja de entrar en la cama por las espigas o las colas que se le agregan.</li>
+<li>Dónde va cada tarugo, espiga, perno o imán: un disco sobre la cara de corte de una de las dos piezas, ámbar o gris si son imanes. Con encaje, el tapón dibujado en ámbar, con su forma real, sobre la pieza que lo lleva, y el contorno del hueco en la otra. Con encastre, cada cola dibujada en ámbar sobre la pieza que la lleva, y la franja de su ranura en la otra. Separá las piezas (tecla E) para verlos mejor.</li>
+</ul>
+<p>También avisa si algún corte deja una <strong>lámina fina</strong>: una zona ancha de una pieza con menos material que la Pared mínima, que puede salir mal impresa o romperse. Pasa cuando un plano queda apenas metido en una parte del modelo, como el brazo que sale con una tira del torso en el ejemplo del muñeco. Las láminas se marcan con un punto naranja, y la solución es correr un poco ese corte.</p>
+<p>Las uniones con problema quedan marcadas con un punto rojo en el modelo. Al tocar el nombre de una (por ejemplo “P7–P2”), las piezas se separan y se elige esa pieza.</p>
+<p><img src="img/16-revision.webp" alt="La revisión con un tarugo de 40 mm, demasiado grande: siete uniones sin conector, con el motivo de cada una y los puntos rojos en el modelo" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Para darle lugar a un conector que no entra hay tres caminos: correr un poco el corte de esa zona, usar un conector más chico o con menos profundidad, o dejar esa unión solo con pegamento. Las uniones mínimas, de menos de 2 cm², siempre quedan para pegar.</p>
+<h2 id="paso-5-exportar">Paso 5: exportar</h2>
+<p>Cuando la barra de estado dice “todas entran”, ya podés exportar.</p>
+<ol>
+<li>Elegí el <strong>Formato</strong>. STL sirve para cualquier laminador; también hay 3MF, OBJ y PLY.</li>
+<li>Si querés, cambiá la <strong>Carpeta</strong> donde se guarda. Viene una carpeta llamada Enkastra dentro de tu carpeta personal.</li>
+<li>Tocá <strong>Exportar las piezas</strong> y esperá. (En la versión gratis se exportan modelos de hasta 4 piezas: ver <strong>Versión gratis y licencia</strong>.) En este paso se agregan los conectores, se graba el número y se controla cada archivo, así que en un modelo grande tarda uno o dos minutos.</li>
+</ol>
+<p>Al terminar aparece el resultado, debajo del botón:</p>
+<p><img src="img/17-exportar.webp" alt="El resultado de exportar: todas las piezas pasaron el control, los avisos, la tabla por pieza y los tres botones" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<ul>
+<li>Arriba, en verde, <strong>Todas las piezas pasaron el control</strong>. Si alguna tiene un problema, sale en rojo.</li>
+<li>La carpeta donde se guardó y los tres botones: <strong>Abrir carpeta</strong>, <strong>Abrir en OrcaSlicer</strong> y <strong>Ver informe</strong>.</li>
+<li>En amarillo, los <strong>avisos</strong>: por ejemplo, una unión donde se usó un conector más chico porque el elegido no entraba, o un corte que deja una lámina fina. Un aviso no impide imprimir: dice qué conviene mirar.</li>
+<li>Una tabla con una fila por pieza: sus medidas, cuántos conectores lleva, si la malla quedó bien y si entra en la cama.</li>
+<li>Cuántos tarugos hay que imprimir, con algunos de repuesto. Con imanes, cuántos hay que comprar y el nombre de la pieza de prueba.</li>
+</ul>
+<p>Después de exportar, el resumen del paso 5 dice “✔ Exportado”. Si cambiás algún corte, vuelve a mostrar solo el formato: hay que exportar de nuevo.</p>
+<p>También se exporta desde el menú <strong>Archivo</strong>, que abre el paso 5 y muestra ahí el resultado.</p>
+<h3 id="que-queda-en-la-carpeta">Qué queda en la carpeta</h3>
+<p>Cada exportación crea una carpeta nueva, con el nombre del modelo y la fecha. Adentro hay:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carpeta <code>piezas</code></td>
+<td>Un archivo por pieza: P01, P02, P03…</td>
+</tr>
+<tr>
+<td><code>tarugos.stl</code></td>
+<td>Todos los tarugos juntos, listos para imprimir acostados (con Perno o Imanes no sale)</td>
+</tr>
+<tr>
+<td><code>prueba_imanes.stl</code></td>
+<td>Con imanes: la placa para probar la holgura antes de imprimir todo</td>
+</tr>
+<tr>
+<td><code>ensamblado.3mf</code></td>
+<td>El modelo armado con todas las piezas en su lugar, para mirarlo</td>
+</tr>
+<tr>
+<td><code>informe.html</code></td>
+<td>El informe de corte, que se abre en el navegador</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="los-tres-botones-del-resultado">Los tres botones del resultado</h3>
+<ul>
+<li><strong>Abrir carpeta</strong> muestra los archivos.</li>
+<li><strong>Abrir en OrcaSlicer</strong> abre las piezas directamente en Orca, si lo tenés instalado.</li>
+<li><strong>Ver informe</strong> abre el informe de corte.</li>
+</ul>
+<h3 id="el-informe">El informe</h3>
+<p>Es la hoja para tener al lado mientras imprimís y armás. Para cada pieza dice el archivo, las medidas, sobre qué cara conviene apoyarla y con qué otras piezas se une. Más abajo lista los avisos, los tarugos y todas las uniones. Con imanes, en lugar de los tarugos trae la sección <strong>Imanes</strong>: cuántos comprar (con repuestos), la hondura de los alojamientos, cómo pegarlos sin errar la polaridad y cómo usar la pieza de prueba.</p>
+<p><img src="img/18-informe.webp" alt="El informe de corte abierto en el navegador" width="1100" height="840" loading="lazy" decoding="async" /></p>
+<h2 id="version-gratis-y-licencia">Versión gratis y licencia</h2>
+<p>Enkastra se puede usar sin pagar. La <strong>versión gratis</strong> tiene todas las funciones (abrir, reparar, vaciar, cortar, elegir conectores, revisar las uniones, guardar el proyecto) y exporta modelos de <strong>hasta 4 piezas</strong>. Con una <strong>licencia</strong> no hay límite de piezas.</p>
+<p>Mientras no haya una licencia activada, la barra de arriba muestra a la derecha el cartel <strong>Versión gratis · hasta 4 piezas</strong>. Tocándolo se abre la pantalla de la licencia, que también está en <strong>Ayuda → Licencia…</strong>.</p>
+<p>Si el modelo quedó cortado en más de 4 piezas, los pasos 3 y 5 lo avisan, y al tocar <strong>Exportar las piezas</strong> se abre la pantalla de la licencia en lugar de exportar. Todo lo demás sigue funcionando: podés seguir cortando y revisando.</p>
+<p><img src="img/25-licencia-gratis.webp" alt="El paso 5 en la versión gratis, con un modelo de 11 piezas: el cartel de la barra de arriba y el aviso sobre el botón de exportar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<h3 id="si-lo-instalaste-desde-microsoft-store">Si lo instalaste desde Microsoft Store</h3>
+<p>La copia de Enkastra que se compra e instala desde Microsoft Store ya viene completa: no tiene límite de piezas, no hay licencia que pegar y en el menú Ayuda no aparece <strong>Licencia…</strong>. La compra la maneja Microsoft con tu cuenta, y esa copia no se conecta a internet en ningún momento. Lo que sigue en esta sección vale para el programa instalado con el instalador de Windows (<code>Setup.exe</code>) o con el paquete de Ubuntu.</p>
+<h3 id="probar-el-programa-completo-con-la-version-gratis">Probar el programa completo con la versión gratis</h3>
+<p>Un modelo grande casi nunca sale en 4 piezas, y uno chico entra entero y no tiene nada que cortar. Para que igual puedas probar todo, hasta exportar e imprimir, la versión gratis puede <strong>cambiarle el tamaño al modelo</strong>: lo lleva al tamaño más grande que sale en 4 piezas o menos con tu impresora.</p>
+<ul>
+<li><strong>Si el modelo tiene más de 4 piezas</strong>, el aviso del límite (en los pasos 3 y 5, y en la pantalla de la licencia) trae el botón <strong>Achicarlo para que salga en 4 piezas</strong>.</li>
+<li><strong>Si el modelo entra entero en la cama</strong>, el paso 3 pregunta si querés probar los cortes y trae el botón <strong>Agrandarlo para que salga en 4 piezas</strong>.</li>
+</ul>
+<p><img src="img/28-licencia-achicar.webp" alt="El paso 3 en la versión gratis, con un modelo de 11 piezas: el aviso del límite y el botón para achicarlo" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>El programa siempre pregunta antes. Después cambia el tamaño (sin deformar ni girar el modelo) y lo corta. Por ejemplo, el lobo de 558 × 1.039 × 600 mm queda al 56 % (310 × 577 × 333 mm) y sale en 3 piezas, en unos segundos. Desde ahí se exporta normalmente.</p>
+<p>Mientras el modelo esté en ese tamaño, los pasos 3 y 5 lo dicen: <strong>Tamaño de prueba</strong>, con el porcentaje y las medidas. <strong>Deshacer</strong> vuelve atrás de a un paso, hasta el tamaño que tenía. Con una licencia no hace falta nada de esto: se exporta al tamaño que quieras.</p>
+<h3 id="activar-una-licencia">Activar una licencia</h3>
+<p>La licencia es un texto largo que empieza con <code>ENK1-</code>. Te la mandamos por correo cuando comprás.</p>
+<ol>
+<li>Abrí <strong>Ayuda → Licencia…</strong> (o tocá el cartel de la versión gratis).</li>
+<li><strong>Pegá</strong> la licencia entera en el cuadro, desde <code>ENK1-</code> hasta el final.</li>
+<li>Tocá <strong>Activar en esta PC</strong>. Hace falta internet, solo en este momento.</li>
+</ol>
+<p><img src="img/26-licencia-pegar.webp" alt="La pantalla de la licencia con la licencia pegada y el botón Activar en esta PC" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Si la licencia está bien, la pantalla pasa a decir a nombre de quién está y el cartel de la versión gratis desaparece. Desde ahí el programa no vuelve a necesitar internet.</p>
+<p><img src="img/27-licencia-activa.webp" alt="La pantalla de la licencia ya activada: a nombre de quién está y el botón Liberar esta PC" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Al activar, el programa le manda al servicio de Enkastra la licencia, un código de esta PC y la versión del programa. El código es un resumen que no permite saber qué PC es ni qué tiene. No se manda nada más: tus modelos nunca salen de tu PC.</p>
+<h3 id="en-cuantas-pc-se-puede-usar">En cuántas PC se puede usar</h3>
+<p>Cada licencia se activa en <strong>hasta 2 PC</strong>. Para pasarla a otra, abrí <strong>Ayuda → Licencia…</strong> en una de las que ya la tienen y tocá <strong>Liberar esta PC</strong>: esa vuelve a la versión gratis y el lugar queda libre para activarla en la otra. También hace falta internet para liberar.</p>
+<p>Si ya no tenés la PC donde estaba activada (se rompió, la formateaste), escribí a enkastra3d@gmail.com y se libera desde nuestro lado.</p>
+<h3 id="activar-en-una-pc-sin-internet">Activar en una PC sin internet</h3>
+<ol>
+<li>En esa PC, abrí <strong>Ayuda → Licencia…</strong> y desplegá <strong>Esta PC no tiene internet</strong>.</li>
+<li>Copiá el <strong>código de esta PC</strong> con el botón <strong>Copiar</strong> y mandalo, junto con tu licencia, a enkastra3d@gmail.com.</li>
+<li>Te respondemos con un <strong>permiso</strong>, un texto que empieza con <code>ENKP1-</code>. Pegá la licencia arriba y el permiso en su cuadro, y tocá <strong>Activar con el permiso</strong>.</li>
+</ol>
+<p>El permiso sirve solo para esa PC.</p>
+<h2 id="deshacer-guardar-y-atajos">Deshacer, guardar y atajos</h2>
+<h3 id="si-te-equivocaste">Si te equivocaste</h3>
+<p>Nada de lo que hacés en el programa toca tu archivo original, así que podés probar tranquilo. En el menú <strong>Editar</strong> hay tres formas de volver atrás:</p>
+<p><img src="img/19-menu-editar.webp" alt="El menú Editar abierto, con Deshacer, Borrar cortes y Volver al original" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deshacer</strong> (Ctrl+Z)</td>
+<td>Vuelve un paso atrás: el último corte, giro del modelo, cambio de tamaño, de unidad o vaciado. Si dejás el mouse sobre el botón, dice qué va a deshacer</td>
+</tr>
+<tr>
+<td><strong>Borrar cortes</strong></td>
+<td>Saca todos los cortes y deja el modelo entero, con el tamaño y el vaciado que tenía</td>
+</tr>
+<tr>
+<td><strong>Volver al original</strong></td>
+<td>Deja el modelo como recién abierto</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cancelar-una-operacion">Cancelar una operación</h3>
+<p>Cuando el programa está trabajando, muestra un cartel con lo que hace y el tiempo que lleva. A los 3 segundos aparece el botón <strong>Cancelar</strong>:</p>
+<p><img src="img/23-cancelar.webp" alt="El cartel de espera mientras el programa prueba orientaciones, con el botón Cancelar" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><strong>Cancelar</strong> corta la operación y deja el modelo como estaba antes de empezarla, sin cerrar el programa. Sirve, entre otras cosas, para abrir un modelo, cortar, vaciar y exportar; una exportación cancelada no deja ninguna carpeta a medio llenar. No frena al instante: frena en el siguiente avance del trabajo, que suele ser cuestión de segundos.</p>
+<p>Si 20 segundos después de tocar Cancelar la operación sigue, o si lleva más de 2 minutos, aparece también <strong>Cerrar el programa</strong>. Es el último recurso: cierra Enkastra y se pierde lo que no guardaste.</p>
+<h3 id="guardar-el-trabajo">Guardar el trabajo</h3>
+<p><strong>Guardar</strong> (Ctrl+S) guarda un proyecto, un archivo con extensión <code>.c3d</code> que lleva adentro el modelo y todos los cortes. Otro día lo abrís con <strong>Abrir…</strong> y seguís donde dejaste.</p>
+<p>Guardar el proyecto no es lo mismo que exportar: el proyecto es para seguir trabajando, y la exportación es lo que va al laminador.</p>
+<h3 id="atajos-de-teclado">Atajos de teclado</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+O</td>
+<td>Abrir un modelo o un proyecto</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>Guardar el proyecto</td>
+</tr>
+<tr>
+<td>Ctrl+Z</td>
+<td>Deshacer</td>
+</tr>
+<tr>
+<td>E / R</td>
+<td>Separar / juntar las piezas</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Encuadrar todo el modelo</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cambiar los colores (por altura, por pieza, gris)</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Ocultar o mostrar el panel</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Pantalla completa</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Soltar la pieza o el plano elegido, o cancelar “Apoyar una cara en la cama” y “Dejar una zona entera”</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejemplo-completo-el-lobo-con-la-cabeza-entera">Ejemplo completo: el lobo con la cabeza entera</h2>
+<p>Este ejemplo junta todo. El lobo mide 558 × 1.039 × 600 mm y la cama útil es de 290 × 290 × 325 mm. La idea es que la cabeza, que es lo primero que se mira, salga en una sola pieza, y que el resto se corte solo.</p>
+<ol>
+<li>Elegir la impresora, <strong>abrir</strong> el archivo y aceptar milímetros.</li>
+<li>En el paso 3, pestaña <strong>Un corte</strong>, hacer clic en el lobo, tocar <strong>Dejar una zona entera…</strong> y hacer clic en la frente.</li>
+<li>El programa propone un corte inclinado detrás de la cabeza. La vista previa dice que la parte de la cabeza entra: 289 × 290 × 319 mm. En este modelo el plano roza además una púa del pelo, que aparece como una segunda zona de 0,1 cm²: <strong>destildar la zona 2</strong>, para que no quede un pedacito suelto. Tocar <strong>Cortar esta pieza</strong>.</li>
+<li>Pasar a la pestaña <strong>Grilla</strong>, con “Las que no entran” elegido. La cabeza ya entra, así que no se toca: solo se corta el cuerpo.</li>
+<li>Tocar <strong>Grilla automática</strong> y después <strong>Cortar con esta grilla</strong>. Da lo mismo usar la pestaña <strong>Automático</strong> con la opción Rápido: acá se usa Grilla para ver los planos antes de cortar.</li>
+<li>Resultado: 14 piezas, todas entran, y la cabeza es una sola.</li>
+<li>En el paso 4, tocar <strong>Revisar las uniones antes de exportar</strong>: de 31 uniones, 26 llevan conector y 5 son mínimas, de las que solo se pegan.</li>
+<li>En el paso 5, tocar <strong>Exportar las piezas</strong>. Todas pasan el control. Quedan dos avisos para mirar: una unión con un conector más chico que el pedido y dos cortes que dejan una lámina fina.</li>
+</ol>
+<p><img src="img/20-resto-grilla.webp" alt="Con la cabeza ya separada, la grilla automática corta solo el cuerpo" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p><img src="img/21-cabeza-entera.webp" alt="El resultado: 14 piezas, todas entran, y la cabeza en una sola" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>El mismo método sirve para cualquier modelo que tenga una parte que no querés partir: primero separás esa zona con Un corte y después dejás que el corte automático o la grilla se ocupen del resto.</p>
+<h2 id="otro-ejemplo-un-muneco-con-los-brazos-enteros">Otro ejemplo: un muñeco con los brazos enteros</h2>
+<p>Este muñeco mide 177 × 99 × 439 mm (el archivo está en centímetros: en el cuadro de la unidad, es la opción que da esa medida). Tiene los brazos colgando, con las manos más abajo que la cintura. La idea es sacar cada brazo entero, con su mano, y partir el cuerpo en la cintura.</p>
+<h3 id="lo-que-sale-mal">Lo que sale mal</h3>
+<p>Si se empieza cortando un brazo con un plano en X sobre el modelo entero, y el plano queda apenas metido en el cuerpo, el brazo sale con una tira del costado del torso pegada. Además el plano pasa por el pie de ese lado y deja un pedazo suelto y un pedacito.</p>
+<p><img src="img/21b-muneco-problema.webp" alt="El brazo cortado con un plano en X sobre el modelo entero: sale con una tira del torso, un pedazo del pie y un pedacito" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Pasa porque un plano corta todo lo que encuentra en la pieza elegida: el brazo, el borde del torso y el pie.</p>
+<h3 id="como-se-hace-bien">Cómo se hace bien</h3>
+<ol>
+<li>Paso 3, pestaña <strong>Un corte</strong>, clic en el muñeco, <strong>Eje Z</strong>, y llevar el plano a la cintura (acá, Posición 185).</li>
+<li>El plano cruza tres zonas: la cintura y las dos manos. <strong>Destildar las zonas 2 y 3</strong>, que son las manos, y tocar <strong>Cortar esta pieza</strong>. Quedan dos piezas: las piernas, y el torso con los brazos y las manos enteros.</li>
+<li>Clic en la pieza de arriba, <strong>Eje X</strong>, y llevar el plano justo entre el brazo y el torso (acá, Posición 34). La vista previa tiene que mostrar solo dos partes, y la del brazo no tiene que traer nada del torso. Si trae, correr el plano un poco hacia afuera.</li>
+<li><strong>Cortar esta pieza</strong>, y repetir del otro lado (acá, Posición 143).</li>
+</ol>
+<p><img src="img/21c-muneco-brazo.webp" alt="El plano en X ubicado entre el brazo y el torso, sobre la pieza de arriba: la vista previa muestra solo dos partes" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Como las piernas ya son otra pieza, el plano del brazo no las toca. El resultado son cuatro piezas que entran en la cama, sin tiras ni pedacitos: las piernas, el torso con la cabeza y los dos brazos enteros.</p>
+<p><img src="img/21d-muneco-final.webp" alt="El muñeco cortado en cuatro piezas separadas: piernas, torso con cabeza y los dos brazos enteros" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>Si al ubicar el plano del brazo aparecen zonas chicas además de la del hombro, se destildan igual que las manos.</p>
+<h2 id="problemas-comunes">Problemas comunes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué pasa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome bloquea la descarga del instalador de Windows y dice “descarga peligrosa”</td>
+<td>El instalador no tiene firma digital y Chrome desconfía de los programas nuevos. En <code>chrome://downloads</code> se puede conservar el archivo. Ante la duda, revisalo antes en virustotal.com</td>
+</tr>
+<tr>
+<td>Windows muestra un aviso azul al instalar</td>
+<td>Es por el mismo motivo. Tocar “Más información” y “Ejecutar de todas formas”</td>
+</tr>
+<tr>
+<td>El programa se queda pensando</td>
+<td>El cartel muestra el paso en el que está, una barra que avanza y el tiempo que lleva. Los modelos con muchos triángulos tardan más: uno de 8 millones puede llevar unos 10 minutos. A los 3 segundos aparece el botón <strong>Cancelar</strong>, que corta la operación y deja el modelo como estaba</td>
+</tr>
+<tr>
+<td>El modelo mide metros y el programa dice que van a salir cientos o miles de piezas</td>
+<td>Quedó en una unidad equivocada. En el paso 1, tocá <strong>Cambiar</strong> al lado de “Unidad del archivo” y elegí la que da una medida lógica</td>
+</tr>
+<tr>
+<td>No encuentro un control que antes estaba a la vista</td>
+<td>Los pasos se abren tocando su título, y algunas opciones están en bloques plegados con nombre: “Girar otro ángulo” en el paso 1 y “Ajustes finos” en el paso 4. La impresora se cambia con el botón <strong>Cambiar</strong>, arriba del panel</td>
+</tr>
+<tr>
+<td>Antes de abrir aparece el cartel “Este modelo es muy pesado”</td>
+<td>El archivo trae más de un millón y medio de triángulos. El cartel dice cuánto puede tardar y cuánta memoria va a usar. Si pide cerrar otras aplicaciones, cerralas antes de tocar “Abrir igual” (el navegador y el laminador son los que más memoria ocupan)</td>
+</tr>
+<tr>
+<td>El cartel dice que lo más probable es que no termine</td>
+<td>El modelo pide más memoria de la que tiene la PC. Reducile los triángulos en un programa de modelado y volvé a abrirlo</td>
+</tr>
+<tr>
+<td>El programa se cerró solo mientras abría un modelo pesado</td>
+<td>Se quedó sin memoria. Cerrá las otras aplicaciones y abrilo de nuevo; si vuelve a pasar, reducile los triángulos al modelo. La reparación no se retoma: empieza otra vez</td>
+</tr>
+<tr>
+<td>Mi modelo tiene agujeros o errores, o el laminador dice que “no es manifold”</td>
+<td>Abrilo igual: Enkastra repara esos defectos al abrir el archivo. Cómo quedó está en el renglón <strong>Estado de la malla</strong>, al final del paso 1 (ver <strong>El programa repara el modelo</strong>)</td>
+</tr>
+<tr>
+<td>Abrí un modelo y no hay nada para cortar: el botón <strong>Cortar</strong> está apagado</td>
+<td>El modelo entra entero en la cama, así que no hace falta cortarlo. Si lo querés más grande, escribí la medida en <strong>Tamaño</strong> (paso 1) y tocá <strong>Aplicar tamaño</strong>; si está en una unidad equivocada, tocá <strong>Cambiar</strong> al lado de “Unidad del archivo”</td>
+</tr>
+<tr>
+<td>El modelo aparece acostado o dado vuelta</td>
+<td>Giralo antes de cortar, con los controles del paso 1 (ver <strong>Girar el modelo</strong>). La base tiene que verse azul</td>
+</tr>
+<tr>
+<td>El modelo se ve de colores, como un arcoíris</td>
+<td>Es el color por altura: azul abajo y rojo arriba. Con la tecla C se cambia a gris o a un color por pieza</td>
+</tr>
+<tr>
+<td>Quiero abrir un modelo y el programa dice “Primero elegí tu impresora”</td>
+<td>Todavía no elegiste impresora en esta PC. Elegila en la tarjeta naranja, arriba del panel, o escribí las medidas de tu cama. Se hace una sola vez</td>
+</tr>
+<tr>
+<td>Una pieza dice “se pasa” tantos milímetros</td>
+<td>Todavía no entra en la cama. Volvé al paso 3 y cortala: con Automático, con Grilla y “Las que no entran”, o con Un corte haciendo clic en esa pieza</td>
+</tr>
+<tr>
+<td>Una pieza dice “⚠ pedacito”</td>
+<td>Es un resto muy chico. Probá con “Unir pedacitos a sus vecinas” o corré un poco el corte</td>
+</tr>
+<tr>
+<td>La revisión marca uniones en rojo</td>
+<td>El conector no entra ahí. Usá uno más chico, corré el corte o dejá esa unión para pegar</td>
+</tr>
+<tr>
+<td>Los conectores entran muy duros o muy flojos</td>
+<td>Imprimí la pieza de prueba de holgura (paso 4), fijate qué número calza y ponelo en Holgura, en los ajustes finos. Depende de cada impresora y de cada filamento. Ver <strong>Probar la holgura antes de imprimir</strong></td>
+</tr>
+<tr>
+<td>La revisión dice que las uniones tienen 5 o 6 mm de ancho y no entra el conector</td>
+<td>El modelo es de paredes finas. Elegí el tipo <strong>Perno</strong>, o bajá el Tamaño y la Pared mínima como dice el aviso. Ver <strong>El perno de filamento y las paredes finas</strong></td>
+</tr>
+<tr>
+<td>Quiero un conector en otro lugar</td>
+<td>Revisá las uniones y tocá <strong>Mover conectores a mano</strong> (con imanes, <strong>Mover imanes a mano</strong>). Ver <strong>Mover conectores a mano</strong></td>
+</tr>
+<tr>
+<td>Las piezas con imanes se repelen en vez de pegarse</td>
+<td>Un imán quedó dado vuelta. Despegalo, dalo vuelta y volvé a pegarlo siguiendo los tres pasos de <strong>Los imanes</strong></td>
+</tr>
+<tr>
+<td>Aparece un cartel que dice que hay una versión nueva instalada</td>
+<td>Cerrá el programa y volvé a abrirlo</td>
+</tr>
+<tr>
+<td>Toco Exportar y se abre la pantalla de la licencia</td>
+<td>El modelo tiene más de 4 piezas y estás en la versión gratis. Activá una licencia, o tocá <strong>Achicarlo para que salga en 4 piezas</strong> para probarlo más chico. Ver <strong>Versión gratis y licencia</strong></td>
+</tr>
+<tr>
+<td>Al activar dice que la firma de la licencia no es válida</td>
+<td>La licencia quedó mal copiada. Copiala de nuevo entera, desde <code>ENK1-</code> hasta el final, sin espacios ni saltos de más</td>
+</tr>
+<tr>
+<td>Al activar dice que la licencia ya está activada en 2 PC</td>
+<td>Es el máximo. Abrí Enkastra en una de esas PC y tocá <strong>Liberar esta PC</strong> (Ayuda → Licencia…); después activala en la nueva. Si ya no tenés esa PC, escribinos</td>
+</tr>
+<tr>
+<td>Al activar dice que no se pudo conectar con el servicio de activación</td>
+<td>Fijate que haya internet y probá de nuevo. Si esa PC no tiene internet, ver <strong>Activar en una PC sin internet</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Si necesitás pedir ayuda, mandá el archivo de registro: ahí queda anotado cada paso con la hora.</p>
+<ul>
+<li><strong>Windows:</strong> <code>%LOCALAPPDATA%\Enkastra\registro.log</code>. Copiá esa ruta en la barra del Explorador de archivos y tocá Enter.</li>
+<li><strong>Ubuntu:</strong> <code>~/.cache/enkastra/registro.log</code>. Si el programa se cerró solo y ya lo volviste a abrir, lo que pasó quedó en <code>registro-anterior.log</code>, en la misma carpeta: mandá ese.</li>
+</ul>
+<h2 id="desinstalar">Desinstalar</h2>
+<p>Desde el programa: menú <strong>Ayuda</strong> → <strong>Desinstalar Enkastra…</strong>, y confirmás.</p>
+<p><img src="img/22-menu-ayuda.webp" alt="El menú Ayuda abierto, con la opción Desinstalar Enkastra" width="1280" height="840" loading="lazy" decoding="async" /></p>
+<p>También se puede desde el sistema:</p>
+<ul>
+<li><strong>Windows:</strong> Configuración → Aplicaciones → Enkastra → Desinstalar.</li>
+<li><strong>Ubuntu:</strong> en una terminal, <code>sudo apt remove enkastra</code></li>
+</ul>
+<p>Las carpetas con las piezas que exportaste no se borran.</p>
+<a class="arriba" href="#arriba">↑ Volver arriba</a>
+  </main>
+  <footer class="hairline-b" style="border-bottom:0">
+    <div class="pie font-mono">
+      <a href="/manual/" class="hover:text-white transition-colors">Manual</a>
+      <a href="/terminos/" class="hover:text-white transition-colors">Términos</a>
+      <a href="/reembolsos/" class="hover:text-white transition-colors">Reembolsos</a>
+      <a href="/privacidad/" class="hover:text-white transition-colors">Privacidad</a>
+      <a href="mailto:enkastra3d@gmail.com" class="hover:text-white transition-colors">enkastra3d@gmail.com</a>
+      <span>© 2026 Enkastra 3D. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+</body>
+</html>
