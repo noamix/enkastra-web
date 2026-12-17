@@ -571,6 +571,7 @@
           <a id="modal-store" href="#" target="_blank" rel="noopener" data-i18n="modal_store" class="block w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white text-center font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
             Get it from Microsoft Store
           </a>
+          <p id="modal-store-paises" data-i18n="modal_store_paises" class="hidden text-[11px] leading-relaxed text-zinc-400 text-center">For now Microsoft Store sells it in Spanish-speaking countries.</p>
           <a id="modal-gratis" href="/descargar/windows" data-i18n="modal_gratis" class="hidden block w-full py-3.5 rounded-xl hairline bg-surface hover:border-orangeEng text-white text-center font-semibold text-sm transition-all">
             Download the free version for Windows
           </a>
@@ -729,6 +730,7 @@
         modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail.',
         modal_os_label: 'Operating System',
         modal_store: 'Get it from Microsoft Store',
+        modal_store_paises: 'For now Microsoft Store sells it in Spanish-speaking countries.',
         modal_desc_pronto: 'Pro for Windows will be sold on Microsoft Store, coming soon: it installs complete, with no license key to activate, and updates itself. Meanwhile you can use the free version, which exports up to 4 pieces. Workshop is already on sale.',
         modal_gratis: 'Download the free version for Windows',
         modal_aviso_windows: 'The Windows installer is not signed yet: Windows shows a warning when you open it. Click "More info" and then "Run anyway".',
@@ -857,6 +859,7 @@
         modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo.',
         modal_os_label: 'Sistema operativo',
         modal_store: 'Conseguilo en Microsoft Store',
+        modal_store_paises: 'Por ahora Microsoft Store la vende en los países de habla hispana.',
         modal_desc_pronto: 'Pro para Windows se va a vender en Microsoft Store, que está por salir: se instala completo, sin clave de licencia que activar, y se actualiza solo. Mientras tanto podés usar la versión gratis, que exporta hasta 4 piezas. Taller ya está a la venta.',
         modal_gratis: 'Bajar la versión gratis para Windows',
         modal_aviso_windows: 'El instalador de Windows todavía no está firmado: Windows muestra un aviso al abrirlo. Tocá "Más información" y después "Ejecutar de todas formas".',
@@ -1260,9 +1263,9 @@
     const PAGO = {
       entorno: 'production',
       token: 'live_33ab5ab17b4448faa6328998f38',
-      // true cuando Enkastra esté publicada en Microsoft Store. Mientras tanto Pro para Windows no se vende en el
-      // sitio: el cuadro ofrece la versión gratis (decisión de Leo, 17/12/2026).
-      storePublicada: false,
+      // true: Pro para Windows se compra en Microsoft Store (desde el 17/12/2026, pedido de Leo). Con false el cuadro
+      // no lo vende y ofrece la versión gratis.
+      storePublicada: true,
       store: 'https://apps.microsoft.com/detail/9MXHJ44FL77H',
       planes: {
         pro: { precio: '$59', paddle: 'pri_01ma02jnvnbwz4kka1hgaj5a7n' },
@@ -1312,6 +1315,7 @@
           : (porStore ? textos.modal_desc_store : (pronto ? textos.modal_desc_pronto : textos.modal_desc_pago));
       document.getElementById('modal-store').href = PAGO.store;
       document.getElementById('modal-store').classList.toggle('hidden', !porStore);
+      document.getElementById('modal-store-paises').classList.toggle('hidden', !porStore);
       document.getElementById('modal-gratis').classList.toggle('hidden', !pronto);
       document.getElementById('modal-aviso-gratis').classList.toggle('hidden', !pronto);
       document.getElementById('modal-aviso-windows').classList.toggle('hidden', sinPago || sistemaElegido() !== 'windows');
