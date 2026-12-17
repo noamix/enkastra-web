@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Enkastra" />
+  <meta property="og:url" content="https://enkastra.com/" />
+  <meta property="og:title" content="Enkastra — Split Any Large 3D Model to Fit Your Printer" />
+  <meta property="og:description" content="Splits any large 3D model into printable parts with precision connectors. Desktop app for Windows &amp; Linux: your models never leave your PC." />
+  <meta property="og:image" content="https://enkastra.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Enkastra logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="description" content="Enkastra splits any large 3D model into printable parts with precision connectors. Desktop app for Windows &amp; Linux: your models never leave your PC." />
+  <title>[Prueba] Enkastra — Split Any Large 3D Model to Fit Your Printer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-carbon text-[#FAFAFA] font-sans antialiased selection:bg-orangeEng/30 selection:text-white overflow-x-hidden">
+  <div id="aviso-prueba" style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#F59E0B;color:#09090B;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:8px 12px">Página de prueba de pagos: Paddle en modo prueba, no se cobra nada. · Payment test page: Paddle test mode, nothing is charged.</div>
+
+  <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-carbon/80 backdrop-blur-xl hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo de Enkastra (definitivo, 15/12/2026): marca sobre recuadro blanco -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="bg-white rounded-[10px] p-1 shadow-md shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">Enkastra</span>
+            <span class="font-mono text-[10px] font-semibold text-orangeEng bg-orangeEng/10 border border-orangeEng/25 px-1.5 py-0.5 rounded">3D</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-400">
+          <a href="#features" data-i18n="nav_features" class="hover:text-white transition-colors">Features</a>
+          <a href="#workflow" data-i18n="nav_workflow" class="hover:text-white transition-colors">Workflow</a>
+          <a href="#connectors" data-i18n="nav_connectors" class="hover:text-white transition-colors">Connectors</a>
+          <a href="#pricing" data-i18n="nav_pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#faq" data-i18n="nav_faq" class="hover:text-white transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: EN | ES Switcher + Glowing Orange CTA -->
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center bg-surfaceElev hairline rounded-full p-1" role="group" aria-label="Language switcher">
+            <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all bg-orangeEng text-white shadow-sm">
+              EN
+            </button>
+            <button id="lang-es" onclick="setLanguage('es')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all text-zinc-400 hover:text-white">
+              ES
+            </button>
+          </div>
+
+          <a href="#pricing" data-i18n="nav_cta" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white text-sm font-semibold shadow-[0_0_20px_rgba(32,157,139,0.35)] hover:shadow-[0_0_28px_rgba(32,157,139,0.5)] transition-all">
+            Get Enkastra
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. MODERN HERO SECTION ==================== -->
+  <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 bg-cad-dots orange-glow-bg hairline-b overflow-hidden">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Sistemas y privacidad -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surfaceElev/90 hairline text-xs font-mono text-zinc-300 mb-7 shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-orangeEng animate-pulse"></span>
+          <span data-i18n="hero_badge">Windows &amp; Linux · Your models stay on your PC</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 data-i18n="hero_title" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.06] mb-6">
+          Split any large 3D model to fit your printer. Clean cuts, perfect joints.
+        </h1>
+
+        <!-- Subheadline -->
+        <p data-i18n="hero_subtitle" class="text-base sm:text-lg lg:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed mb-9">
+          Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs broken meshes with its own repair engine, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-7">
+          <a href="#pricing" data-i18n="hero_cta_primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-base shadow-[0_0_25px_rgba(32,157,139,0.4)] transition-all">
+            Get Enkastra — One-Time License
+          </a>
+          <a href="#workflow" data-i18n="hero_cta_secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-surfaceElev hover:bg-zinc-800 text-white hairline font-semibold text-base transition-all">
+            See 6-Step Workflow
+          </a>
+        </div>
+
+        <!-- OS Compatibility Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-zinc-400 mb-14">
+          <span data-i18n="pill_win" class="px-3 py-1 rounded-lg bg-surface hairline">Windows 10/11 (64-bit)</span>
+          <span class="px-3 py-1 rounded-lg bg-surface hairline">Ubuntu / Debian Linux</span>
+          <span class="px-3 py-1 rounded-lg bg-surface hairline text-orangeEng border-orangeEng/25" data-i18n="pill_orca">Works with OrcaSlicer</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CAD VIEWPORT MOCKUP -->
+      <div class="max-w-5xl mx-auto">
+        <div class="rounded-2xl bg-surface hairline shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+          <!-- Window Header Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#0D0D10] hairline-b">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-zinc-700"></span>
+                <span class="w-3 h-3 rounded-full bg-zinc-700"></span>
+                <span class="w-3 h-3 rounded-full bg-zinc-700"></span>
+              </div>
+              <div class="hidden sm:flex items-center gap-2">
+                <span class="bg-white rounded-[6px] p-0.5 inline-flex">
+                  <svg class="w-4 h-4 block" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(30 50 50)">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M 47.4 6.08 A 44 44 0 1 0 47.4 93.92 L 47.4 64.5 L 55.8 67.8 L 57.6 54.2 L 47.4 56.2 L 47.4 49.5 L 38.8 47.5 L 40.6 33.8 L 47.4 36.8 L 47.4 6.08 Z M 37.5 24.8 A 27 27 0 0 0 37.5 75.2 L 37.5 24.8 Z" fill="#141A2E" />
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M 52.6 6.08 A 44 44 0 1 1 52.6 93.92 L 52.6 69.5 L 61.2 66.2 L 59.4 52.5 L 52.6 54.5 L 52.6 47.8 L 42.4 45.8 L 44.2 32.2 L 52.6 35.5 L 52.6 6.08 Z M 62.5 24.8 A 27 27 0 0 1 62.5 75.2 L 62.5 24.8 Z" fill="#209D8B" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="text-xs font-mono text-zinc-400">Enkastra — lobo_liviano.stl</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Window Body -->
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Left Sidebar: 6-step pipeline -->
+            <aside class="hidden md:flex md:col-span-4 lg:col-span-3 bg-[#0D0D10] p-4 sm:p-5 md:border-r border-white/[0.08] flex-col gap-4">
+              <div data-i18n="mockup_steps_label" class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">6-Step Pipeline</div>
+              <ol class="space-y-1.5 font-mono text-xs">
+                <li class="flex items-center gap-2 text-zinc-400"><span class="text-validGreen">✓</span><span data-i18n="step1_short">Model &amp; Size</span></li>
+                <li class="flex items-center gap-2 text-zinc-400"><span class="text-validGreen">✓</span><span data-i18n="step2_short">Hollowing</span></li>
+                <li class="flex items-center gap-2 text-zinc-400"><span class="text-validGreen">✓</span><span data-i18n="step3_short">Printer Bed</span></li>
+                <li class="flex items-center gap-2 px-2 py-1.5 -mx-2 rounded-md bg-orangeEng/10 border border-orangeEng/30 text-white"><span class="text-orangeEng">▸</span><span data-i18n="step4_short">Cuts (Auto-Grid)</span></li>
+                <li class="flex items-center gap-2 text-zinc-500"><span>05</span><span data-i18n="step5_short">Connectors</span></li>
+                <li class="flex items-center gap-2 text-zinc-500"><span>06</span><span data-i18n="step6_short">Export</span></li>
+              </ol>
+            </aside>
+
+            <!-- Right 3D CAD Viewport -->
+            <div class="md:col-span-8 lg:col-span-9 relative bg-black flex flex-col justify-between p-4 sm:p-6">
+              <!-- Top Viewport Readout -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+                <span data-i18n="mockup_hint">Exploded view · Keep Zone Intact on the head</span>
+                <span class="text-orangeEng">Ender-3 V3 Plus · 300×300×330 mm</span>
+              </div>
+
+              <!-- Interactive Isometric 3D Sliced Model SVG -->
+              <div id="hero-viewport-svg" class="my-auto py-3 flex items-center justify-center">
+                <img src="/lobo-explotado.webp" width="1369" height="876" alt="Wolf sculpture split by Enkastra into 14 printable parts, shown exploded" data-i18n-alt="mockup_img_alt" class="w-full h-auto rounded-lg" />
+              </div>
+
+              <!-- Live CAD Status Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-surfaceElev hairline font-mono text-xs">
+                <div class="text-zinc-300">
+                  lobo_liviano.stl <span class="text-zinc-600">·</span> 558 × 1039 × 600 mm <span class="text-zinc-600">·</span> 14 <span data-i18n="mockup_pieces">pieces</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 text-validGreen font-semibold">
+                  <span>✓</span>
+                  <span data-i18n="mockup_status_fit">All fit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BENTO GRID KEY ADVANTAGES ==================== -->
+  <section id="features" class="py-20 sm:py-24 bg-carbon hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Bento 1: privado, trabaja en la PC -->
+        <div class="md:col-span-5 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center mb-5">OFF</div>
+            <h3 data-i18n="bento_1_title" class="font-display font-bold text-xl text-white mb-2">Private: it runs on your PC</h3>
+            <p data-i18n="bento_1_desc" class="text-sm text-zinc-400 leading-relaxed">
+              Runs on your own PC, Windows or Linux. No cloud uploads, no file size limits, no monthly subscription. Your 3D files never leave your PC. It only goes online to activate your license.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500">STL · 3MF · OBJ · PLY · .c3d</div>
+        </div>
+
+        <!-- Bento 2: Built-in Auto-Repair -->
+        <div class="md:col-span-7 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center">FIX</div>
+              <div class="flex gap-1.5 font-mono text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen" data-i18n="chk_closed">✓ closed</span>
+                <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen">✓ manifold</span>
+                <span class="px-2 py-0.5 rounded bg-validGreen/15 text-validGreen" data-i18n="chk_clean">✓ clean</span>
+              </div>
+            </div>
+            <h3 data-i18n="bento_2_title" class="font-display font-bold text-xl text-white mb-2">Built-in Mesh Repair Engine</h3>
+            <p data-i18n="bento_2_desc" class="text-sm text-zinc-400 leading-relaxed">
+              Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections. If a mesh is too damaged, it rebuilds the surface from its volume, so cuts come out clean.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500" data-i18n="bento_2_foot">Repaired on open · Every exported part re-checked</div>
+        </div>
+
+        <!-- Bento 3: Smart Hollowing + Reinforced Joints -->
+        <div class="md:col-span-7 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center mb-5">3MM</div>
+            <h3 data-i18n="bento_3_title" class="font-display font-bold text-xl text-white mb-2">Smart Hollowing + Reinforced Joints</h3>
+            <p data-i18n="bento_3_desc" class="text-sm text-zinc-400 leading-relaxed">
+              Save kilograms of filament by hollowing large models with custom wall thickness. Enkastra keeps solid material along every cut so the connectors have something firm to grip.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-orangeEng" data-i18n="bento_3_foot">Reinforce joints: ON</div>
+        </div>
+
+        <!-- Bento 4: Direct OrcaSlicer & HTML Report -->
+        <div class="md:col-span-5 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-brandTeal/15 border border-brandTeal/30 text-brandTeal font-mono text-xs font-bold flex items-center justify-center mb-5">1-C</div>
+            <h3 data-i18n="bento_4_title" class="font-display font-bold text-xl text-white mb-2">OrcaSlicer Sync &amp; Assembly Report</h3>
+            <p data-i18n="bento_4_desc" class="text-sm text-zinc-400 leading-relaxed">
+              Picks up your OrcaSlicer printers, opens the exported parts in one click, and creates a printable assembly guide: which part goes with which, and which face goes down on the bed.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500">piezas/P01..P14 · tarugos.stl · informe.html</div>
+        </div>
+
+        <!-- Bento 5: Keep Zone Intact & Snap to Neck -->
+        <div class="md:col-span-6 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-orangeEng/10 border border-orangeEng/25 text-orangeEng font-mono text-xs font-bold flex items-center justify-center mb-5">ZN</div>
+            <h3 data-i18n="bento_5_title" class="font-display font-bold text-xl text-white mb-2">Keep Zone Intact &amp; Snap to Neck</h3>
+            <p data-i18n="bento_5_desc" class="text-sm text-zinc-400 leading-relaxed">
+              Click a head or a face to keep it in one piece. "Snap to Neck" slides the cut plane to the nearest narrow point, where the seam barely shows.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-brandTeal" data-i18n="bento_5_foot">Seams move to the narrowest point</div>
+        </div>
+
+        <!-- Bento 6: Selective Zone Exclusion -->
+        <div class="md:col-span-6 rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-brandTeal/15 border border-brandTeal/30 text-brandTeal font-mono text-xs font-bold flex items-center justify-center mb-5">EX</div>
+            <h3 data-i18n="bento_6_title" class="font-display font-bold text-xl text-white mb-2">Selective Zone Exclusion</h3>
+            <p data-i18n="bento_6_desc" class="text-sm text-zinc-400 leading-relaxed">
+              When a cut plane crosses the model in several places, like a waist cut that also hits the hands, just uncheck the hands and only the torso gets cut.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 hairline-t font-mono text-xs text-zinc-500" data-i18n="bento_6_foot">Detects every crossing · Uncheck where not to cut</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. INTERACTIVE 6-STEP WORKFLOW EXPLORER ==================== -->
+  <section id="workflow" class="py-20 sm:py-28 bg-[#0B0B0E] hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span data-i18n="workflow_eyebrow" class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orangeEng mb-2">6-Step Guided Pipeline</span>
+        <h2 data-i18n="workflow_title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-4">
+          From giant model to printable parts in six steps.
+        </h2>
+        <p data-i18n="workflow_subtitle" class="text-zinc-400 text-base sm:text-lg">
+          Work through the numbered steps from top to bottom. At each one, Enkastra checks the mesh and tells you right away if a part won’t fit your bed.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Step Selector -->
+        <div class="lg:col-span-5 space-y-2.5" id="workflow-steps-list"></div>
+
+        <!-- Right Visual Spec Card -->
+        <div class="lg:col-span-7">
+          <div id="workflow-detail-card" class="rounded-2xl bg-surface hairline p-6 sm:p-8 shadow-2xl min-h-[400px] flex flex-col justify-between relative overflow-hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE 5-CONNECTOR SHOWCASE + TOLERANCE SLIDER ==================== -->
+  <section id="connectors" class="py-20 sm:py-28 bg-carbon bg-cad-dots hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span data-i18n="conn_eyebrow" class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orangeEng mb-2">Precision Joint Engineering</span>
+        <h2 data-i18n="conn_title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-4">
+          Connectors that actually fit.
+        </h2>
+        <p data-i18n="conn_subtitle" class="text-zinc-400 text-base sm:text-lg">
+          Choose how the parts join, adjust the clearance in 0.1 mm steps, and check every joint before you export.
+        </p>
+      </div>
+
+      <!-- Connector Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="connector-tabs"></div>
+
+      <!-- Main Connector Panel -->
+      <div class="max-w-5xl mx-auto rounded-2xl bg-surface hairline p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Technical Cross-Section SVG -->
+          <div class="md:col-span-6 bg-[#09090B] rounded-xl hairline p-6 flex items-center justify-center min-h-[260px]" id="connector-svg-box"></div>
+          <!-- Specs & Description -->
+          <div class="md:col-span-6 space-y-5" id="connector-info-box"></div>
+        </div>
+
+        <!-- Interactive Tolerance Slider Demo -->
+        <div class="mt-8 pt-7 hairline-t grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5">
+            <div class="flex items-center justify-between mb-2">
+              <span data-i18n="tol_label" class="font-display font-bold text-sm text-white">Try the clearance</span>
+              <span id="tol-value" class="font-mono text-sm font-bold text-orangeEng">0.3 mm</span>
+            </div>
+            <input id="tol-slider" type="range" min="0.1" max="0.5" step="0.1" value="0.3" oninput="updateTolerance(this.value)" class="w-full cad-slider" />
+            <div class="flex justify-between font-mono text-[10px] text-zinc-500 mt-1.5">
+              <span data-i18n="tol_tight">0.1 mm (Tight)</span>
+              <span data-i18n="tol_default">0.3 mm (Default)</span>
+              <span data-i18n="tol_loose">0.5 mm (Loose)</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-[#09090B] rounded-xl hairline p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <!-- Live Visual Gap Indicator -->
+              <div class="relative w-24 h-12 rounded-lg bg-zinc-900 hairline flex items-center justify-center overflow-hidden shrink-0">
+                <div id="tol-hole" class="h-8 bg-black border border-zinc-600 rounded flex items-center justify-center transition-all" style="width: 58px;">
+                  <div class="w-11 h-5 bg-orangeEng rounded-xs"></div>
+                </div>
+              </div>
+              <div>
+                <div id="tol-fit-title" class="font-mono text-xs font-semibold text-white">Standard FDM Fit (0.3 mm)</div>
+                <div id="tol-fit-desc" class="text-xs text-zinc-400 mt-0.5">Ideal balance for Creality, Bambu Lab &amp; Prusa printers.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. REAL-WORLD CASE STUDIES ==================== -->
+  <section id="examples" class="py-20 sm:py-28 bg-[#0B0B0E] hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span data-i18n="cases_eyebrow" class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orangeEng mb-2">Tested on Real Models</span>
+        <h2 data-i18n="cases_title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+          Built for complex real-world geometry.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Case Study 1: 1-Meter Wolf -->
+        <div class="rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-lg bg-orangeEng/15 text-orangeEng font-mono text-xs font-semibold border border-orangeEng/25">558 × 1039 × 600 mm</span>
+              <span class="font-mono text-xs text-zinc-500">Ender-3 V3 Plus (300×300×330)</span>
+            </div>
+            <h3 data-i18n="case1_title" class="font-display font-bold text-2xl text-white mb-3">1-Meter Wolf Sculpture</h3>
+            <p data-i18n="case1_desc" class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+              Using "Keep Zone Intact", the entire wolf head is preserved in a single seamless 289 × 290 × 319 mm piece. Then Auto-Grid slices only the remaining body into 14 total parts—every piece passing closed-manifold validation.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-5 hairline-t font-mono">
+            <div>
+              <div class="text-xl font-bold text-white">14</div>
+              <div data-i18n="case1_stat1" class="text-[11px] text-zinc-500">Total Parts</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-orangeEng" data-i18n="case1_stat2_val">1 piece</div>
+              <div data-i18n="case1_stat2" class="text-[11px] text-zinc-500">Intact Head</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-validGreen">✓ 100%</div>
+              <div data-i18n="case1_stat3" class="text-[11px] text-zinc-500">All Fit</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Study 2: 439 mm Standing Figure -->
+        <div class="rounded-2xl bg-surface hairline p-6 sm:p-8 flex flex-col justify-between hover:border-orangeEng/40 transition-colors">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-lg bg-zinc-800 text-zinc-200 font-mono text-xs font-semibold hairline">177 × 99 × 439 mm</span>
+              <span class="font-mono text-xs text-zinc-500" data-i18n="case2_tag">Selective Zone Exclusion</span>
+            </div>
+            <h3 data-i18n="case2_title" class="font-display font-bold text-2xl text-white mb-3">439 mm Standing Figure</h3>
+            <p data-i18n="case2_desc" class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+              A standing figure with hanging arms where a standard waist plane would slice right through both hands. Enkastra detects 3 separate intersection zones, lets you uncheck the hands with one click, and outputs 4 clean parts with zero stray slivers.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-5 hairline-t font-mono">
+            <div>
+              <div class="text-xl font-bold text-white">4</div>
+              <div data-i18n="case2_stat1" class="text-[11px] text-zinc-500">Clean Parts</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-orangeEng">0</div>
+              <div data-i18n="case2_stat2" class="text-[11px] text-zinc-500">Stray Slivers</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-validGreen">✓ 2</div>
+              <div data-i18n="case2_stat3" class="text-[11px] text-zinc-500">Skipped Hands</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 text-center text-sm text-zinc-400"><span data-i18n="sample_text">No model at hand?</span> <a href="/modelos/lobo_liviano.stl" download data-i18n="sample_link" class="text-orangeEng hover:text-white transition-colors font-semibold">Download the sample wolf (STL, 3.2 MB)</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== 7. GLOBAL ONE-TIME PRICING SECTION ==================== -->
+  <section id="pricing" class="py-20 sm:py-28 bg-carbon hairline-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span data-i18n="pricing_eyebrow" class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orangeEng mb-2">One-Time License · No Subscriptions</span>
+        <h2 data-i18n="pricing_title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-4">
+          Pay once. Print big forever.
+        </h2>
+        <p data-i18n="pricing_subtitle" class="text-zinc-400 text-base sm:text-lg">Installer for Windows 10/11 (.exe) and Ubuntu/Debian Linux (.deb). Activate it once; after that it needs no internet.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 max-w-4xl mx-auto items-stretch">
+        <!-- Pro $59 (destacada) -->
+        <div class="rounded-2xl bg-surfaceElev border-2 border-orangeEng p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_50px_rgba(32,157,139,0.16)] relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orangeEng text-white font-mono text-[11px] font-bold tracking-wider uppercase shadow-lg">
+            <span data-i18n="plan_popular">Recommended</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-white">Pro</h3>
+            <p data-i18n="plan_pro_sub" class="text-sm text-zinc-400 mt-1">For one person: hobby or selling your prints</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="font-display font-extrabold text-4xl text-white">$59</span>
+              <span data-i18n="pricing_onetime" class="text-xs text-zinc-400 font-mono">USD one-time</span>
+            </div>
+            <ul class="mt-7 space-y-3 text-sm text-zinc-200">
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_offline">App for Windows (.exe) &amp; Linux (.deb)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_connectors">Every connector type + clearance control</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_slicing">Auto-Grid, Planar &amp; Selective Zone slicing</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_orca">1-click Open in OrcaSlicer &amp; assembly reports</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_nolimit">Export with no limit on the number of parts</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_2devices">Activate it on up to 2 PCs, and move it to another whenever you need</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_commercial">Personal and commercial use</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_noexpiry">One payment: the license never expires</span></li>
+            </ul>
+          </div>
+          <button onclick="openCheckout('pro')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_24px_rgba(32,157,139,0.4)] transition-all">Buy License</button>
+        </div>
+
+        <!-- Taller $149 -->
+        <div class="rounded-2xl bg-surface hairline p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 data-i18n="plan_taller_name" class="font-display font-bold text-xl text-white">Workshop</h3>
+            <p data-i18n="plan_taller_sub" class="text-sm text-zinc-400 mt-1">For print farms, studios and teams</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="font-display font-extrabold text-4xl text-white">$149</span>
+              <span data-i18n="pricing_onetime" class="text-xs text-zinc-500 font-mono">USD one-time</span>
+            </div>
+            <ul class="mt-7 space-y-3 text-sm text-zinc-300">
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_everything_pro">Everything in Pro</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_4licenses">4 licenses, each for up to 2 PCs (8 PCs in total)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_commercial">Personal and commercial use</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_noexpiry">One payment: the license never expires</span></li>
+            </ul>
+          </div>
+          <button onclick="openCheckout('taller')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-surfaceElev hover:bg-zinc-800 text-white hairline font-semibold text-sm transition-all">Buy License</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. INTERACTIVE FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-20 sm:py-24 bg-[#0B0B0E] hairline-b">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span data-i18n="faq_eyebrow" class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orangeEng mb-2">Technical FAQ</span>
+        <h2 data-i18n="faq_title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+          Frequently asked questions
+        </h2>
+      </div>
+      <div class="space-y-3" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. MODERN FOOTER ==================== -->
+  <footer class="bg-carbon py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="bg-white rounded-[10px] p-1 shadow-sm shrink-0">
+          <svg class="w-7 h-7 block" viewBox="4 4 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enkastra"><path fill="#0F172A" d="M26.01 89.25L42.44 60.80L49.34 60.80L54.91 51.15L41.10 51.15L49.33 36.90L56.24 36.90L72.00 9.60A46.00 46.00 0 0 0 26.01 89.25ZM49.73 22.86L26.36 63.34A27.14 27.14 0 0 1 49.73 22.86Z"/><path fill="#0D9488" d="M73.99 10.75L57.56 39.20L50.66 39.20L45.09 48.85L58.90 48.85L50.67 63.10L43.76 63.10L28.00 90.40A46.00 46.00 0 0 0 73.99 10.75ZM50.27 77.14L73.64 36.66A27.14 27.14 0 0 1 50.27 77.14Z"/></svg>
+        </div>
+        <div class="flex flex-col"><span class="font-display font-bold text-lg text-white leading-none">Enkastra</span><span class="font-mono font-semibold text-[10px] uppercase tracking-widest mt-1.5" style="color:#0D9488">Make it big</span></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-zinc-500">
+        <button onclick="setLanguage(currentLang === 'en' ? 'es' : 'en')" class="px-3 py-1 rounded-lg bg-surfaceElev hairline text-zinc-300 hover:text-white transition-colors">
+          <span data-i18n="footer_lang">Switch to Español</span>
+        </button>
+        <a id="link-terms" href="/terms/" data-i18n="footer_terms" class="hover:text-white transition-colors">Terms</a>
+        <a id="link-refunds" href="/refunds/" data-i18n="footer_refunds" class="hover:text-white transition-colors">Refunds</a>
+        <a id="link-privacy" href="/privacy/" data-i18n="footer_privacy" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/modelos/lobo_liviano.stl" download data-i18n="footer_sample" class="hover:text-white transition-colors">Sample model</a>
+        <a href="mailto:enkastra3d@gmail.com" class="hover:text-white transition-colors">enkastra3d@gmail.com</a>
+        <span data-i18n="footer_copy">© 2026 Enkastra 3D. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CHECKOUT / LICENSE MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surfaceElev rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl hairline relative">
+      <button onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors" aria-label="Close">✕</button>
+
+      <div id="checkout-form-view">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="bg-white rounded-[8px] p-1 shrink-0">
+            <svg class="w-6 h-6 block" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(30 50 50)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M 47.4 6.08 A 44 44 0 1 0 47.4 93.92 L 47.4 64.5 L 55.8 67.8 L 57.6 54.2 L 47.4 56.2 L 47.4 49.5 L 38.8 47.5 L 40.6 33.8 L 47.4 36.8 L 47.4 6.08 Z M 37.5 24.8 A 27 27 0 0 0 37.5 75.2 L 37.5 24.8 Z" fill="#141A2E" />
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M 52.6 6.08 A 44 44 0 1 1 52.6 93.92 L 52.6 69.5 L 61.2 66.2 L 59.4 52.5 L 52.6 54.5 L 52.6 47.8 L 42.4 45.8 L 44.2 32.2 L 52.6 35.5 L 52.6 6.08 Z M 62.5 24.8 A 27 27 0 0 1 62.5 75.2 L 62.5 24.8 Z" fill="#209D8B" />
+              </g>
+            </svg>
+          </div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-orangeEng" data-i18n="modal_eyebrow">Get Enkastra</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl text-white mt-1">
+          Enkastra <span id="modal-plan-name">Pro</span> — <span id="modal-plan-price" class="text-orangeEng">$59</span>
+        </h3>
+        <p id="modal-desc" class="text-sm text-zinc-400 mt-1.5 mb-5"></p>
+
+        <form onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+          <div>
+            <label data-i18n="modal_os_label" class="block text-xs font-semibold text-zinc-300 mb-2">Operating System</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="os" value="windows" checked onchange="pintarCompra()" class="peer sr-only" />
+                <div class="p-3 rounded-xl hairline bg-surface peer-checked:border-orangeEng peer-checked:bg-orangeEng/10 text-center text-xs font-mono font-semibold text-white transition-all">
+                  Windows 10/11<br><span class="text-[10px] text-zinc-400" data-i18n="modal_exe">.exe (64-bit)</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="os" value="linux" onchange="pintarCompra()" class="peer sr-only" />
+                <div class="p-3 rounded-xl hairline bg-surface peer-checked:border-orangeEng peer-checked:bg-orangeEng/10 text-center text-xs font-mono font-semibold text-white transition-all">
+                  Ubuntu / Debian<br><span class="text-[10px] text-zinc-400" data-i18n="modal_deb">.deb package</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <a id="modal-store" href="#" target="_blank" rel="noopener" data-i18n="modal_store" class="block w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white text-center font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
+            Get it from Microsoft Store
+          </a>
+          <div id="modal-pago" class="space-y-4">
+            <div>
+              <label for="modal-nombre" data-i18n="modal_nombre_label" class="block text-xs font-semibold text-zinc-300 mb-2">Name for the license</label>
+              <input id="modal-nombre" type="text" maxlength="80" autocomplete="name" required class="w-full px-3.5 py-3 rounded-xl hairline bg-surface text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orangeEng" />
+            </div>
+            <div>
+              <label for="modal-correo" data-i18n="modal_correo_label" class="block text-xs font-semibold text-zinc-300 mb-2">E-mail to send the license to</label>
+              <input id="modal-correo" type="email" maxlength="120" autocomplete="email" required class="w-full px-3.5 py-3 rounded-xl hairline bg-surface text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orangeEng" />
+            </div>
+            <button type="submit" id="modal-pagar" data-i18n="modal_pagar" class="w-full py-3.5 rounded-xl bg-orangeEng hover:bg-orangeGlow text-white font-semibold text-sm shadow-[0_0_20px_rgba(32,157,139,0.35)] transition-all">
+              Continue to payment
+            </button>
+            <p id="modal-error" class="hidden text-xs text-red-400"></p>
+            <p id="modal-aviso-windows" data-i18n="modal_aviso_windows" class="hidden text-[11px] leading-relaxed text-amber-300/90 hairline rounded-lg p-2.5">The Windows installer is not signed yet.</p>
+            <p data-i18n="modal_legal" class="text-[11px] leading-relaxed text-zinc-500">Payment is processed by Paddle, our reseller. Taxes are added at checkout.</p>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" class="hidden text-center py-4">
+        <div class="w-12 h-12 rounded-full bg-validGreen/15 text-validGreen flex items-center justify-center mx-auto mb-4 text-xl font-bold">✓</div>
+        <h3 data-i18n="modal_success_title" class="font-display font-bold text-xl text-white mb-2">Payment received</h3>
+        <p id="modal-success-msg" class="text-sm text-zinc-400 mb-6"></p>
+        <button onclick="closeCheckout()" data-i18n="modal_close" class="px-6 py-2.5 rounded-xl bg-orangeEng text-white text-sm font-semibold hover:bg-orangeGlow transition-colors">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: BILINGUAL ENGINE & INTERACTIVITY ==================== -->
+  <script>
+    let currentLang = 'en';
+    let activeStepIndex = 0;
+    let activeConnectorKey = 'dowel';
+    let currentTolerance = '0.3';
+
+    const i18n = {
+      en: {
+        pill_win: 'Windows 10/11 (64-bit)',
+        pill_orca: 'Works with OrcaSlicer',
+        chk_closed: '✓ closed',
+        chk_clean: '✓ clean',
+        bento_2_foot: 'Repaired on open · Every exported part re-checked',
+        bento_3_foot: 'Reinforce joints: ON',
+        bento_5_foot: 'Seams move to the narrowest point',
+        bento_6_foot: 'Detects every crossing · Uncheck where not to cut',
+        tol_tight: '0.1 mm (Tight)',
+        tol_default: '0.3 mm (Default)',
+        tol_loose: '0.5 mm (Loose)',
+        case1_stat2_val: '1 piece',
+        modal_exe: '.exe (64-bit)',
+        modal_deb: '.deb package',
+        nav_features: 'Features',
+        nav_workflow: 'Workflow',
+        nav_connectors: 'Connectors',
+        nav_examples: 'Examples',
+        nav_pricing: 'Pricing',
+        nav_faq: 'FAQ',
+        nav_cta: 'Get Enkastra',
+        hero_badge: 'Windows & Linux · Your models stay on your PC',
+        hero_title: 'Split any large 3D model to fit your printer. Clean cuts, perfect joints.',
+        hero_subtitle: 'Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs broken meshes with its own repair engine, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.',
+        hero_cta_primary: 'Get Enkastra — One-Time License',
+        hero_cta_secondary: 'See 6-Step Workflow',
+        mockup_mode_grid: 'Auto-Grid',
+        mockup_mode_planar: 'Planar Cut',
+        mockup_explode: 'Explode (E)',
+        mockup_assemble: 'Assemble (R)',
+        mockup_steps_label: '6-Step Pipeline',
+        step1_short: 'Model & Size',
+        step2_short: 'Hollowing',
+        step3_short: 'Printer Bed',
+        step4_short: 'Cuts (Auto-Grid)',
+        step5_short: 'Connectors',
+        step6_short: 'Export',
+        mockup_hint: 'Exploded view · Head kept in one piece with Keep Zone Intact',
+        mockup_img_alt: 'Wolf sculpture split by Enkastra into 14 printable parts, shown exploded',
+        mockup_pieces: 'pieces',
+        mockup_status_fit: 'All fit',
+        bento_1_title: 'Private: it runs on your PC',
+        bento_1_desc: 'Runs on your own PC, Windows or Linux. No cloud uploads, no file size limits, no monthly subscription. Your 3D files never leave your PC. It only goes online to activate your license.',
+        bento_2_title: 'Built-in Mesh Repair Engine',
+        bento_2_desc: 'Broken sculpts ruin boolean cuts. On import, Enkastra automatically removes degenerate triangles, fixes inverted normals, closes open edges, and eliminates self-intersections. If a mesh is too damaged, it rebuilds the surface from its volume, so cuts come out clean.',
+        bento_3_title: 'Smart Hollowing + Reinforced Joints',
+        bento_3_desc: 'Save kilograms of filament by hollowing large models with custom wall thickness. Enkastra keeps solid material along every cut so the connectors have something firm to grip.',
+        bento_4_title: 'OrcaSlicer Sync & Assembly Report',
+        bento_4_desc: 'Picks up your OrcaSlicer printers, opens the exported parts in one click, and creates a printable assembly guide: which part goes with which, and which face goes down on the bed.',
+        bento_5_title: 'Keep Zone Intact & Snap to Neck',
+        bento_5_desc: 'Click a head or a face to keep it in one piece. "Snap to Neck" slides the cut plane to the nearest narrow point, where the seam barely shows.',
+        bento_6_title: 'Selective Zone Exclusion',
+        bento_6_desc: 'When a cut plane crosses the model in several places, like a waist cut that also hits the hands, just uncheck the hands and only the torso gets cut.',
+        workflow_eyebrow: '6-Step Guided Pipeline',
+        workflow_title: 'From giant model to printable parts in six steps.',
+        workflow_subtitle: 'Work through the numbered steps from top to bottom. At each one, Enkastra checks the mesh and tells you right away if a part won’t fit your bed.',
+        conn_eyebrow: 'Precision Joint Engineering',
+        conn_title: 'Connectors that actually fit.',
+        conn_subtitle: 'Choose how the parts join, adjust the clearance in 0.1 mm steps, and check every joint before you export.',
+        tol_label: 'Try the clearance',
+        cases_eyebrow: 'Tested on Real Models',
+        cases_title: 'Built for complex real-world geometry.',
+        case1_title: '1-Meter Wolf Sculpture',
+        case1_desc: 'Using "Keep Zone Intact", the entire wolf head is preserved in a single seamless 289 × 290 × 319 mm piece. Then Auto-Grid slices only the remaining body into 14 total parts—every piece passing closed-manifold validation.',
+        case1_stat1: 'Total Parts',
+        case1_stat2: 'Intact Head',
+        case1_stat3: 'All Fit',
+        case2_tag: 'Selective Zone Exclusion',
+        case2_title: '439 mm Standing Figure',
+        case2_desc: 'A standing figure with its arms at its sides: a waist cut would also slice through both hands. Enkastra finds the 3 zones the plane crosses, you uncheck the hands, and you get 4 clean parts with no stray slivers.',
+        case2_stat1: 'Clean Parts',
+        case2_stat2: 'Stray Slivers',
+        case2_stat3: 'Hands Left Uncut',
+        pricing_eyebrow: 'One-Time License · No Subscriptions',
+        pricing_title: 'Pay once. Print big forever.',
+        pricing_subtitle: 'Installer for Windows 10/11 (.exe) and Ubuntu/Debian Linux (.deb). Activate it once; after that it needs no internet.',
+        plan_pro_sub: 'For one person: hobby or selling your prints',
+        plan_popular: 'Recommended',
+        pricing_onetime: 'USD one-time',
+        feat_offline: 'App for Windows (.exe) & Linux (.deb)',
+        feat_connectors: 'Every connector type + clearance control',
+        feat_slicing: 'Auto-Grid, Planar & Selective Zone slicing',
+        feat_orca: '1-click Open in OrcaSlicer & assembly reports',
+        feat_commercial: 'Personal and commercial use',
+        feat_2devices: 'Activate it on up to 2 PCs, and move it to another whenever you need',
+        feat_everything_pro: 'Everything in Pro',
+        btn_buy: 'Buy License',
+        plan_taller_name: 'Workshop',
+        plan_taller_sub: 'For print farms, studios and teams',
+        feat_nolimit: 'Export with no limit on the number of parts',
+        feat_noexpiry: 'One payment: the license never expires',
+        feat_4licenses: '4 licenses, each for up to 2 PCs (8 PCs in total)',
+        footer_terms: 'Terms',
+        footer_refunds: 'Refunds',
+        footer_privacy: 'Privacy',
+        footer_sample: 'Sample model',
+        sample_text: 'No model at hand?',
+        sample_link: 'Download the sample wolf (STL, 3.2 MB)',
+        faq_eyebrow: 'Technical FAQ',
+        faq_title: 'Frequently asked questions',
+        footer_lang: 'Cambiar a Español',
+        footer_copy: '© 2026 Enkastra 3D. All rights reserved.',
+        modal_eyebrow: 'Get Enkastra',
+        modal_desc_store: 'On Windows the simplest way is Microsoft Store: it installs complete, with no license key to activate, and updates itself.',
+        modal_desc_pago: 'One-time payment. Your license key arrives by e-mail, together with the download link.',
+        modal_desc_taller: 'Four licenses, each for up to 2 PCs. One-time payment. The license keys arrive by e-mail.',
+        modal_os_label: 'Operating System',
+        modal_store: 'Get it from Microsoft Store',
+        modal_aviso_windows: 'The Windows installer is not signed yet: Windows shows a warning when you open it. Click "More info" and then "Run anyway".',
+        modal_nombre_label: 'Name for the license',
+        modal_correo_label: 'E-mail to send the license to',
+        modal_pagar: 'Continue to payment',
+        modal_legal: 'Payment is processed by Paddle, our reseller. Taxes are added at checkout. 14-day refund.',
+        modal_error: 'The payment window could not be opened. Check your connection, or write to enkastra3d@gmail.com.',
+        modal_success_title: 'Payment received',
+        modal_success_msg: 'Thank you! Your license is on its way to the e-mail you entered. If it has not arrived within an hour (check the spam folder), write to enkastra3d@gmail.com.',
+        modal_close: 'Done',
+      },
+      es: {
+        pill_win: 'Windows 10/11 (64 bits)',
+        pill_orca: 'Compatible con OrcaSlicer',
+        chk_closed: '✓ cerrada',
+        chk_clean: '✓ limpia',
+        bento_2_foot: 'Repara al abrir · Controla cada pieza exportada',
+        bento_3_foot: 'Reforzar las uniones: activado',
+        bento_5_foot: 'La costura va al punto más angosto',
+        bento_6_foot: 'Detecta cada cruce · Destildás dónde no cortar',
+        tol_tight: '0,1 mm (justo)',
+        tol_default: '0,3 mm (de fábrica)',
+        tol_loose: '0,5 mm (holgado)',
+        case1_stat2_val: '1 pieza',
+        modal_exe: '.exe (64 bits)',
+        modal_deb: 'paquete .deb',
+        nav_features: 'Funciones',
+        nav_workflow: 'Cómo funciona',
+        nav_connectors: 'Conectores',
+        nav_examples: 'Casos Reales',
+        nav_pricing: 'Precios',
+        nav_faq: 'Preguntas',
+        nav_cta: 'Comprar Enkastra',
+        hero_badge: 'Windows y Linux · Tus modelos no salen de tu PC',
+        hero_title: 'Cortá cualquier modelo 3D grande para que entre en tu impresora. Cortes limpios, encastres perfectos.',
+        hero_subtitle: 'Abrí modelos grandes en STL, 3MF, OBJ o PLY. Enkastra repara la malla con su motor propio, la corta en piezas que entran en tu cama, agrega conectores de precisión, graba el número de cada pieza y exporta todo listo para laminar con un clic.',
+        hero_cta_primary: 'Comprar Enkastra — pago único',
+        hero_cta_secondary: 'Ver los 6 pasos',
+        mockup_mode_grid: 'Grilla Auto',
+        mockup_mode_planar: 'Corte Planar',
+        mockup_explode: 'Separar (E)',
+        mockup_assemble: 'Juntar (R)',
+        mockup_steps_label: 'Los 6 pasos',
+        step1_short: 'Modelo y tamaño',
+        step2_short: 'Vaciado',
+        step3_short: 'Impresora',
+        step4_short: 'Cortes (grilla)',
+        step5_short: 'Conectores',
+        step6_short: 'Exportar',
+        mockup_hint: 'Piezas separadas · Cabeza entera con "Dejar una zona entera"',
+        mockup_img_alt: 'Escultura de lobo cortada por Enkastra en 14 piezas imprimibles, vista explotada',
+        mockup_pieces: 'piezas',
+        mockup_status_fit: 'Todas entran',
+        bento_1_title: 'Privado: trabaja en tu PC',
+        bento_1_desc: 'Funciona en tu PC, con Windows o Linux. No sube nada a la nube, no limita el tamaño de los archivos y no tiene suscripción mensual. Tus modelos 3D nunca salen de tu PC. Solo se conecta a internet para activar la licencia.',
+        bento_2_title: 'Motor de reparación propio',
+        bento_2_desc: 'Las mallas rotas arruinan los cortes. Al abrir el modelo, Enkastra quita triángulos degenerados, da vuelta las normales invertidas, tapa agujeros y saca las autointersecciones. Si la malla está muy dañada, rehace la superficie a partir del volumen.',
+        bento_3_title: 'Vaciado con uniones reforzadas',
+        bento_3_desc: 'Ahorrá kilos de filamento dejando huecos los modelos gigantes, con el espesor de pared que elijas. Enkastra deja material macizo junto a cada corte para que los conectores agarren firme.',
+        bento_4_title: 'OrcaSlicer e informe de armado',
+        bento_4_desc: 'Trae tus impresoras de OrcaSlicer, abre las piezas exportadas con un clic y arma un informe para imprimir: qué pieza va con cuál y sobre qué cara apoyarla en la cama.',
+        bento_5_title: 'Dejar una zona entera y Llevar al cuello',
+        bento_5_desc: 'Hacé clic en la cabeza o la cara y queda en una sola pieza. Con "Llevar al cuello", el plano se corre al estrechamiento más cercano y la costura casi no se nota.',
+        bento_6_title: 'No cortar en una zona',
+        bento_6_desc: 'Cuando un plano cruza la pieza en varios lugares, como un corte en la cintura que también agarra las manos, destildás las manos y se corta solo el torso.',
+        workflow_eyebrow: 'Seis pasos guiados',
+        workflow_title: 'De modelo gigante a piezas imprimibles en seis pasos simples.',
+        workflow_subtitle: 'Seguí los pasos numerados de arriba abajo. En cada uno, Enkastra revisa la malla y te avisa al instante si alguna pieza no entra en la cama.',
+        conn_eyebrow: 'Uniones de precisión',
+        conn_title: 'Conectores que encastran de verdad.',
+        conn_subtitle: 'Elegí cómo se unen las piezas, ajustá la holgura de a 0,1 mm y revisá todas las uniones antes de exportar.',
+        tol_label: 'Probá la holgura',
+        cases_eyebrow: 'Probado con modelos reales',
+        cases_title: 'Pensado para modelos reales y complicados.',
+        case1_title: 'Escultura de lobo de 1 metro',
+        case1_desc: 'Con "Dejar una zona entera", toda la cabeza del lobo sale en una sola pieza de 289 × 290 × 319 mm. Después la grilla automática corta el resto del cuerpo: 14 piezas en total, todas cerradas y manifold.',
+        case1_stat1: 'Piezas en total',
+        case1_stat2: 'Cabeza entera',
+        case1_stat3: 'Todas entran',
+        case2_tag: 'No cortar en una zona',
+        case2_title: 'Muñeco de 439 mm',
+        case2_desc: 'Un muñeco parado con los brazos al costado: un corte en la cintura atravesaría también las manos. Enkastra encuentra las 3 zonas que cruza el plano, destildás las manos y salen 4 piezas limpias, sin restos sueltos.',
+        case2_stat1: 'Piezas limpias',
+        case2_stat2: 'Restos sueltos',
+        case2_stat3: 'Manos sin cortar',
+        pricing_eyebrow: 'Pago único · Sin suscripciones',
+        pricing_title: 'Pagás una vez, imprimís grande para siempre.',
+        pricing_subtitle: 'Instalador para Windows 10/11 (.exe) y Ubuntu/Debian (.deb). Se activa una vez y después no necesita internet.',
+        plan_pro_sub: 'Para una persona: hobby o venta de impresiones',
+        plan_popular: 'Recomendada',
+        pricing_onetime: 'USD pago único',
+        feat_offline: 'Programa para Windows (.exe) y Linux (.deb)',
+        feat_connectors: 'Todos los tipos de conector + control de holgura',
+        feat_slicing: 'Grilla automática, cortes planares y "No cortar en una zona"',
+        feat_orca: 'Abrir en OrcaSlicer con un clic e informe de armado',
+        feat_commercial: 'Uso personal y comercial',
+        feat_2devices: 'Se activa en hasta 2 PC y la podés pasar a otra cuando quieras',
+        feat_everything_pro: 'Todo lo de Pro',
+        btn_buy: 'Comprar licencia',
+        plan_taller_name: 'Taller',
+        plan_taller_sub: 'Para granjas de impresión, estudios y equipos',
+        feat_nolimit: 'Exporta sin límite de piezas',
+        feat_noexpiry: 'Un solo pago: la licencia no vence',
+        feat_4licenses: '4 licencias, cada una para hasta 2 PC (8 PC en total)',
+        footer_terms: 'Términos',
+        footer_refunds: 'Reembolsos',
+        footer_privacy: 'Privacidad',
+        footer_sample: 'Modelo de ejemplo',
+        sample_text: '¿No tenés un modelo a mano?',
+        sample_link: 'Bajá el lobo de ejemplo (STL, 3,2 MB)',
+        faq_eyebrow: 'Preguntas técnicas',
+        faq_title: 'Preguntas frecuentes',
+        footer_lang: 'Switch to English',
+        footer_copy: '© 2026 Enkastra 3D. Todos los derechos reservados.',
+        modal_eyebrow: 'Comprar Enkastra',
+        modal_desc_store: 'En Windows lo más simple es Microsoft Store: se instala completo, sin clave de licencia que activar, y se actualiza solo.',
+        modal_desc_pago: 'Pago único. La clave de licencia te llega por correo, junto con el enlace de descarga.',
+        modal_desc_taller: 'Cuatro licencias, cada una para hasta 2 PC. Pago único. Las claves de licencia te llegan por correo.',
+        modal_os_label: 'Sistema operativo',
+        modal_store: 'Conseguilo en Microsoft Store',
+        modal_aviso_windows: 'El instalador de Windows todavía no está firmado: Windows muestra un aviso al abrirlo. Tocá "Más información" y después "Ejecutar de todas formas".',
+        modal_nombre_label: 'Nombre para la licencia',
+        modal_correo_label: 'Correo al que mandamos la licencia',
+        modal_pagar: 'Ir al pago',
+        modal_legal: 'El pago lo procesa Paddle, nuestro revendedor. Los impuestos se suman al pagar. Devolución dentro de los 14 días.',
+        modal_error: 'No se pudo abrir la ventana de pago. Revisá tu conexión o escribinos a enkastra3d@gmail.com.',
+        modal_success_title: 'Pago recibido',
+        modal_success_msg: '¡Gracias! La licencia ya está en camino al correo que escribiste. Si en una hora no la recibiste (mirá también el correo no deseado), escribinos a enkastra3d@gmail.com.',
+        modal_close: 'Listo',
+      }
+    };
+
+    const workflowSteps = [
+      {
+        num: '01',
+        badge: { en: 'Auto-Repair', es: 'Reparación automática' },
+        en: {
+          title: 'Model & Size',
+          short: 'Units, final size & mesh repair',
+          desc: 'Open an STL, 3MF, OBJ or PLY file. Enkastra shows how big it would be in each unit (mm, cm, m or inches), scales it to the final size without distorting it, and repairs the mesh so you end up with a closed, manifold solid.',
+          bullets: ['Final size by X, Y or Z, or by percentage', 'Removes degenerate & duplicate triangles', 'Green status badges: closed · manifold · clean']
+        },
+        es: {
+          title: 'Modelo y tamaño',
+          short: 'Unidades, medida final y reparación de la malla',
+          desc: 'Abrí un archivo STL, 3MF, OBJ o PLY. Enkastra te muestra cuánto mediría en cada unidad (mm, cm, m o pulgadas), lo lleva a la medida final sin deformarlo y repara la malla para que quede un sólido cerrado.',
+          bullets: ['Medida final en X, Y o Z, o en porcentaje', 'Quita triángulos degenerados y autointersecciones', 'Indicadores verdes: cerrada · manifold · limpia']
+        }
+      },
+      {
+        num: '02',
+        badge: { en: 'Wall: 3.0 mm · Reinforced', es: 'Pared: 3 mm · Uniones reforzadas' },
+        en: {
+          title: 'Smart Hollowing',
+          short: 'Save filament + reinforce cut seams',
+          desc: 'Hollow massive sculptures with custom wall thickness (default 3 mm). Keep "Reinforce Joints" enabled so Enkastra leaves solid material right around every cut plane for strong connectors.',
+          bullets: ['Custom wall thickness in millimeters', 'Auto-solidifies thin features below 2× wall', 'Solid reinforcement along every cut face']
+        },
+        es: {
+          title: 'Vaciado',
+          short: 'Ahorrá material y reforzá uniones',
+          desc: 'Dejá hueco el modelo con el espesor de pared que elijas (viene en 3 mm). Con "Reforzar las uniones", queda material macizo al lado de cada corte para que los conectores agarren firme.',
+          bullets: ['Espesor de pared configurable en milímetros', 'Las partes finas quedan macizas solas', 'Refuerzo sólido junto a cada plano de corte']
+        }
+      },
+      {
+        num: '03',
+        badge: { en: 'Usable: 290×290×325 mm', es: 'Espacio útil: 290×290×325 mm' },
+        en: {
+          title: 'Printer Bed',
+          short: 'Built-in presets + OrcaSlicer sync',
+          desc: 'Pick from built-in Creality Ender and Bambu Lab profiles, auto-import your custom printers directly from OrcaSlicer, or enter custom X/Y/Z dimensions with a safety edge margin.',
+          bullets: ['Auto-imports installed OrcaSlicer printers', 'Calculates usable build volume automatically', 'Live status bar flags oversized parts immediately']
+        },
+        es: {
+          title: 'Impresora',
+          short: 'Impresoras incluidas y las de tu OrcaSlicer',
+          desc: 'Elegí una Creality o una Bambu Lab de la lista, usá las impresoras que ya tenés en OrcaSlicer o cargá a mano las medidas de la cama. Enkastra descuenta un margen de seguridad en los bordes.',
+          bullets: ['Aparecen solas las impresoras de tu OrcaSlicer', 'Calcula el espacio útil descontando el margen', 'La barra de estado avisa qué piezas no entran']
+        }
+      },
+      {
+        num: '04',
+        badge: { en: 'Modular + Planar · ±60°', es: 'Modular + Planar · ±60°' },
+        en: {
+          title: 'Modular & Planar Cuts',
+          short: 'Auto-Grid, Keep Zone Intact & Selective Zones',
+          desc: 'Auto-Grid looks for the fewest parts, and any plane can be moved or tilted up to 60°. Add "Keep Zone Intact", "Snap to Neck" and Selective Zone Exclusion so faces and hands stay whole.',
+          bullets: ['Auto-Grid skips parts that already fit your bed', 'Keep Zone Intact & Snap to Neck', 'Uncheck individual zones to avoid slicing limbs']
+        },
+        es: {
+          title: 'Cortes: Modular y Planar',
+          short: 'Grilla automática, Dejar una zona entera y No cortar en una zona',
+          desc: 'La grilla automática busca la menor cantidad de piezas, y cada plano se puede mover o inclinar hasta 60°. Sumale "Dejar una zona entera", "Llevar al cuello" y "No cortar en una zona" para no partir caras ni manos.',
+          bullets: ['La grilla automática no sigue cortando lo que ya entra', '"Dejar una zona entera" y "Llevar al cuello"', 'Destildás zonas para cortar la cintura sin tocar los brazos']
+        }
+      },
+      {
+        num: '05',
+        badge: { en: 'Clearance: 0.3 mm · Checked', es: 'Holgura: 0,3 mm · Revisada' },
+        en: {
+          title: 'Smart Connectors',
+          short: 'Engraved numbers + joint review',
+          desc: 'Choose from 5 joint types, tune clearance (0.3 mm default), and auto-engrave piece numbers on hidden cut faces. Use “Review joints before export” to catch tight unions and thin walls.',
+          bullets: ['Auto-engraved part numbers hidden inside joints', 'Flags tight joints in red & thin walls in orange', 'Tells you which connector size fits when space is short']
+        },
+        es: {
+          title: 'Conectores inteligentes',
+          short: 'Números grabados y revisión de uniones',
+          desc: 'Elegí entre 5 tipos de unión y ajustá la holgura (viene en 0,3 mm). Cada pieza lleva su número grabado en una cara oculta. Con "Revisar las uniones antes de exportar" ves en rojo dónde no entra el conector y en naranja las láminas finas.',
+          bullets: ['Número de pieza grabado en caras ocultas', 'Uniones sin lugar en rojo, láminas finas en naranja', 'Te dice qué tamaño de conector entra si falta lugar']
+        }
+      },
+      {
+        num: '06',
+        badge: { en: '1-Click OrcaSlicer', es: 'OrcaSlicer en un clic' },
+        en: {
+          title: 'One-Click Export',
+          short: 'Numbered files, spares, report & OrcaSlicer',
+          desc: 'Saves the numbered parts (P01, P02…), the flat-sided dowels with spares, the assembled model (ensamblado.3mf) and the assembly report. Then click "Open in OrcaSlicer" and start slicing.',
+          bullets: ['Exports STL, 3MF, OBJ, or PLY + tarugos.stl with spares', 'Generates printable HTML assembly & orientation guide', '1-Click "Open in OrcaSlicer" right from Enkastra']
+        },
+        es: {
+          title: 'Exportación en un clic',
+          short: 'Piezas numeradas, repuestos, informe y OrcaSlicer',
+          desc: 'Se guardan las piezas numeradas (P01, P02…), los tarugos con cara plana y sus repuestos, el modelo armado (ensamblado.3mf) y el informe de armado. Después abrís todo en OrcaSlicer con un clic.',
+          bullets: ['Exporta STL, 3MF, OBJ o PLY + tarugos.stl con repuestos', 'Informe con piezas, medidas y uniones', 'Botón "Abrir en OrcaSlicer" al terminar']
+        }
+      }
+    ];
+
+    const connectorsData = {
+      dowel: {
+        en: {
+          tab: 'Dowel',
+          title: 'Dowel',
+          desc: 'Both parts get a hole, and the dowels go in a separate file, with spares. They have a flat side so they print lying down, which makes them stronger.',
+          specs: ['Default: 5 mm Ø × 10 mm depth/side', 'Flat-face printable dowels + automatic spares', 'Best for: Large sculptures & fast assembly']
+        },
+        es: {
+          tab: 'Tarugo',
+          title: 'Tarugo',
+          desc: 'Las dos piezas llevan un agujero y los tarugos van en un archivo aparte, con repuestos. Tienen una cara plana para imprimirlos acostados, que es como salen más resistentes.',
+          specs: ['De fábrica: 5 mm Ø × 10 mm por lado', 'Tarugos con cara plana + repuestos automáticos', 'Ideal para: Esculturas grandes y armado rápido']
+        },
+        svg: `<svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="28" width="85" height="96" rx="6" fill="#18181B" stroke="#52525B" stroke-width="1.8"/>
+          <rect x="65" y="62" width="40" height="28" fill="#09090B" stroke="#209D8B" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="155" y="28" width="85" height="96" rx="6" fill="#18181B" stroke="#52525B" stroke-width="1.8"/>
+          <rect x="155" y="62" width="40" height="28" fill="#09090B" stroke="#209D8B" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="92" y="66" width="76" height="20" rx="4" fill="#209D8B" stroke="#7FD8C9" stroke-width="1.8"/>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Flat-sided printable dowel + spares" data-es="Tarugo con cara plana + repuestos">Flat-sided printable dowel + spares</text>
+        </svg>`
+      },
+      pin: {
+        en: {
+          tab: 'Pin / Peg',
+          title: 'Pin / Peg',
+          desc: 'One part gets the pin and the other the matching hole, so there are no loose pieces to lose. The pin can be tapered for easier insertion and comes in several shapes.',
+          specs: ['Optional conical taper for easy insertion', 'Shapes: circle, D, triangle, square, pentagon, hexagon, octagon', 'Best for: Kits with zero loose hardware']
+        },
+        es: {
+          tab: 'Espiga',
+          title: 'Espiga',
+          desc: 'Una pieza lleva el macho y la otra el agujero: no hay piezas sueltas que perder. Puede ser cónica para que entre más fácil, y tiene varias formas.',
+          specs: ['Opción de espiga cónica (entra más fácil)', 'Formas: círculo, D, triángulo, cuadrado, pentágono, hexágono y octógono', 'Ideal para: Armados sin piezas sueltas']
+        },
+        svg: `<svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 28 H105 V62 L145 67 V85 L105 90 V124 H20 Z" fill="#209D8B" fill-opacity="0.22" stroke="#209D8B" stroke-width="1.8"/>
+          <path d="M160 28 H240 V124 H160 V91 L195 86 V66 L160 61 Z" fill="#18181B" stroke="#71717A" stroke-width="1.8"/>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Integrated conical male/female pin" data-es="Espiga cónica integrada, macho y hembra">Integrated conical male/female pin</text>
+        </svg>`
+      },
+      dovetail: {
+        en: {
+          tab: 'Dovetail',
+          title: 'Dovetail',
+          desc: 'Vertical cuts get dovetails: the parts slide together from the top and lock sideways. Horizontal or steep cuts get dowels instead.',
+          specs: ['Neck width: 1.6 × connector size', 'Mechanical lateral lock', 'Best for: Heavy sculptures & structural joints']
+        },
+        es: {
+          tab: 'Encastre',
+          title: 'Encastre (cola de milano)',
+          desc: 'En los cortes verticales van colas de milano: las piezas se arman deslizando de arriba abajo y quedan trabadas de costado. En los cortes horizontales o muy inclinados van tarugos.',
+          specs: ['Ancho del cuello: 1,6 × el tamaño del conector', 'Traba mecánica lateral', 'Ideal para: Esculturas pesadas y uniones firmes']
+        },
+        svg: `<svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 28 H110 V58 L145 46 V106 L110 94 V124 H25 Z" fill="#209D8B" fill-opacity="0.25" stroke="#209D8B" stroke-width="1.8"/>
+          <path d="M160 28 H235 V124 H160 V96 L192 108 V44 L160 56 Z" fill="#18181B" stroke="#71717A" stroke-width="1.8"/>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Sliding vertical dovetail lock" data-es="Cola de milano que traba deslizando">Sliding vertical dovetail lock</text>
+        </svg>`
+      },
+      socket: {
+        en: {
+          tab: 'Socket / Plug',
+          title: 'Socket / Plug',
+          desc: 'Self-centering contoured plug on the smaller part and recessed cavity with a hidden seam lip on the larger part. Zero rotation, clean alignment, hidden glue line.',
+          specs: ['Auto-places cavity on larger part', 'Prevents twisting & hides glue seam', 'Best for: Limbs, torsos & cosplay armor']
+        },
+        es: {
+          tab: 'Encaje',
+          title: 'Encaje (tapón y borde)',
+          desc: 'La pieza más chica lleva un tapón con la forma de la cara de corte y la más grande, el hueco con su borde. Se centran solas, no giran y esconden la junta.',
+          specs: ['El hueco va automáticamente en la pieza mayor', 'Evita giros y oculta la línea de pegado', 'Ideal para: Brazos, piernas, torsos y cosplay']
+        },
+        svg: `<svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 32 H105 V48 H135 V104 H105 V120 H25 Z" fill="#209D8B" fill-opacity="0.25" stroke="#209D8B" stroke-width="1.8"/>
+          <path d="M155 32 H235 V120 H155 V106 H188 V46 H155 Z" fill="#18181B" stroke="#71717A" stroke-width="1.8"/>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Self-centering hidden seam lip" data-es="Tapón que se centra y oculta la junta">Self-centering hidden seam lip</text>
+        </svg>`
+      },
+      none: {
+        en: {
+          tab: 'None',
+          title: 'Flush Cut',
+          desc: 'Clean, closed manifold flat faces with no mechanical connectors—ideal for direct butt-gluing, solvent welding, or ultra-thin shells.',
+          specs: ['Zero extra geometry on cut faces', 'Still includes part numbering & HTML report', 'Best for: Butt-gluing & thin shells']
+        },
+        es: {
+          tab: 'Ninguno',
+          title: 'Ninguno (corte liso)',
+          desc: 'Caras de corte completamente lisas y cerradas sin conectores mecánicos. Ideal para pegar a tope, soldar con solvente o piezas de paredes muy finas.',
+          specs: ['Sin geometría extra en las caras de corte', 'Mantiene numeración e informe HTML', 'Ideal para: Pegado a tope y paredes finas']
+        },
+        svg: `<svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="28" width="85" height="96" rx="6" fill="#209D8B" fill-opacity="0.2" stroke="#209D8B" stroke-width="1.8"/>
+          <rect x="145" y="28" width="85" height="96" rx="6" fill="#18181B" stroke="#71717A" stroke-width="1.8"/>
+          <line x1="130" y1="20" x2="130" y2="132" stroke="#209D8B" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Flush manifold faces for direct gluing" data-es="Caras lisas para pegar a tope">Flush manifold faces for direct gluing</text>
+        </svg>`
+      }
+    };
+
+    const faqData = [
+      {
+        en: { q: 'Does Enkastra need an internet connection?', a: 'Only to activate your license, once on each PC. After that it works with no connection. Your 3D models never leave your PC: all the work is done locally.' },
+        es: { q: '¿Enkastra necesita internet?', a: 'Solo para activar la licencia, una vez en cada PC. Después funciona sin conexión. Tus modelos 3D nunca salen de tu PC: todo el trabajo se hace ahí.' }
+      },
+      {
+        en: { q: 'What 3D file formats are supported?', a: 'Enkastra opens STL, 3MF, OBJ, PLY and OFF files and exports STL, 3MF, OBJ or PLY. You can also save your work-in-progress as a .c3d project file containing your model and all cut planes.' },
+        es: { q: '¿Qué formatos de archivo 3D soporta?', a: 'Abre STL, 3MF, OBJ, PLY y OFF, y exporta en STL, 3MF, OBJ o PLY. También podés guardar proyectos .c3d con el modelo y todos los cortes para seguir otro día.' }
+      },
+      {
+        en: { q: 'How do I tune connector tolerances for my printer?', a: 'Clearance defaults to 0.3 mm (added to the hole diameter). If joints feel too tight or too loose on your printer/filament, adjust the clearance in 0.1 mm steps and re-export.' },
+        es: { q: '¿Cómo ajusto la holgura de los conectores?', a: 'La holgura viene en 0,3 mm por defecto (se suma al diámetro del agujero). Si tus piezas salen muy justas o flojas, cambiala de a 0,1 mm y volvé a exportar.' }
+      },
+      {
+        en: { q: 'Does it integrate with OrcaSlicer?', a: 'Yes! Enkastra automatically detects your installed OrcaSlicer printer profiles and includes a 1-click "Open in OrcaSlicer" button right after exporting.' },
+        es: { q: '¿Se integra con OrcaSlicer?', a: 'Sí. Enkastra trae las impresoras que tenés cargadas en OrcaSlicer y, al terminar de exportar, tiene un botón "Abrir en OrcaSlicer".' }
+      },
+      {
+        en: { q: 'What are the system requirements?', a: 'Windows 10 or 11 (64-bit, .exe installer, no admin rights required) or Ubuntu 22.04+ / Debian-based Linux (.deb package). Installing on Linux needs internet to download libraries. It opens in its own window with Chrome, Chromium or Edge, or in your default browser otherwise.' },
+        es: { q: '¿Cuáles son los requisitos del sistema?', a: 'Windows 10 u 11 de 64 bits (instalador .exe, no pide permisos de administrador) o Ubuntu 22.04 o más nuevo y otras distribuciones basadas en Debian (paquete .deb; la instalación necesita internet para bajar librerías). Se abre en una ventana propia con Chrome, Chromium o Edge; si no hay ninguno, en tu navegador.' }
+      }
+    ];
+
+    // Interactive Tolerance Slider
+    function updateTolerance(val) {
+      currentTolerance = parseFloat(val).toFixed(1);
+      document.getElementById('tol-value').textContent = `${currentLang === 'es' ? currentTolerance.replace('.', ',') : currentTolerance} mm`;
+      const holeEl = document.getElementById('tol-hole');
+      const titleEl = document.getElementById('tol-fit-title');
+      const descEl = document.getElementById('tol-fit-desc');
+
+      const widthMap = { '0.1': 48, '0.2': 53, '0.3': 58, '0.4': 64, '0.5': 70 };
+      holeEl.style.width = `${widthMap[currentTolerance]}px`;
+
+      const labels = {
+        en: {
+          '0.1': ['Press Fit (0.1 mm)', 'For ultra-calibrated resin or high-precision printers.'],
+          '0.2': ['Snug Fit (0.2 mm)', 'Tight friction fit on well-tuned FDM printers.'],
+          '0.3': ['Standard FDM Fit (0.3 mm)', 'Default balance for Creality, Bambu Lab & Prusa.'],
+          '0.4': ['Easy Slide Fit (0.4 mm)', 'Recommended if joints feel tight or for thick glue.'],
+          '0.5': ['Loose Clearance (0.5 mm)', 'Extra room for large nozzles, filler or epoxy.']
+        },
+        es: {
+          '0.1': ['A presión (0,1 mm)', 'Para resina o FDM muy bien calibradas.'],
+          '0.2': ['Firme (0,2 mm)', 'Entra justo, por fricción, en FDM bien calibradas.'],
+          '0.3': ['Estándar FDM (0,3 mm)', 'Valor de fábrica ideal para Creality, Bambu y Prusa.'],
+          '0.4': ['Suelto (0,4 mm)', 'Recomendado si entra duro o usás pegamento espeso.'],
+          '0.5': ['Holgado (0,5 mm)', 'Lugar extra para picos grandes, masilla o epoxi.']
+        }
+      };
+      titleEl.textContent = labels[currentLang][currentTolerance][0];
+      descEl.textContent = labels[currentLang][currentTolerance][1];
+    }
+
+    // Render 6-Step Workflow
+    function renderWorkflow() {
+      const listEl = document.getElementById('workflow-steps-list');
+      const detailEl = document.getElementById('workflow-detail-card');
+
+      listEl.innerHTML = workflowSteps.map((step, idx) => {
+        const t = step[currentLang];
+        const active = idx === activeStepIndex;
+        return `
+          <button onclick="selectStep(${idx})" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 ${
+            active
+              ? 'bg-surfaceElev border border-orangeEng/60 shadow-[0_0_24px_rgba(32,157,139,0.12)]'
+              : 'bg-surface hairline hover:border-zinc-700'
+          }">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 ${
+              active ? 'bg-orangeEng text-white' : 'bg-zinc-800 text-zinc-400'
+            }">${step.num}</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">${t.title}</div>
+              <div class="text-xs mt-0.5 text-zinc-400">${t.short}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeStep = workflowSteps[activeStepIndex];
+      const td = activeStep[currentLang];
+      detailEl.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-6">
+            <span class="font-mono text-xs uppercase tracking-wider text-orangeEng">${currentLang === 'es' ? 'Paso' : 'Step'} ${activeStep.num} / 06</span>
+            <span class="px-3 py-1 rounded-lg bg-surfaceElev hairline font-mono text-xs text-zinc-200">${activeStep.badge[currentLang]}</span>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4">${td.title}</h3>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-7">${td.desc}</p>
+        </div>
+        <div class="space-y-3 pt-6 hairline-t">
+          ${td.bullets.map(b => `
+            <div class="flex items-center gap-3 text-sm text-zinc-200">
+              <span class="w-5 h-5 rounded-md bg-orangeEng/15 text-orangeEng flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>${b}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectStep(idx) {
+      activeStepIndex = idx;
+      renderWorkflow();
+    }
+
+    // Render Connectors
+    function renderConnectors() {
+      const tabsEl = document.getElementById('connector-tabs');
+      const svgBox = document.getElementById('connector-svg-box');
+      const infoBox = document.getElementById('connector-info-box');
+
+      tabsEl.innerHTML = Object.keys(connectorsData).map(key => {
+        const t = connectorsData[key][currentLang];
+        const active = key === activeConnectorKey;
+        return `
+          <button onclick="selectConnector('${key}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+            active
+              ? 'bg-orangeEng text-white shadow-[0_0_18px_rgba(32,157,139,0.35)]'
+              : 'bg-surfaceElev text-zinc-400 hairline hover:text-white hover:border-zinc-700'
+          }">
+            ${t.tab}
+          </button>
+        `;
+      }).join('');
+
+      const activeConn = connectorsData[activeConnectorKey];
+      const tc = activeConn[currentLang];
+      svgBox.innerHTML = activeConn.svg;
+      svgBox.querySelectorAll('[data-en]').forEach(t => { t.textContent = t.dataset[currentLang]; });
+      infoBox.innerHTML = `
+        <h3 class="font-display font-bold text-2xl text-white">${tc.title}</h3>
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">${tc.desc}</p>
+        <div class="space-y-2.5 pt-4 hairline-t font-mono text-xs text-zinc-300">
+          ${tc.specs.map(s => `<div class="flex items-center gap-2.5"><span class="text-orangeEng">▸</span><span>${s}</span></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function selectConnector(key) {
+      activeConnectorKey = key;
+      renderConnectors();
+    }
+
+    // Render FAQ
+    function renderFAQ() {
+      const faqEl = document.getElementById('faq-list');
+      faqEl.innerHTML = faqData.map((item, idx) => {
+        const t = item[currentLang];
+        return `
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(${idx})" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>${t.q}</span>
+              <span id="faq-icon-${idx}" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-${idx}" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              ${t.a}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFAQ(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // Checkout Modal
+    // Datos públicos del cobro. La clave de Paddle es la del navegador (client-side token): va a la vista.
+    const PAGO = {
+      entorno: 'sandbox',
+      token: 'test_853b1caea11bedd74eb36a03864',
+      store: 'https://apps.microsoft.com/detail/9MXHJ44FL77H',
+      planes: {
+        pro: { precio: '$59', paddle: 'pri_01ma09g4awz66edzc4y9tbwfgq' },
+        taller: { precio: '$149', paddle: 'pri_01ma09h61hp2dncykhfdaegzjp' }
+      }
+    };
+    let planElegido = 'pro';
+    let paddleListo = null;
+
+    function nombreDelPlan(plan) {
+      return plan === 'taller' ? i18n[currentLang].plan_taller_name : 'Pro';
+    }
+
+    function openCheckout(plan) {
+      planElegido = PAGO.planes[plan] ? plan : 'pro';
+      document.getElementById('modal-error').classList.add('hidden');
+      document.getElementById('checkout-form-view').classList.remove('hidden');
+      document.getElementById('checkout-success-view').classList.add('hidden');
+      pintarCompra();
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function sistemaElegido() {
+      return document.querySelector('input[name="os"]:checked').value;
+    }
+
+    // Windows + Pro: solo Microsoft Store (sin aviso de Windows). Linux y Taller: pago directo.
+    function pintarCompra() {
+      const textos = i18n[currentLang];
+      const porStore = planElegido === 'pro' && sistemaElegido() === 'windows';
+      document.getElementById('modal-plan-name').textContent = nombreDelPlan(planElegido);
+      document.getElementById('modal-plan-price').textContent = PAGO.planes[planElegido].precio;
+      document.getElementById('modal-desc').textContent =
+        planElegido === 'taller' ? textos.modal_desc_taller : (porStore ? textos.modal_desc_store : textos.modal_desc_pago);
+      document.getElementById('modal-store').href = PAGO.store;
+      document.getElementById('modal-store').classList.toggle('hidden', !porStore);
+      document.getElementById('modal-aviso-windows').classList.toggle('hidden', !(planElegido === 'taller' && sistemaElegido() === 'windows'));
+      document.getElementById('modal-pago').classList.toggle('hidden', porStore);
+      document.getElementById('modal-nombre').required = !porStore;
+      document.getElementById('modal-correo').required = !porStore;
+    }
+
+    // La ventana de pago de Paddle se carga recién cuando alguien va a pagar.
+    function cargarPaddle() {
+      if (paddleListo) return paddleListo;
+      paddleListo = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        s.onload = () => {
+          try {
+            if (PAGO.entorno === 'sandbox') Paddle.Environment.set('sandbox');
+            Paddle.Initialize({
+              token: PAGO.token,
+              eventCallback: (e) => { if (e && e.name === 'checkout.completed') compraHecha(); }
+            });
+            resolve();
+          } catch (err) { reject(err); }
+        };
+        s.onerror = () => { paddleListo = null; reject(new Error('paddle')); };
+        document.head.appendChild(s);
+      });
+      return paddleListo;
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('modal-nombre').value.trim().slice(0, 80);
+      const correo = document.getElementById('modal-correo').value.trim().slice(0, 120);
+      if (!nombre || !/^[^@\s<>"',;:\\]+@[^@\s<>"',;:\\]+\.[^@\s<>"',;:\\]+$/.test(correo)) return;
+      const aviso = document.getElementById('modal-error');
+      aviso.classList.add('hidden');
+      cargarPaddle().then(() => {
+        Paddle.Checkout.open({
+          items: [{ priceId: PAGO.planes[planElegido].paddle, quantity: 1 }],
+          customer: { email: correo },
+          customData: { nombre: nombre, correo: correo, sistema: sistemaElegido(), plan: planElegido, idioma: currentLang },
+          settings: { displayMode: 'overlay', theme: 'dark', locale: currentLang === 'es' ? 'es' : 'en', allowLogout: false }
+        });
+      }).catch(() => {
+        aviso.textContent = i18n[currentLang].modal_error;
+        aviso.classList.remove('hidden');
+      });
+    }
+
+    function compraHecha() {
+      document.getElementById('modal-success-msg').textContent = i18n[currentLang].modal_success_msg;
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+    }
+
+    // Master Bilingual Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnEn = document.getElementById('lang-en');
+      const btnEs = document.getElementById('lang-es');
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all bg-orangeEng text-white shadow-sm';
+        btnEs.className = 'px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all text-zinc-400 hover:text-white';
+      } else {
+        btnEs.className = 'px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all bg-orangeEng text-white shadow-sm';
+        btnEn.className = 'px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all text-zinc-400 hover:text-white';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const priv = document.getElementById('link-privacy');
+      if (priv) priv.href = lang === 'es' ? '/privacidad/' : '/privacy/';
+      if (typeof pintarCompra === 'function' && document.getElementById('modal-desc')) pintarCompra();
+      const term = document.getElementById('link-terms');
+      if (term) term.href = lang === 'es' ? '/terminos/' : '/terms/';
+      const reem = document.getElementById('link-refunds');
+      if (reem) reem.href = lang === 'es' ? '/reembolsos/' : '/refunds/';
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (i18n[lang][key]) el.alt = i18n[lang][key];
+      });
+
+      renderWorkflow();
+      renderConnectors();
+      renderFAQ();
+      updateTolerance(currentTolerance);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
