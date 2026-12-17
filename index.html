@@ -1212,15 +1212,15 @@
     // Checkout Modal
     // Datos públicos del cobro. La clave de Paddle es la del navegador (client-side token): va a la vista.
     const PAGO = {
-      entorno: 'sandbox',
-      token: 'test_853b1caea11bedd74eb36a03864',
+      entorno: 'production',
+      token: 'live_33ab5ab17b4448faa6328998f38',
       // true cuando Enkastra esté publicada en Microsoft Store. Mientras tanto, Pro en Windows también va por
       // Paddle, con el aviso del instalador sin firmar.
       storePublicada: false,
       store: 'https://apps.microsoft.com/detail/9MXHJ44FL77H',
       planes: {
-        pro: { precio: '$59', paddle: 'pri_01ma09g4awz66edzc4y9tbwfgq' },
-        taller: { precio: '$149', paddle: 'pri_01ma09h61hp2dncykhfdaegzjp' }
+        pro: { precio: '$59', paddle: 'pri_01ma02jnvnbwz4kka1hgaj5a7n' },
+        taller: { precio: '$149', paddle: 'pri_01ma02kq006v5vvs62p3qmd8c2' }
       }
     };
     let planElegido = 'pro';
