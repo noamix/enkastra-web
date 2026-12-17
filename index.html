@@ -1214,6 +1214,9 @@
     const PAGO = {
       entorno: 'sandbox',
       token: 'test_853b1caea11bedd74eb36a03864',
+      // true cuando Enkastra esté publicada en Microsoft Store. Mientras tanto, Pro en Windows también va por
+      // Paddle, con el aviso del instalador sin firmar.
+      storePublicada: false,
       store: 'https://apps.microsoft.com/detail/9MXHJ44FL77H',
       planes: {
         pro: { precio: '$59', paddle: 'pri_01ma09g4awz66edzc4y9tbwfgq' },
@@ -1248,17 +1251,18 @@
       return document.querySelector('input[name="os"]:checked').value;
     }
 
-    // Windows + Pro: solo Microsoft Store (sin aviso de Windows). Linux y Taller: pago directo.
+    // Windows + Pro: Microsoft Store, si ya está publicada (sin aviso de Windows). Lo demás: pago directo, y en
+    // Windows con el aviso del instalador sin firmar.
     function pintarCompra() {
       const textos = i18n[currentLang];
-      const porStore = planElegido === 'pro' && sistemaElegido() === 'windows';
+      const porStore = PAGO.storePublicada && planElegido === 'pro' && sistemaElegido() === 'windows';
       document.getElementById('modal-plan-name').textContent = nombreDelPlan(planElegido);
       document.getElementById('modal-plan-price').textContent = PAGO.planes[planElegido].precio;
       document.getElementById('modal-desc').textContent =
         planElegido === 'taller' ? textos.modal_desc_taller : (porStore ? textos.modal_desc_store : textos.modal_desc_pago);
       document.getElementById('modal-store').href = PAGO.store;
       document.getElementById('modal-store').classList.toggle('hidden', !porStore);
-      document.getElementById('modal-aviso-windows').classList.toggle('hidden', !(planElegido === 'taller' && sistemaElegido() === 'windows'));
+      document.getElementById('modal-aviso-windows').classList.toggle('hidden', porStore || sistemaElegido() !== 'windows');
       document.getElementById('modal-pago').classList.toggle('hidden', porStore);
       document.getElementById('modal-nombre').required = !porStore;
       document.getElementById('modal-correo').required = !porStore;
