@@ -1721,7 +1721,13 @@
     ];
 
     function registrarHerramientas() {
-      const destinos = [...new Set([document.modelContext, navigator.modelContext].filter(m => m && typeof m.registerTool === 'function'))];
+      const destinos = [];
+      for (const leer of [() => document.modelContext, () => navigator.modelContext]) {
+        try {
+          const m = leer();
+          if (m && typeof m.registerTool === 'function' && !destinos.includes(m)) destinos.push(m);
+        } catch (e) { /* este navegador no lo tiene */ }
+      }
       for (const destino of destinos) {
         for (const herramienta of HERRAMIENTAS) {
           try { Promise.resolve(destino.registerTool(herramienta)).catch(() => {}); } catch (e) { /* sin WebMCP, la página sigue igual */ }
@@ -1732,7 +1738,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage(IDIOMA_PAGINA);
       pintarPrecios();
-      registrarHerramientas();
+      try { registrarHerramientas(); } catch (e) { /* nunca frena la página */ }
     });
   </script>
 </body>
