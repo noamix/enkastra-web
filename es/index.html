@@ -23,7 +23,7 @@
   <link rel="alternate" hreflang="en" href="https://enkastra.com/" />
   <link rel="alternate" hreflang="es" href="https://enkastra.com/es/" />
   <link rel="alternate" hreflang="x-default" href="https://enkastra.com/" />
-  <script type="application/ld+json" id="datos-enkastra">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://enkastra.com/#sitio", "name": "Enkastra", "url": "https://enkastra.com/", "inLanguage": ["en", "es"]}, {"@type": "Organization", "@id": "https://enkastra.com/#organizacion", "name": "Enkastra", "url": "https://enkastra.com/", "logo": "https://enkastra.com/favicon.png", "email": "enkastra3d@gmail.com", "sameAs": ["https://apps.microsoft.com/detail/9MXHJ44FL77H", "https://www.instagram.com/enkastra/", "https://www.tiktok.com/@enkastra", "https://www.youtube.com/@enkastra", "https://www.facebook.com/enkastra3d"]}, {"@type": "SoftwareApplication", "@id": "https://enkastra.com/#programa", "name": "Enkastra", "url": "https://enkastra.com/es/", "description": "Programa para Windows y Linux que corta modelos 3D grandes en piezas imprimibles con conectores, para que entren en la cama de tu impresora.", "applicationCategory": "DesignApplication", "operatingSystem": "Windows 10, Windows 11, Linux (Ubuntu 22.04 o más nuevo)", "inLanguage": ["en", "es"], "image": "https://enkastra.com/lobo-explotado.webp", "downloadUrl": "https://enkastra.com/descargar/windows", "publisher": {"@id": "https://enkastra.com/#organizacion"}, "offers": [{"@type": "Offer", "@id": "https://enkastra.com/#oferta-pro", "name": "Enkastra Pro", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/es/#pricing", "priceValidUntil": "2027-01-31"}, {"@type": "Offer", "@id": "https://enkastra.com/#oferta-taller", "name": "Enkastra Taller", "price": "99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/es/#pricing", "priceValidUntil": "2027-01-31"}]}]}</script>
+  <script type="application/ld+json" id="datos-enkastra">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://enkastra.com/#sitio", "name": "Enkastra", "url": "https://enkastra.com/", "inLanguage": ["en", "es"]}, {"@type": "Organization", "@id": "https://enkastra.com/#organizacion", "name": "Enkastra", "url": "https://enkastra.com/", "logo": "https://enkastra.com/favicon.png", "email": "enkastra3d@gmail.com", "founder": {"@type": "Person", "name": "Leonardo German Chianea"}, "address": {"@type": "PostalAddress", "addressLocality": "San Miguel de Tucumán", "addressRegion": "Tucumán", "addressCountry": "AR"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "enkastra3d@gmail.com", "url": "https://enkastra.com/contacto/", "availableLanguage": ["English", "Spanish"]}, "sameAs": ["https://apps.microsoft.com/detail/9MXHJ44FL77H", "https://www.instagram.com/enkastra/", "https://www.tiktok.com/@enkastra", "https://www.youtube.com/@enkastra", "https://www.facebook.com/enkastra3d"]}, {"@type": "SoftwareApplication", "@id": "https://enkastra.com/#programa", "name": "Enkastra", "url": "https://enkastra.com/es/", "description": "Programa para Windows y Linux que corta modelos 3D grandes en piezas imprimibles con conectores, para que entren en la cama de tu impresora.", "applicationCategory": "DesignApplication", "operatingSystem": "Windows 10, Windows 11, Linux (Ubuntu 22.04 o más nuevo)", "inLanguage": ["en", "es"], "image": "https://enkastra.com/lobo-explotado.webp", "downloadUrl": "https://enkastra.com/descargar/windows", "publisher": {"@id": "https://enkastra.com/#organizacion"}, "offers": [{"@type": "Offer", "@id": "https://enkastra.com/#oferta-pro", "name": "Enkastra Pro", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/es/#pricing", "priceValidUntil": "2027-01-31"}, {"@type": "Offer", "@id": "https://enkastra.com/#oferta-taller", "name": "Enkastra Taller", "price": "99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/es/#pricing", "priceValidUntil": "2027-01-31"}]}]}</script>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="bg-carbon text-[#FAFAFA] font-sans antialiased selection:bg-orangeEng/30 selection:text-white overflow-x-hidden">
@@ -670,13 +670,15 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-zinc-500">
-        <button onclick="setLanguage(currentLang === 'en' ? 'es' : 'en')" class="px-3 py-1 rounded-lg bg-surfaceElev hairline text-zinc-300 hover:text-white transition-colors">
+        <button onclick="irAIdioma(currentLang === 'en' ? 'es' : 'en')" class="px-3 py-1 rounded-lg bg-surfaceElev hairline text-zinc-300 hover:text-white transition-colors">
           <span data-i18n="footer_lang">Switch to English</span>
         </button>
         <a id="link-manual" href="/manual/" data-i18n="footer_manual" class="hover:text-white transition-colors">Manual de uso</a>
         <a id="link-terms" href="/terminos/" data-i18n="footer_terms" class="hover:text-white transition-colors">Términos</a>
         <a id="link-refunds" href="/reembolsos/" data-i18n="footer_refunds" class="hover:text-white transition-colors">Reembolsos</a>
         <a id="link-privacy" href="/privacidad/" data-i18n="footer_privacy" class="hover:text-white transition-colors">Privacidad</a>
+        <a id="link-about" href="/acerca/" data-i18n="footer_about" class="hover:text-white transition-colors">Acerca de</a>
+        <a id="link-contact" href="/contacto/" data-i18n="footer_contact" class="hover:text-white transition-colors">Contacto</a>
         <a href="/modelos/lobo_liviano.stl" download data-i18n="footer_sample" class="hover:text-white transition-colors">Modelo de ejemplo</a>
         <a href="mailto:enkastra3d@gmail.com" class="hover:text-white transition-colors">enkastra3d@gmail.com</a>
         <span data-i18n="footer_copy">© 2026 Enkastra 3D. Todos los derechos reservados.</span>
@@ -867,6 +869,8 @@
         footer_terms: 'Terms',
         footer_refunds: 'Refunds',
         footer_privacy: 'Privacy',
+        footer_about: 'About',
+        footer_contact: 'Contact',
         footer_sample: 'Sample model',
         sample_text: 'No model at hand?',
         sample_link: 'Download the sample wolf (STL, 3.2 MB)',
@@ -997,6 +1001,8 @@
         footer_terms: 'Términos',
         footer_refunds: 'Reembolsos',
         footer_privacy: 'Privacidad',
+        footer_about: 'Acerca de',
+        footer_contact: 'Contacto',
         footer_sample: 'Modelo de ejemplo',
         sample_text: '¿No tenés un modelo a mano?',
         sample_link: 'Bajá el lobo de ejemplo (STL, 3,2 MB)',
@@ -1597,6 +1603,10 @@
       if (term) term.href = lang === 'es' ? '/terminos/' : '/terms/';
       const reem = document.getElementById('link-refunds');
       if (reem) reem.href = lang === 'es' ? '/reembolsos/' : '/refunds/';
+      const acerca = document.getElementById('link-about');
+      if (acerca) acerca.href = lang === 'es' ? '/acerca/' : '/about/';
+      const contacto = document.getElementById('link-contact');
+      if (contacto) contacto.href = lang === 'es' ? '/contacto/' : '/contact/';
       document.querySelectorAll('[data-i18n-alt]').forEach(el => {
         const key = el.getAttribute('data-i18n-alt');
         if (i18n[lang][key]) el.alt = i18n[lang][key];

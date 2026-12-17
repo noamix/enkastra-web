@@ -1,0 +1,32 @@
+# Enkastra
+
+> Desktop app for Windows and Linux that splits 3D models larger than your printer's bed into parts that fit, adds connectors so the parts lock together, engraves a number on each part and saves one file per part, ready to slice. Made in Argentina. In English and Spanish.
+
+- Opens STL, 3MF, OBJ, PLY and OFF files, and repairs broken meshes (holes, flipped faces, loose bits, self-intersections) with its own engine.
+- Five steps: model and size, hollowing (optional), cuts (automatic, grid or plane by plane, with zones that must not be cut), connectors, export.
+- Connectors: dowels, pins, filament pins, socket and plug, dovetails and magnet holes, with adjustable clearance and test pieces to find the right fit for your printer.
+- 89 printers from 13 brands ready to choose by brand and model, or your own bed size. Opens the parts in OrcaSlicer with one click and writes an assembly report.
+- Your models stay on your PC: it works offline and only connects to the internet once, to activate the license.
+- Free version with every feature that exports up to 4 parts. The license removes the limit.
+- Prices (USD, one-time payment, personal and commercial use): Pro USD 59 for one person, on up to 2 PCs; Workshop USD 149, 4 licenses of 2 PCs each. Launch prices until January 31, 2027: Pro USD 39 and Workshop USD 99. On Windows, Pro is bought on Microsoft Store.
+
+## Main pages
+
+- [Enkastra (English)](https://enkastra.com/): what it does, connectors, pricing and FAQ
+- [Enkastra (español)](https://enkastra.com/es/): la misma página en español
+- [User manual](https://enkastra.com/manual/en/): how to install it and use every step
+- [Manual de uso](https://enkastra.com/manual/): el manual en español
+- [About](https://enkastra.com/about/): who makes Enkastra
+- [Contact](https://enkastra.com/contact/): e-mail and social profiles
+
+## Download
+
+- [Windows installer](https://enkastra.com/descargar/windows): Enkastra-Setup.exe, Windows 10 and 11, 64-bit
+- [Linux package](https://enkastra.com/descargar/linux): enkastra.deb, Ubuntu 22.04 or later and other Debian-based Linux
+- [Microsoft Store](https://apps.microsoft.com/detail/9MXHJ44FL77H): Enkastra Pro for Windows
+
+## Legal
+
+- [Terms and Conditions](https://enkastra.com/terms/)
+- [Refund Policy](https://enkastra.com/refunds/): full refund within 14 days for purchases on enkastra.com
+- [Privacy Policy](https://enkastra.com/privacy/)
