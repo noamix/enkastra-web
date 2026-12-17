@@ -1618,9 +1618,73 @@
       updateTolerance(currentTolerance);
     }
 
+    // Herramientas para agentes del navegador (WebMCP). Hacen lo mismo que la página: leer precios, dar los enlaces
+    // de descarga y abrir el cuadro de compra. Nunca pagan: el pago lo hace la persona en Paddle o en Microsoft Store.
+    const HERRAMIENTAS = [
+      {
+        name: 'get_enkastra_pricing',
+        description: 'Returns the current prices of Enkastra (desktop app that splits large 3D models into printable parts): plans, launch prices, what each license includes and where each one is bought.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: async () => JSON.stringify({
+          currency: 'USD', payment: 'one-time, the license never expires, personal and commercial use',
+          launch_sale: enRebaja() ? { until: '2027-01-31' } : null,
+          plans: [
+            { plan: 'pro', name: 'Enkastra Pro', price: precioDe('pro'), list_price: PAGO.planes.pro.precio,
+              includes: 'one person, on up to 2 PCs', buy_on: 'Microsoft Store on Windows (' + PAGO.store + '); enkastra.com on Linux' },
+            { plan: 'taller', name: 'Enkastra Workshop (Taller)', price: precioDe('taller'), list_price: PAGO.planes.taller.precio,
+              includes: '4 licenses, each for up to 2 PCs', buy_on: 'enkastra.com (Windows and Linux)' }
+          ],
+          free_version: 'every feature, exports up to 4 parts',
+          page: location.origin + (IDIOMA_PAGINA === 'es' ? '/es/' : '/') + '#pricing'
+        })
+      },
+      {
+        name: 'get_enkastra_free_download',
+        description: 'Returns the download link of the free version of Enkastra for Windows or Linux. The free version has every feature and exports up to 4 parts.',
+        inputSchema: { type: 'object', properties: { system: { type: 'string', enum: ['windows', 'linux'], description: 'Operating system. Defaults to the one of this browser.' } } },
+        annotations: { readOnlyHint: true },
+        execute: async (entrada) => {
+          const pedido = entrada && typeof entrada.system === 'string' ? entrada.system.toLowerCase() : '';
+          const sistema = pedido === 'windows' || pedido === 'linux' ? pedido : (/windows/i.test(navigator.userAgent) ? 'windows' : 'linux');
+          return JSON.stringify(sistema === 'windows'
+            ? { system: 'windows', url: location.origin + '/descargar/windows', file: 'Enkastra-Setup.exe', requires: 'Windows 10 or 11, 64-bit', note: 'The installer is not signed yet: Windows may show a warning; choose More info, then Run anyway.' }
+            : { system: 'linux', url: location.origin + '/descargar/linux', file: 'enkastra.deb', requires: 'Ubuntu 22.04 or later, or another Debian-based Linux' });
+        }
+      },
+      {
+        name: 'start_enkastra_purchase',
+        description: 'Opens the Enkastra purchase box on this page for a plan, so the person can review it and pay. It does not pay: payment is made by the person in Paddle, or in Microsoft Store for Pro on Windows.',
+        inputSchema: { type: 'object', properties: {
+          plan: { type: 'string', enum: ['pro', 'taller'], description: 'pro: one person, 2 PCs. taller (Workshop): 4 licenses.' },
+          system: { type: 'string', enum: ['windows', 'linux'], description: 'Operating system where Enkastra will be used.' } }, required: ['plan'] },
+        annotations: { readOnlyHint: false },
+        execute: async (entrada) => {
+          const pedido = entrada && typeof entrada.plan === 'string' ? entrada.plan.toLowerCase() : '';
+          const plan = pedido === 'workshop' ? 'taller' : pedido;
+          if (plan !== 'pro' && plan !== 'taller') return 'Unknown plan: use "pro" or "taller".';
+          const sistema = entrada && typeof entrada.system === 'string' ? entrada.system.toLowerCase() : '';
+          const opcion = document.querySelector('input[name="os"][value="' + (sistema === 'windows' || sistema === 'linux' ? sistema : '') + '"]');
+          if (opcion) opcion.checked = true;
+          openCheckout(plan);
+          return 'The purchase box for ' + nombreDelPlan(plan) + ' (' + precioDe(plan) + ' USD) is open on the page. The person reviews it and pays; nothing was charged.';
+        }
+      }
+    ];
+
+    function registrarHerramientas() {
+      const destinos = [...new Set([document.modelContext, navigator.modelContext].filter(m => m && typeof m.registerTool === 'function'))];
+      for (const destino of destinos) {
+        for (const herramienta of HERRAMIENTAS) {
+          try { Promise.resolve(destino.registerTool(herramienta)).catch(() => {}); } catch (e) { /* sin WebMCP, la página sigue igual */ }
+        }
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage(IDIOMA_PAGINA);
       pintarPrecios();
+      registrarHerramientas();
     });
   </script>
 </body>
