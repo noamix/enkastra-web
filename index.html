@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="favicon.png" type="image/png" sizes="256x256" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#09090B" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Enkastra" />
@@ -19,7 +19,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="Enkastra splits any large 3D model into printable parts with precision connectors. Desktop app for Windows &amp; Linux: your models never leave your PC." />
   <title>Enkastra — Split Any Large 3D Model to Fit Your Printer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://enkastra.com/" />
+  <link rel="alternate" hreflang="en" href="https://enkastra.com/" />
+  <link rel="alternate" hreflang="es" href="https://enkastra.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://enkastra.com/" />
+  <script type="application/ld+json" id="datos-enkastra">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://enkastra.com/#sitio", "name": "Enkastra", "url": "https://enkastra.com/", "inLanguage": ["en", "es"]}, {"@type": "Organization", "@id": "https://enkastra.com/#organizacion", "name": "Enkastra", "url": "https://enkastra.com/", "logo": "https://enkastra.com/favicon.png", "email": "enkastra3d@gmail.com", "sameAs": ["https://apps.microsoft.com/detail/9MXHJ44FL77H", "https://www.instagram.com/enkastra/", "https://www.tiktok.com/@enkastra", "https://www.youtube.com/@enkastra", "https://www.facebook.com/enkastra3d"]}, {"@type": "SoftwareApplication", "@id": "https://enkastra.com/#programa", "name": "Enkastra", "url": "https://enkastra.com/", "description": "Desktop app for Windows and Linux that splits large 3D models into printable parts with connectors, so they fit your printer's bed.", "applicationCategory": "DesignApplication", "operatingSystem": "Windows 10, Windows 11, Linux (Ubuntu 22.04 or later)", "inLanguage": ["en", "es"], "image": "https://enkastra.com/lobo-explotado.webp", "downloadUrl": "https://enkastra.com/descargar/windows", "publisher": {"@id": "https://enkastra.com/#organizacion"}, "offers": [{"@type": "Offer", "@id": "https://enkastra.com/#oferta-pro", "name": "Enkastra Pro", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/#pricing", "priceValidUntil": "2027-01-31"}, {"@type": "Offer", "@id": "https://enkastra.com/#oferta-taller", "name": "Enkastra Workshop", "price": "99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://enkastra.com/#pricing", "priceValidUntil": "2027-01-31"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="bg-carbon text-[#FAFAFA] font-sans antialiased selection:bg-orangeEng/30 selection:text-white overflow-x-hidden">
 
@@ -51,10 +56,10 @@
         <!-- Right Controls: EN | ES Switcher + Glowing Orange CTA -->
         <div class="flex items-center gap-3">
           <div class="inline-flex items-center bg-surfaceElev hairline rounded-full p-1" role="group" aria-label="Language switcher">
-            <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all bg-orangeEng text-white shadow-sm">
+            <button id="lang-en" onclick="irAIdioma('en')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all bg-orangeEng text-white shadow-sm">
               EN
             </button>
-            <button id="lang-es" onclick="setLanguage('es')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all text-zinc-400 hover:text-white">
+            <button id="lang-es" onclick="irAIdioma('es')" class="px-3 py-1 text-xs font-mono font-semibold rounded-full transition-all text-zinc-400 hover:text-white">
               ES
             </button>
           </div>
@@ -155,7 +160,7 @@
 
               <!-- Interactive Isometric 3D Sliced Model SVG -->
               <div id="hero-viewport-svg" class="my-auto py-3 flex items-center justify-center">
-                <img src="lobo-explotado.webp" width="1369" height="876" alt="Wolf sculpture split by Enkastra into 14 printable parts, shown exploded" data-i18n-alt="mockup_img_alt" class="w-full h-auto rounded-lg" />
+                <img src="/lobo-explotado.webp" width="1369" height="876" alt="Wolf sculpture split by Enkastra into 14 printable parts, shown exploded" data-i18n-alt="mockup_img_alt" class="w-full h-auto rounded-lg" />
               </div>
 
               <!-- Live CAD Status Bar -->
@@ -276,11 +281,86 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left Step Selector -->
-        <div class="lg:col-span-5 space-y-2.5" id="workflow-steps-list"></div>
+        <div class="lg:col-span-5 space-y-2.5" id="workflow-steps-list">
+          <button onclick="selectStep(0)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surfaceElev border border-orangeEng/60 shadow-[0_0_24px_rgba(32,157,139,0.12)]">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-orangeEng text-white">01</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">Model &amp; Size</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Units, final size &amp; mesh repair</div>
+            </div>
+          </button>
+        
+          <button onclick="selectStep(1)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surface hairline hover:border-zinc-700">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-zinc-800 text-zinc-400">02</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">Smart Hollowing</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Save filament + reinforce cut seams</div>
+            </div>
+          </button>
+        
+          <button onclick="selectStep(2)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surface hairline hover:border-zinc-700">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-zinc-800 text-zinc-400">03</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">Printer Bed</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Built-in presets + OrcaSlicer sync</div>
+            </div>
+          </button>
+        
+          <button onclick="selectStep(3)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surface hairline hover:border-zinc-700">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-zinc-800 text-zinc-400">04</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">Modular &amp; Planar Cuts</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Auto-Grid, Keep Zone Intact &amp; Selective Zones</div>
+            </div>
+          </button>
+        
+          <button onclick="selectStep(4)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surface hairline hover:border-zinc-700">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-zinc-800 text-zinc-400">05</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">Smart Connectors</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Engraved numbers + joint review</div>
+            </div>
+          </button>
+        
+          <button onclick="selectStep(5)" class="w-full text-left p-4 rounded-xl transition-all flex items-start gap-3.5 bg-surface hairline hover:border-zinc-700">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 bg-zinc-800 text-zinc-400">06</span>
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base text-white">One-Click Export</div>
+              <div class="text-xs mt-0.5 text-zinc-400">Numbered files, spares, report &amp; OrcaSlicer</div>
+            </div>
+          </button>
+        </div>
 
         <!-- Right Visual Spec Card -->
         <div class="lg:col-span-7">
-          <div id="workflow-detail-card" class="rounded-2xl bg-surface hairline p-6 sm:p-8 shadow-2xl min-h-[400px] flex flex-col justify-between relative overflow-hidden"></div>
+          <div id="workflow-detail-card" class="rounded-2xl bg-surface hairline p-6 sm:p-8 shadow-2xl min-h-[400px] flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-6">
+            <span class="font-mono text-xs uppercase tracking-wider text-orangeEng">Step 01 / 06</span>
+            <span class="px-3 py-1 rounded-lg bg-surfaceElev hairline font-mono text-xs text-zinc-200">Auto-Repair</span>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4">Model &amp; Size</h3>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-7">Open an STL, 3MF, OBJ or PLY file. Enkastra shows how big it would be in each unit (mm, cm, m or inches), scales it to the final size without distorting it, and repairs the mesh so you end up with a closed, manifold solid.</p>
+        </div>
+        <div class="space-y-3 pt-6 hairline-t">
+          
+            <div class="flex items-center gap-3 text-sm text-zinc-200">
+              <span class="w-5 h-5 rounded-md bg-orangeEng/15 text-orangeEng flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Final size by X, Y or Z, or by percentage</span>
+            </div>
+          
+            <div class="flex items-center gap-3 text-sm text-zinc-200">
+              <span class="w-5 h-5 rounded-md bg-orangeEng/15 text-orangeEng flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Removes degenerate &amp; duplicate triangles</span>
+            </div>
+          
+            <div class="flex items-center gap-3 text-sm text-zinc-200">
+              <span class="w-5 h-5 rounded-md bg-orangeEng/15 text-orangeEng flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Green status badges: closed · manifold · clean</span>
+            </div>
+          
+        </div>
+      </div>
         </div>
       </div>
     </div>
@@ -300,15 +380,48 @@
       </div>
 
       <!-- Connector Tabs -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="connector-tabs"></div>
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="connector-tabs">
+          <button onclick="selectConnector('dowel')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-orangeEng text-white shadow-[0_0_18px_rgba(32,157,139,0.35)]">
+            Dowel
+          </button>
+        
+          <button onclick="selectConnector('pin')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surfaceElev text-zinc-400 hairline hover:text-white hover:border-zinc-700">
+            Pin / Peg
+          </button>
+        
+          <button onclick="selectConnector('dovetail')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surfaceElev text-zinc-400 hairline hover:text-white hover:border-zinc-700">
+            Dovetail
+          </button>
+        
+          <button onclick="selectConnector('socket')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surfaceElev text-zinc-400 hairline hover:text-white hover:border-zinc-700">
+            Socket / Plug
+          </button>
+        
+          <button onclick="selectConnector('none')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surfaceElev text-zinc-400 hairline hover:text-white hover:border-zinc-700">
+            None
+          </button>
+        </div>
 
       <!-- Main Connector Panel -->
       <div class="max-w-5xl mx-auto rounded-2xl bg-surface hairline p-6 sm:p-10 shadow-2xl">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <!-- Technical Cross-Section SVG -->
-          <div class="md:col-span-6 bg-[#09090B] rounded-xl hairline p-6 flex items-center justify-center min-h-[260px]" id="connector-svg-box"></div>
+          <div class="md:col-span-6 bg-[#09090B] rounded-xl hairline p-6 flex items-center justify-center min-h-[260px]" id="connector-svg-box"><svg class="w-full max-w-xs h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="28" width="85" height="96" rx="6" fill="#18181B" stroke="#52525B" stroke-width="1.8"></rect>
+          <rect x="65" y="62" width="40" height="28" fill="#09090B" stroke="#209D8B" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+          <rect x="155" y="28" width="85" height="96" rx="6" fill="#18181B" stroke="#52525B" stroke-width="1.8"></rect>
+          <rect x="155" y="62" width="40" height="28" fill="#09090B" stroke="#209D8B" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+          <rect x="92" y="66" width="76" height="20" rx="4" fill="#209D8B" stroke="#7FD8C9" stroke-width="1.8"></rect>
+          <text x="130" y="144" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10" data-en="Flat-sided printable dowel + spares" data-es="Tarugo con cara plana + repuestos">Flat-sided printable dowel + spares</text>
+        </svg></div>
           <!-- Specs & Description -->
-          <div class="md:col-span-6 space-y-5" id="connector-info-box"></div>
+          <div class="md:col-span-6 space-y-5" id="connector-info-box">
+        <h3 class="font-display font-bold text-2xl text-white">Dowel</h3>
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">Both parts get a hole, and the dowels go in a separate file, with spares. They have a flat side so they print lying down, which makes them stronger.</p>
+        <div class="space-y-2.5 pt-4 hairline-t font-mono text-xs text-zinc-300">
+          <div class="flex items-center gap-2.5"><span class="text-orangeEng">▸</span><span>Default: 5 mm Ø × 10 mm depth/side</span></div><div class="flex items-center gap-2.5"><span class="text-orangeEng">▸</span><span>Flat-face printable dowels + automatic spares</span></div><div class="flex items-center gap-2.5"><span class="text-orangeEng">▸</span><span>Best for: Large sculptures &amp; fast assembly</span></div>
+        </div>
+      </div>
         </div>
 
         <!-- Interactive Tolerance Slider Demo -->
@@ -336,7 +449,7 @@
               </div>
               <div>
                 <div id="tol-fit-title" class="font-mono text-xs font-semibold text-white">Standard FDM Fit (0.3 mm)</div>
-                <div id="tol-fit-desc" class="text-xs text-zinc-400 mt-0.5">Ideal balance for Creality, Bambu Lab &amp; Prusa printers.</div>
+                <div id="tol-fit-desc" class="text-xs text-zinc-400 mt-0.5">Default balance for Creality, Bambu Lab &amp; Prusa.</div>
               </div>
             </div>
           </div>
@@ -437,11 +550,11 @@
             <h3 class="font-display font-bold text-xl text-white">Pro</h3>
             <p data-i18n="plan_pro_sub" class="text-sm text-zinc-400 mt-1">For one person: hobby or selling your prints</p>
             <div class="mt-6 flex items-baseline gap-1.5">
-              <span id="antes-pro" class="hidden font-display font-bold text-xl text-zinc-500 line-through">$59</span>
-              <span id="precio-pro" class="font-display font-extrabold text-4xl text-white">$59</span>
+              <span id="antes-pro" class="font-display font-bold text-xl text-zinc-500 line-through">$59</span>
+              <span id="precio-pro" class="font-display font-extrabold text-4xl text-white">$39</span>
               <span data-i18n="pricing_onetime" class="text-xs text-zinc-400 font-mono">USD one-time</span>
             </div>
-            <p id="rebaja-pro" data-i18n="rebaja_hasta" class="hidden mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
+            <p id="rebaja-pro" data-i18n="rebaja_hasta" class="mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
             <ul class="mt-7 space-y-3 text-sm text-zinc-200">
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_offline">App for Windows (.exe) &amp; Linux (.deb)</span></li>
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_connectors">Every connector type + clearance control</span></li>
@@ -462,11 +575,11 @@
             <h3 data-i18n="plan_taller_name" class="font-display font-bold text-xl text-white">Workshop</h3>
             <p data-i18n="plan_taller_sub" class="text-sm text-zinc-400 mt-1">For print farms, studios and teams</p>
             <div class="mt-6 flex items-baseline gap-1.5">
-              <span id="antes-taller" class="hidden font-display font-bold text-xl text-zinc-500 line-through">$149</span>
-              <span id="precio-taller" class="font-display font-extrabold text-4xl text-white">$149</span>
+              <span id="antes-taller" class="font-display font-bold text-xl text-zinc-500 line-through">$149</span>
+              <span id="precio-taller" class="font-display font-extrabold text-4xl text-white">$99</span>
               <span data-i18n="pricing_onetime" class="text-xs text-zinc-500 font-mono">USD one-time</span>
             </div>
-            <p id="rebaja-taller" data-i18n="rebaja_hasta" class="hidden mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
+            <p id="rebaja-taller" data-i18n="rebaja_hasta" class="mt-2 text-xs font-mono font-semibold text-orangeEng">Launch price until January 31</p>
             <ul class="mt-7 space-y-3 text-sm text-zinc-300">
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_everything_pro">Everything in Pro</span></li>
               <li class="flex items-start gap-2.5"><span class="text-orangeEng font-bold">✓</span><span data-i18n="feat_4licenses">4 licenses, each for up to 2 PCs (8 PCs in total)</span></li>
@@ -502,7 +615,87 @@
           Frequently asked questions
         </h2>
       </div>
-      <div class="space-y-3" id="faq-list"></div>
+      <div class="space-y-3" id="faq-list">
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(0)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>Does Enkastra need an internet connection?</span>
+              <span id="faq-icon-0" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-0" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Only to activate your license, once on each PC. After that it works with no connection. Your 3D models never leave your PC: all the work is done locally.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(1)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>What 3D file formats are supported?</span>
+              <span id="faq-icon-1" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-1" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Enkastra opens STL, 3MF, OBJ, PLY and OFF files and exports STL, 3MF, OBJ or PLY. You can also save your work-in-progress as a .c3d project file containing your model and all cut planes.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(2)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>How do I tune connector tolerances for my printer?</span>
+              <span id="faq-icon-2" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-2" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Clearance defaults to 0.3 mm (added to the hole diameter). If joints feel too tight or too loose on your printer/filament, adjust the clearance in 0.1 mm steps and re-export.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(3)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>Does it integrate with OrcaSlicer?</span>
+              <span id="faq-icon-3" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-3" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Yes! Enkastra automatically detects your installed OrcaSlicer printer profiles and includes a 1-click "Open in OrcaSlicer" button right after exporting.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(4)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>What are the system requirements?</span>
+              <span id="faq-icon-4" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-4" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Windows 10 or 11 (64-bit, .exe installer, no admin rights required) or Ubuntu 22.04+ / Debian-based Linux (.deb package). Installing on Linux needs internet to download libraries. It opens in its own window with Chrome, Chromium or Edge, or in your default browser otherwise.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(5)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>Which languages does it come in?</span>
+              <span id="faq-icon-5" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-5" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              English and Spanish: the app, the Windows installer, the assembly report and the user manual. You switch the language from the top bar.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(6)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>Is there a free version?</span>
+              <span id="faq-icon-6" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-6" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              Yes. Download it for Windows or Ubuntu: it has every feature and exports up to 4 parts. When you buy a license, you activate it in the same program and the limit goes away.
+            </div>
+          </div>
+        
+          <div class="rounded-xl bg-surface hairline overflow-hidden">
+            <button onclick="toggleFAQ(7)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-white hover:bg-surfaceElev transition-colors">
+              <span>Which printers does it include?</span>
+              <span id="faq-icon-7" class="font-mono text-orangeEng text-lg leading-none">+</span>
+            </button>
+            <div id="faq-body-7" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed hairline-t pt-3">
+              89 printers from 13 brands: Creality, Bambu Lab, Prusa, Anycubic, Elegoo, Sovol, Qidi, Artillery, Flashforge, Snapmaker, Voron and the Argentine brands Hellbot and Trimaker. If yours is not on the list, type your bed size or bring it in from OrcaSlicer.
+            </div>
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1297,6 +1490,24 @@
         document.getElementById('antes-' + plan).classList.toggle('hidden', !enRebaja());
         document.getElementById('rebaja-' + plan).classList.toggle('hidden', !enRebaja());
       }
+      pintarDatos();
+    }
+
+    // Los datos estructurados (para Google) llevan el precio que se ve: pasada la rebaja, el de lista.
+    function pintarDatos() {
+      const caja = document.getElementById('datos-enkastra');
+      if (!caja) return;
+      try {
+        const datos = JSON.parse(caja.textContent);
+        for (const cosa of datos['@graph'] || []) {
+          for (const oferta of cosa.offers || []) {
+            const plan = (oferta['@id'] || '').endsWith('#oferta-taller') ? 'taller' : 'pro';
+            oferta.price = precioDe(plan).replace('$', '');
+            if (enRebaja()) oferta.priceValidUntil = '2027-01-31'; else delete oferta.priceValidUntil;
+          }
+        }
+        caja.textContent = JSON.stringify(datos);
+      } catch (e) { /* si no se puede leer, quedan como vinieron */ }
     }
 
     function nombreDelPlan(plan) {
@@ -1398,6 +1609,13 @@
     }
 
     // Master Bilingual Switcher
+    // Cada idioma tiene su página: / en inglés y /es/ en español (armar_idiomas.py arma la segunda).
+    const IDIOMA_PAGINA = 'en';
+    function irAIdioma(lang) {
+      if (lang === IDIOMA_PAGINA) { setLanguage(lang); return; }
+      location.href = (lang === 'es' ? '/es/' : '/') + location.hash;
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -1439,7 +1657,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      setLanguage('en');
+      setLanguage(IDIOMA_PAGINA);
       pintarPrecios();
     });
   </script>
