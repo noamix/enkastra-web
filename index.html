@@ -45,6 +45,7 @@
           <a href="#connectors" data-i18n="nav_connectors" class="hover:text-white transition-colors">Connectors</a>
           <a href="#pricing" data-i18n="nav_pricing" class="hover:text-white transition-colors">Pricing</a>
           <a href="#faq" data-i18n="nav_faq" class="hover:text-white transition-colors">FAQ</a>
+          <a id="nav-manual" href="/manual/en/" data-i18n="nav_manual" class="hover:text-white transition-colors">Manual</a>
         </nav>
 
         <!-- Right Controls: EN | ES Switcher + Glowing Orange CTA -->
@@ -73,7 +74,7 @@
         <!-- Sistemas y privacidad -->
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surfaceElev/90 hairline text-xs font-mono text-zinc-300 mb-7 shadow-lg">
           <span class="w-2 h-2 rounded-full bg-orangeEng animate-pulse"></span>
-          <span data-i18n="hero_badge">Windows &amp; Linux · Your models stay on your PC</span>
+          <span data-i18n="hero_badge">Windows &amp; Linux · English &amp; Spanish · Your models stay on your PC</span>
         </div>
 
         <!-- Headline -->
@@ -472,6 +473,19 @@
           <button onclick="openCheckout('taller')" data-i18n="btn_buy" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-surfaceElev hover:bg-zinc-800 text-white hairline font-semibold text-sm transition-all">Buy License</button>
         </div>
       </div>
+
+      <!-- Versión gratis: exporta hasta 4 piezas; la licencia se activa en el mismo programa -->
+      <div id="gratis" class="max-w-4xl mx-auto mt-7 rounded-2xl bg-surface hairline p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div>
+          <h3 data-i18n="free_title" class="font-display font-bold text-lg text-white">Try it free</h3>
+          <p data-i18n="free_desc" class="text-sm text-zinc-400 mt-1">The free version has every feature and exports up to 4 parts.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a href="/descargar/windows" data-i18n="free_win" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-surfaceElev hover:bg-zinc-800 hairline text-white text-sm font-semibold transition-all">Download for Windows</a>
+          <a href="/descargar/linux" data-i18n="free_linux" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-surfaceElev hover:bg-zinc-800 hairline text-white text-sm font-semibold transition-all">Download for Ubuntu / Debian</a>
+        </div>
+      </div>
+      <p data-i18n="free_note" class="max-w-4xl mx-auto mt-3 px-1 text-[11px] leading-relaxed text-zinc-500">The Windows installer is not signed yet.</p>
     </div>
   </section>
 
@@ -620,8 +634,9 @@
         nav_examples: 'Examples',
         nav_pricing: 'Pricing',
         nav_faq: 'FAQ',
+        nav_manual: 'Manual',
         nav_cta: 'Get Enkastra',
-        hero_badge: 'Windows & Linux · Your models stay on your PC',
+        hero_badge: 'Windows & Linux · English & Spanish · Your models stay on your PC',
         hero_title: 'Split any large 3D model to fit your printer. Clean cuts, perfect joints.',
         hero_subtitle: 'Import oversized STL, 3MF, OBJ, or PLY meshes. Enkastra auto-repairs broken meshes with its own repair engine, slices into printable parts, generates precision connectors, engraves part numbers, and exports ready-to-print files in one click.',
         hero_cta_primary: 'Get Enkastra — One-Time License',
@@ -693,6 +708,11 @@
         feat_noexpiry: 'One payment: the license never expires',
         feat_4licenses: '4 licenses, each for up to 2 PCs (8 PCs in total)',
         footer_manual: 'User manual',
+        free_title: 'Try it free',
+        free_desc: 'The free version has every feature: it opens, repairs and cuts your model and adds the connectors. It exports up to 4 parts; with a license, there is no limit.',
+        free_win: 'Download for Windows',
+        free_linux: 'Download for Ubuntu / Debian',
+        free_note: 'The Windows installer is not signed yet: Windows shows a warning when you open it. Click "More info" and then "Run anyway". The license unlocks this same program: there is nothing else to install.',
         footer_terms: 'Terms',
         footer_refunds: 'Refunds',
         footer_privacy: 'Privacy',
@@ -742,8 +762,9 @@
         nav_examples: 'Casos Reales',
         nav_pricing: 'Precios',
         nav_faq: 'Preguntas',
+        nav_manual: 'Manual',
         nav_cta: 'Comprar Enkastra',
-        hero_badge: 'Windows y Linux · Tus modelos no salen de tu PC',
+        hero_badge: 'Windows y Linux · En español e inglés · Tus modelos no salen de tu PC',
         hero_title: 'Cortá cualquier modelo 3D grande para que entre en tu impresora. Cortes limpios, encastres perfectos.',
         hero_subtitle: 'Abrí modelos grandes en STL, 3MF, OBJ o PLY. Enkastra repara la malla con su motor propio, la corta en piezas que entran en tu cama, agrega conectores de precisión, graba el número de cada pieza y exporta todo listo para laminar con un clic.',
         hero_cta_primary: 'Comprar Enkastra — pago único',
@@ -815,6 +836,11 @@
         feat_noexpiry: 'Un solo pago: la licencia no vence',
         feat_4licenses: '4 licencias, cada una para hasta 2 PC (8 PC en total)',
         footer_manual: 'Manual de uso',
+        free_title: 'Probalo gratis',
+        free_desc: 'La versión gratis tiene todas las funciones: abre, repara y corta tu modelo y le pone los conectores. Exporta hasta 4 piezas; con la licencia, sin límite.',
+        free_win: 'Bajar para Windows',
+        free_linux: 'Bajar para Ubuntu / Debian',
+        free_note: 'El instalador de Windows todavía no está firmado: Windows muestra un aviso al abrirlo. Tocá "Más información" y después "Ejecutar de todas formas". La licencia desbloquea este mismo programa: no hay que instalar otro.',
         footer_terms: 'Términos',
         footer_refunds: 'Reembolsos',
         footer_privacy: 'Privacidad',
@@ -1066,6 +1092,14 @@
       {
         en: { q: 'What are the system requirements?', a: 'Windows 10 or 11 (64-bit, .exe installer, no admin rights required) or Ubuntu 22.04+ / Debian-based Linux (.deb package). Installing on Linux needs internet to download libraries. It opens in its own window with Chrome, Chromium or Edge, or in your default browser otherwise.' },
         es: { q: '¿Cuáles son los requisitos del sistema?', a: 'Windows 10 u 11 de 64 bits (instalador .exe, no pide permisos de administrador) o Ubuntu 22.04 o más nuevo y otras distribuciones basadas en Debian (paquete .deb; la instalación necesita internet para bajar librerías). Se abre en una ventana propia con Chrome, Chromium o Edge; si no hay ninguno, en tu navegador.' }
+      },
+      {
+        en: { q: 'Which languages does it come in?', a: 'English and Spanish: the app, the Windows installer, the assembly report and the user manual. You switch the language from the top bar.' },
+        es: { q: '¿En qué idiomas viene?', a: 'En español y en inglés: el programa, el instalador de Windows, el informe de armado y el manual de uso. El idioma se cambia desde la barra de arriba.' }
+      },
+      {
+        en: { q: 'Is there a free version?', a: 'Yes. Download it for Windows or Ubuntu: it has every feature and exports up to 4 parts. When you buy a license, you activate it in the same program and the limit goes away.' },
+        es: { q: '¿Hay una versión gratis?', a: 'Sí. La bajás para Windows o Ubuntu: tiene todas las funciones y exporta hasta 4 piezas. Cuando comprás una licencia, la activás en el mismo programa y se va el límite.' }
       }
     ];
 
@@ -1353,6 +1387,8 @@
       if (priv) priv.href = lang === 'es' ? '/privacidad/' : '/privacy/';
       const manual = document.getElementById('link-manual');
       if (manual) manual.href = lang === 'es' ? '/manual/' : '/manual/en/';
+      const navManual = document.getElementById('nav-manual');
+      if (navManual) navManual.href = lang === 'es' ? '/manual/' : '/manual/en/';
       if (typeof pintarCompra === 'function' && document.getElementById('modal-desc')) pintarCompra();
       const term = document.getElementById('link-terms');
       if (term) term.href = lang === 'es' ? '/terminos/' : '/terms/';
